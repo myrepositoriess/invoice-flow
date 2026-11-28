@@ -1,0 +1,9 @@
+{
+  "message_id": "<hello-1124@umbrella.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Holiday hours",
+  "received_at": "2026-11-24T09:17:00Z",
+  "body": "Our office closes Dec 24-26.",
+  "attachments": []
+}

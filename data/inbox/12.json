@@ -1,0 +1,14 @@
+{
+  "message_id": "<nw-88300@northwind.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Northwind invoice NW-88300",
+  "received_at": "2026-11-24T09:12:00Z",
+  "body": "Invoice attached.",
+  "attachments": [
+    {
+      "filename": "12_total_mismatch.pdf",
+      "path": "data/documents/12_total_mismatch.pdf"
+    }
+  ]
+}

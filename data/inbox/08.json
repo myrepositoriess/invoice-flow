@@ -1,0 +1,14 @@
+{
+  "message_id": "<acme-1001-resend@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "RE: Invoice INV-2026-1001 (resent)",
+  "received_at": "2026-11-24T09:08:00Z",
+  "body": "We have not received payment yet, resending.",
+  "attachments": [
+    {
+      "filename": "08_resent_invoice.pdf",
+      "path": "data/documents/08_resent_invoice.pdf"
+    }
+  ]
+}

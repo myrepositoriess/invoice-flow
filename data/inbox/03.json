@@ -1,0 +1,14 @@
+{
+  "message_id": "<re-2026-044@globex.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Rechnung RE-2026-044",
+  "received_at": "2026-11-24T09:03:00Z",
+  "body": "Anbei unsere Rechnung.",
+  "attachments": [
+    {
+      "filename": "03_eu_over_balance.pdf",
+      "path": "data/documents/03_eu_over_balance.pdf"
+    }
+  ]
+}

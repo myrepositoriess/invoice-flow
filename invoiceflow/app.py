@@ -1,0 +1,57 @@
+"""Composition root: wires the store, enterprise adapters, extractor, workflow and review service.
+
+Swapping an implementation (Postgres store, real SAP adapter, Claude extractor) happens here only.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+from .config import ROOT, var_dir
+from .db import Store
+from .enterprise import EnterpriseSystems, open_enterprise
+from .extraction.heuristic import get_extractor
+from .intake import ingest_email
+from .review import ReviewService
+from .trace import trace_field
+from .workflow import Worker, Workflow
+
+
+@dataclass
+class App:
+    var: Path
+    store: Store
+    ent: EnterpriseSystems
+    workflow: Workflow
+    worker: Worker
+    review: ReviewService
+
+    def ingest(self, email: dict) -> dict:
+        return ingest_email(self.store, email, self.var)
+
+    def ingest_file(self, path: Path) -> dict:
+        return self.ingest(json.loads(Path(path).read_text()))
+
+    def run(self, ignore_schedule: bool = False) -> int:
+        return self.worker.run_pending(ignore_schedule=ignore_schedule)
+
+    def trace(self, case_id: str, field: str) -> dict:
+        return trace_field(self.store, case_id, field)
+
+
+def build_app(var: Optional[Path] = None, extractor: Optional[str] = None, reset: bool = False) -> App:
+    var = Path(var) if var else var_dir()
+    if reset and var.exists():
+        shutil.rmtree(var)
+    var.mkdir(parents=True, exist_ok=True)
+    store = Store(var / "invoiceflow.db")
+    ent = open_enterprise(var / "enterprise.db")
+    wf = Workflow(store, ent, get_extractor(extractor), var)
+    return App(var, store, ent, wf, Worker(store, wf), ReviewService(store, ent, wf))
+
+
+def inbox_files() -> list[Path]:
+    return sorted((ROOT / "data" / "inbox").glob("*.json"))

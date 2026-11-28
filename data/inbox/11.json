@@ -1,0 +1,14 @@
+{
+  "message_id": "<acme-1070@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-1070",
+  "received_at": "2026-11-24T09:11:00Z",
+  "body": "Invoice attached.",
+  "attachments": [
+    {
+      "filename": "11_rounding_within_tolerance.pdf",
+      "path": "data/documents/11_rounding_within_tolerance.pdf"
+    }
+  ]
+}

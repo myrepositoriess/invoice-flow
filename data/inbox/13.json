@@ -1,0 +1,14 @@
+{
+  "message_id": "<scan-1080@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Scanned invoice",
+  "received_at": "2026-11-24T09:13:00Z",
+  "body": "Scanned copy attached.",
+  "attachments": [
+    {
+      "filename": "13_scanned_invoice.png",
+      "path": "data/documents/13_scanned_invoice.png"
+    }
+  ]
+}

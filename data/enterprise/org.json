@@ -1,0 +1,7 @@
+{
+  "legal_entities": [
+    {"code": "TG-US", "name": "TechGlobal Inc.", "aliases": ["TechGlobal Inc", "TechGlobal US", "TechGlobal, Inc."], "country": "US", "currency": "USD"},
+    {"code": "TG-UK", "name": "TechGlobal Ltd", "aliases": ["TechGlobal UK", "TechGlobal Limited"], "country": "GB", "currency": "GBP"},
+    {"code": "TG-DE", "name": "TechGlobal GmbH", "aliases": ["TechGlobal Deutschland"], "country": "DE", "currency": "EUR"}
+  ]
+}

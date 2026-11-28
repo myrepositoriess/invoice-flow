@@ -1,0 +1,14 @@
+{
+  "message_id": "<uos-5531@umbrella.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Office supplies invoice",
+  "received_at": "2026-11-24T09:06:00Z",
+  "body": "Thanks for your order.",
+  "attachments": [
+    {
+      "filename": "06_non_po.pdf",
+      "path": "data/documents/06_non_po.pdf"
+    }
+  ]
+}

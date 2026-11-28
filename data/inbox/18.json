@@ -1,0 +1,14 @@
+{
+  "message_id": "<ac-55120@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Bill AC-55120",
+  "received_at": "2026-11-24T09:18:00Z",
+  "body": "New billing system, new format.",
+  "attachments": [
+    {
+      "filename": "18_unseen_layout.pdf",
+      "path": "data/documents/18_unseen_layout.pdf"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "<acme-1050@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-1050",
+  "received_at": "2026-11-24T09:04:00Z",
+  "body": "Invoice attached.",
+  "attachments": [
+    {
+      "filename": "04_closed_po.pdf",
+      "path": "data/documents/04_closed_po.pdf"
+    }
+  ]
+}
