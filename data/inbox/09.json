@@ -1,0 +1,18 @@
+{
+  "message_id": "<batch-1119@multi.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Two invoices",
+  "received_at": "2026-11-24T09:09:00Z",
+  "body": "Two invoices attached.",
+  "attachments": [
+    {
+      "filename": "09a_two_invoices_northwind.pdf",
+      "path": "data/documents/09a_two_invoices_northwind.pdf"
+    },
+    {
+      "filename": "09b_two_invoices_acme.pdf",
+      "path": "data/documents/09b_two_invoices_acme.pdf"
+    }
+  ]
+}

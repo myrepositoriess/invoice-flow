@@ -1,0 +1,270 @@
+{
+  "documents": {
+    "01_clean_po.pdf": {
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean PO invoice: everything reconciles",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1001",
+        "invoice_date": "2026-11-03",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "3850.00",
+        "tax": "308.00",
+        "total": "4158.00"
+      },
+      "line_count": 2
+    },
+    "02_price_variance.pdf": {
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Unit price 3% above PO line",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-88123",
+        "invoice_date": "2026-11-18",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "14860.00",
+        "tax": "0.00",
+        "total": "14860.00"
+      },
+      "line_count": 2
+    },
+    "03_eu_over_balance.pdf": {
+      "expected_route": "PO_DISCREPANCY",
+      "note": "European formats; subtotal 12,000 exceeds PO balance 6,000",
+      "fields": {
+        "supplier_id": "SUP-003",
+        "invoice_number": "RE-2026-044",
+        "invoice_date": "2026-11-03",
+        "po_number": "PO-1004",
+        "legal_entity": "TG-DE",
+        "currency": "EUR",
+        "subtotal": "12000.00",
+        "tax": "2280.00",
+        "total": "14280.00"
+      },
+      "line_count": 1
+    },
+    "04_closed_po.pdf": {
+      "expected_route": "PO_DISCREPANCY",
+      "note": "References a closed PO",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1050",
+        "invoice_date": "2026-11-10",
+        "po_number": "PO-1003",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "600.00",
+        "tax": "48.00",
+        "total": "648.00"
+      },
+      "line_count": 1
+    },
+    "05_ambiguous_supplier.pdf": {
+      "expected_route": "SUPPLIER_RESOLUTION",
+      "note": "'Globex' matches two suppliers; no tax id, no PO",
+      "fields": {
+        "supplier_id": null,
+        "invoice_number": "GX-7781",
+        "invoice_date": "2026-11-12",
+        "po_number": null,
+        "legal_entity": "TG-UK",
+        "currency": "GBP",
+        "subtotal": "1850.00",
+        "tax": "370.00",
+        "total": "2220.00"
+      },
+      "line_count": 1
+    },
+    "06_non_po.pdf": {
+      "expected_route": "NONPO_APPROVAL",
+      "note": "Legitimate non-PO invoice",
+      "fields": {
+        "supplier_id": "SUP-006",
+        "invoice_number": "UOS-5531",
+        "invoice_date": "2026-11-14",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "603.00",
+        "tax": "49.75",
+        "total": "652.75"
+      },
+      "line_count": 2
+    },
+    "08_resent_invoice.pdf": {
+      "expected_route": "DUPLICATE",
+      "note": "Same invoice as 01, new email, different file bytes",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1001",
+        "invoice_date": "2026-11-03",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "3850.00",
+        "tax": "308.00",
+        "total": "4158.00"
+      },
+      "line_count": 2
+    },
+    "09a_two_invoices_northwind.pdf": {
+      "expected_route": "AUTO_SUBMIT",
+      "note": "First of two invoices in one email",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-88200",
+        "invoice_date": "2026-11-19",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1
+    },
+    "09b_two_invoices_acme.pdf": {
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Second of two invoices in one email",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1060",
+        "invoice_date": "2026-11-19",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "32.00",
+        "total": "432.00"
+      },
+      "line_count": 1
+    },
+    "11_rounding_within_tolerance.pdf": {
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Stated total is 0.80 above computed: inside the $1.00 tolerance",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1070",
+        "invoice_date": "2026-11-20",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "185.00",
+        "tax": "14.80",
+        "total": "200.60"
+      },
+      "line_count": 1
+    },
+    "12_total_mismatch.pdf": {
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Stated total is 5.00 off",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-88300",
+        "invoice_date": "2026-11-20",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2505.00"
+      },
+      "line_count": 1
+    },
+    "13_scanned_invoice.png": {
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Image-only scan: OCR path, confidence capped",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-1080",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "200.00",
+        "tax": "16.00",
+        "total": "216.00"
+      },
+      "line_count": 1
+    },
+    "14_downstream_timeout.pdf": {
+      "expected_route": "AUTO_SUBMIT",
+      "note": "P2P accepts but the response is lost",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-88400",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1,
+      "fault": "drop_response"
+    },
+    "15_inactive_supplier.pdf": {
+      "expected_route": "SUPPLIER_ISSUE",
+      "note": "Supplier is inactive in the master",
+      "fields": {
+        "supplier_id": "SUP-005",
+        "invoice_number": "IH-3001",
+        "invoice_date": "2026-11-22",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "260.00",
+        "tax": "20.80",
+        "total": "280.80"
+      },
+      "line_count": 1
+    },
+    "16_legacy_duplicate.pdf": {
+      "expected_route": "DUPLICATE",
+      "note": "Already in the Invoice Registry from a 2024 manual process",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2024-0077",
+        "invoice_date": "2024-06-12",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "1000.00",
+        "tax": "80.00",
+        "total": "1080.00"
+      },
+      "line_count": 1
+    },
+    "18_unseen_layout.pdf": {
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Layout the extractor has never seen: it must fail safe (to a human), not guess",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "AC-55120",
+        "invoice_date": "2026-11-23",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "32.00",
+        "total": "432.00"
+      },
+      "line_count": 1
+    },
+    "10_statement_of_account.pdf": {
+      "expected_route": "NOT_INVOICE",
+      "note": "Supplier statement, not an invoice",
+      "fields": {}
+    }
+  },
+  "emails": {
+    "07.json": "duplicate_event_ignored",
+    "17.json": "no_attachments_correspondence"
+  }
+}

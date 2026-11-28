@@ -1,0 +1,12 @@
+[
+  {
+    "supplier_id": "SUP-001",
+    "legal_entity": "TG-US",
+    "invoice_number_normalized": "INV20240077",
+    "invoice_date": "2024-06-12",
+    "amount": "1080.00",
+    "status": "SUBMITTED",
+    "downstream_ref": "P2P-LEGACY-0077",
+    "case_id": null
+  }
+]

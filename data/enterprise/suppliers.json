@@ -1,0 +1,68 @@
+[
+  {
+    "supplier_id": "SUP-001",
+    "legal_name": "Acme Industrial Supplies Inc.",
+    "aliases": ["Acme Industrial", "ACME Supplies"],
+    "tax_id": "US-12-3456789",
+    "status": "active",
+    "legal_entities": ["TG-US", "TG-UK"],
+    "payment_terms": "NET30",
+    "default_currency": "USD",
+    "bank_account_masked": "****4821"
+  },
+  {
+    "supplier_id": "SUP-002",
+    "legal_name": "Northwind Cloud Services LLC",
+    "aliases": ["Northwind Cloud", "Northwind"],
+    "tax_id": "US-98-7654321",
+    "status": "active",
+    "legal_entities": ["TG-US"],
+    "payment_terms": "NET45",
+    "default_currency": "USD",
+    "bank_account_masked": "****1177"
+  },
+  {
+    "supplier_id": "SUP-003",
+    "legal_name": "Globex Consulting GmbH",
+    "aliases": ["Globex"],
+    "tax_id": "DE123456789",
+    "status": "active",
+    "legal_entities": ["TG-DE"],
+    "payment_terms": "NET30",
+    "default_currency": "EUR",
+    "bank_account_masked": "****9034"
+  },
+  {
+    "supplier_id": "SUP-004",
+    "legal_name": "Globex Logistics Ltd",
+    "aliases": ["Globex"],
+    "tax_id": "GB987654321",
+    "status": "active",
+    "legal_entities": ["TG-UK"],
+    "payment_terms": "NET30",
+    "default_currency": "GBP",
+    "bank_account_masked": "****5520"
+  },
+  {
+    "supplier_id": "SUP-005",
+    "legal_name": "Initech Hardware Corp",
+    "aliases": ["Initech"],
+    "tax_id": "US-55-0000555",
+    "status": "inactive",
+    "legal_entities": ["TG-US"],
+    "payment_terms": "NET30",
+    "default_currency": "USD",
+    "bank_account_masked": "****0005"
+  },
+  {
+    "supplier_id": "SUP-006",
+    "legal_name": "Umbrella Office Supplies LLC",
+    "aliases": ["Umbrella Office", "Umbrella Supplies"],
+    "tax_id": "US-66-1212121",
+    "status": "active",
+    "legal_entities": ["TG-US"],
+    "payment_terms": "NET15",
+    "default_currency": "USD",
+    "bank_account_masked": "****3141"
+  }
+]

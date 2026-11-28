@@ -1,0 +1,14 @@
+{
+  "message_id": "<stmt-1120@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Statement of account",
+  "received_at": "2026-11-24T09:10:00Z",
+  "body": "Your monthly statement.",
+  "attachments": [
+    {
+      "filename": "10_statement_of_account.pdf",
+      "path": "data/documents/10_statement_of_account.pdf"
+    }
+  ]
+}

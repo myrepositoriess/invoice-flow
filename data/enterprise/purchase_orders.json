@@ -1,0 +1,48 @@
+[
+  {
+    "po_number": "PO-1001",
+    "supplier_id": "SUP-001",
+    "legal_entity": "TG-US",
+    "currency": "USD",
+    "status": "open",
+    "line_items": [
+      {"line": "1", "description": "Industrial safety gloves (box)", "quantity": "1000", "unit_price": "4.00"},
+      {"line": "2", "description": "Hard hats, class E", "quantity": "200", "unit_price": "18.50"}
+    ],
+    "remaining_balance": "7700.00"
+  },
+  {
+    "po_number": "PO-1002",
+    "supplier_id": "SUP-002",
+    "legal_entity": "TG-US",
+    "currency": "USD",
+    "status": "open",
+    "line_items": [
+      {"line": "1", "description": "Cloud compute - monthly commitment", "quantity": "12", "unit_price": "12000.00"},
+      {"line": "2", "description": "Premium support plan - monthly", "quantity": "12", "unit_price": "2500.00"}
+    ],
+    "remaining_balance": "174000.00"
+  },
+  {
+    "po_number": "PO-1003",
+    "supplier_id": "SUP-001",
+    "legal_entity": "TG-US",
+    "currency": "USD",
+    "status": "closed",
+    "line_items": [
+      {"line": "1", "description": "Safety goggles", "quantity": "300", "unit_price": "6.00"}
+    ],
+    "remaining_balance": "0.00"
+  },
+  {
+    "po_number": "PO-1004",
+    "supplier_id": "SUP-003",
+    "legal_entity": "TG-DE",
+    "currency": "EUR",
+    "status": "open",
+    "line_items": [
+      {"line": "1", "description": "Senior consulting days", "quantity": "20", "unit_price": "1200.00"}
+    ],
+    "remaining_balance": "6000.00"
+  }
+]

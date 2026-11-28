@@ -1,0 +1,14 @@
+{
+  "message_id": "<nw-88123@northwind.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Northwind invoice NW-88123",
+  "received_at": "2026-11-24T09:02:00Z",
+  "body": "Invoice attached.",
+  "attachments": [
+    {
+      "filename": "02_price_variance.pdf",
+      "path": "data/documents/02_price_variance.pdf"
+    }
+  ]
+}

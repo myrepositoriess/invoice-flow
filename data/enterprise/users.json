@@ -1,0 +1,5 @@
+[
+  {"user_id": "alice", "name": "Alice Chen", "role": "ap_specialist"},
+  {"user_id": "bob", "name": "Bob Okafor", "role": "ap_manager"},
+  {"user_id": "carol", "name": "Carol Diaz", "role": "viewer"}
+]

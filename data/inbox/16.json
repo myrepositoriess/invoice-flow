@@ -1,0 +1,14 @@
+{
+  "message_id": "<acme-0077-again@acme.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2024-0077",
+  "received_at": "2026-11-24T09:16:00Z",
+  "body": "Resending an old invoice.",
+  "attachments": [
+    {
+      "filename": "16_legacy_duplicate.pdf",
+      "path": "data/documents/16_legacy_duplicate.pdf"
+    }
+  ]
+}

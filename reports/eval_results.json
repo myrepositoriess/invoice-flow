@@ -1,0 +1,221 @@
+{
+  "ruleset": "rs-7dfec34e0b",
+  "extractor": "heuristic@1.3.0",
+  "documents": [
+    {
+      "file": "01_clean_po.pdf",
+      "case": "C0001",
+      "expected": "AUTO_SUBMIT",
+      "actual": "AUTO_SUBMIT",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "SUBMITTED"
+    },
+    {
+      "file": "02_price_variance.pdf",
+      "case": "C0002",
+      "expected": "PO_DISCREPANCY",
+      "actual": "PO_DISCREPANCY",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "03_eu_over_balance.pdf",
+      "case": "C0003",
+      "expected": "PO_DISCREPANCY",
+      "actual": "PO_DISCREPANCY",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "04_closed_po.pdf",
+      "case": "C0004",
+      "expected": "PO_DISCREPANCY",
+      "actual": "PO_DISCREPANCY",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "05_ambiguous_supplier.pdf",
+      "case": "C0005",
+      "expected": "SUPPLIER_RESOLUTION",
+      "actual": "SUPPLIER_RESOLUTION",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "06_non_po.pdf",
+      "case": "C0006",
+      "expected": "NONPO_APPROVAL",
+      "actual": "NONPO_APPROVAL",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "08_resent_invoice.pdf",
+      "case": "C0007",
+      "expected": "DUPLICATE",
+      "actual": "DUPLICATE",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "DUPLICATE"
+    },
+    {
+      "file": "09a_two_invoices_northwind.pdf",
+      "case": "C0008",
+      "expected": "AUTO_SUBMIT",
+      "actual": "AUTO_SUBMIT",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "SUBMITTED"
+    },
+    {
+      "file": "09b_two_invoices_acme.pdf",
+      "case": "C0009",
+      "expected": "AUTO_SUBMIT",
+      "actual": "AUTO_SUBMIT",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "SUBMITTED"
+    },
+    {
+      "file": "11_rounding_within_tolerance.pdf",
+      "case": "C0011",
+      "expected": "AUTO_SUBMIT",
+      "actual": "AUTO_SUBMIT",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "SUBMITTED"
+    },
+    {
+      "file": "12_total_mismatch.pdf",
+      "case": "C0012",
+      "expected": "NEEDS_CORRECTION",
+      "actual": "NEEDS_CORRECTION",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "13_scanned_invoice.png",
+      "case": "C0013",
+      "expected": "NEEDS_CORRECTION",
+      "actual": "NEEDS_CORRECTION",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "14_downstream_timeout.pdf",
+      "case": "C0014",
+      "expected": "AUTO_SUBMIT",
+      "actual": "AUTO_SUBMIT",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "SUBMITTED"
+    },
+    {
+      "file": "15_inactive_supplier.pdf",
+      "case": "C0015",
+      "expected": "SUPPLIER_ISSUE",
+      "actual": "SUPPLIER_ISSUE",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "16_legacy_duplicate.pdf",
+      "case": "C0016",
+      "expected": "DUPLICATE",
+      "actual": "DUPLICATE",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "DUPLICATE"
+    },
+    {
+      "file": "18_unseen_layout.pdf",
+      "case": "C0017",
+      "expected": "NEEDS_CORRECTION",
+      "actual": "NEEDS_CORRECTION",
+      "ok": true,
+      "field_errors": [
+        "invoice_number: got None, want 'AC-55120'",
+        "invoice_date: got None, want '2026-11-23'",
+        "po_number: got None, want 'PO-1001'",
+        "legal_entity: got None, want 'TG-US'",
+        "currency: got None, want 'USD'",
+        "subtotal: got None, want '400.00'",
+        "tax: got None, want '32.00'",
+        "total: got None, want '432.00'",
+        "line_count: got 0, want 1"
+      ],
+      "final_state": "AWAITING_REVIEW"
+    },
+    {
+      "file": "10_statement_of_account.pdf",
+      "case": "C0010",
+      "expected": "NOT_INVOICE",
+      "actual": "NOT_INVOICE",
+      "ok": true,
+      "field_errors": [],
+      "final_state": "NOT_INVOICE"
+    }
+  ],
+  "emails": {
+    "07.json": {
+      "expected": "duplicate_event_ignored",
+      "actual": "duplicate_event_ignored",
+      "ok": true
+    },
+    "17.json": {
+      "expected": "no_attachments_correspondence",
+      "actual": "no_attachments_correspondence",
+      "ok": true
+    }
+  },
+  "metrics": {
+    "route_accuracy": "17/17",
+    "false_auto_submits": 0,
+    "missed_stp": 0,
+    "field_accuracy": "136/144 (94.4%)",
+    "field_accuracy_by_field": {
+      "supplier_id": "16/16 (100%)",
+      "invoice_number": "15/16 (94%)",
+      "invoice_date": "15/16 (94%)",
+      "po_number": "15/16 (94%)",
+      "legal_entity": "15/16 (94%)",
+      "currency": "15/16 (94%)",
+      "subtotal": "15/16 (94%)",
+      "tax": "15/16 (94%)",
+      "total": "15/16 (94%)"
+    },
+    "calibration_trusted_fields": "95/95 (100%)",
+    "calibration_flagged_fields": "7/7 (100%)",
+    "stp_rate": "5/16 (31%)",
+    "exceptions_by_route": {
+      "PO_DISCREPANCY": 3,
+      "SUPPLIER_RESOLUTION": 1,
+      "NONPO_APPROVAL": 1,
+      "DUPLICATE": 2,
+      "NEEDS_CORRECTION": 3,
+      "SUPPLIER_ISSUE": 1
+    },
+    "duplicates_prevented": 3,
+    "downstream_duplicates_created": 0,
+    "email_handling": "2/2",
+    "illustrative_ap_minutes": {
+      "manual_baseline": 192,
+      "with_invoice_flow": 44,
+      "assumptions": "12 min/invoice manual, 4 min/exception with evidence pre-assembled"
+    }
+  },
+  "gates": {
+    "false_auto_submits_is_zero": true,
+    "no_downstream_duplicates": true
+  }
+}

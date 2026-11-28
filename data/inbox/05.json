@@ -1,0 +1,14 @@
+{
+  "message_id": "<gx-7781@globex-logistics.example>",
+  "from": "ar@supplier.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice GX-7781",
+  "received_at": "2026-11-24T09:05:00Z",
+  "body": "Invoice for October freight.",
+  "attachments": [
+    {
+      "filename": "05_ambiguous_supplier.pdf",
+      "path": "data/documents/05_ambiguous_supplier.pdf"
+    }
+  ]
+}
