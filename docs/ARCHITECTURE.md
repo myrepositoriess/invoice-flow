@@ -77,9 +77,19 @@ stateDiagram-v2
   SUBMISSION_UNKNOWN --> READY_TO_SUBMIT: lookup finds nothing → bounded retry
   READY_TO_SUBMIT --> AWAITING_REVIEW: P2P validation error
   PROCESSING --> FAILED: unexpected error / retries exhausted (dead-letter)
+  NOT_INVOICE --> TRIAGE: v1.1 (planned)
+  TRIAGE --> QUEUED: reclassify as invoice (runs extract for the first time)
+  note right of NOT_INVOICE
+    Prototype: terminal, archived with its email, no reviewer.
+  end note
 ```
 
 Each step's output is saved in `step_runs`, and the canonical invoice is saved after each step. `next_step` is the resume pointer. A correction to the total resumes at `validate`. A supplier or PO change resumes at `enrich`. Nothing ever resumes before `normalize`, so OCR and LLM work is never repeated or paid for twice.
+
+**Two review paths are incomplete in the prototype** and are scheduled for v1.1 (section 6):
+
+- **Non-invoices have no reviewer.** `NOT_INVOICE` is terminal: statements of account, credit notes, remittance advices and anything without invoice language are archived with their email, but no person looks at them, so a misclassified invoice would go unpaid. v1.1 adds a triage queue (or, at minimum, a sampled audit) with a *reclassify as invoice* action. A reclassified document has never been extracted, so it enters at `extract`; this is the one entry point before `normalize`, and it does not repeat any work.
+- **Reviewers cannot key in line items.** An unfamiliar layout correctly goes to a person (`DOC_TYPE_UNCERTAIN`), and header fields can be corrected, but lines cannot be added, edited or removed. When the extractor reads no lines (`NO_LINE_ITEMS`, a `fail` that cannot be approved), the reviewer's only option is to reject. v1.1 adds line-item correction through the same `ReviewService` path (parsed values, reason required, audited), resuming at `enrich` so the new lines are matched to PO lines.
 
 ## 3. Data model: five layers per field
 
@@ -140,7 +150,7 @@ The P2P mock is **deliberately not idempotent**: two creates make two invoices, 
 | Release | Scope |
 |---|---|
 | **v1 (this design; prototype covers the core path)** | Mailbox intake, PDF and image invoices, one invoice per attachment, PO and non-PO flows, the rule set in the brief, review queue (API/CLI), safe P2P submission, audit and lineage, golden-set eval in CI. **Shadow mode first:** run on live mail without submitting, and compare against what AP did. |
-| v1.1 | LLM extractor alongside heuristics, with disagreement between them used as a signal. Reviewer UI with page images and highlighted evidence. Corrections fed back into the golden set. |
+| v1.1 | LLM extractor alongside heuristics, with disagreement between them used as a signal. Reviewer UI with page images and highlighted evidence. **Line-item correction** (add, edit or remove lines) so an invoice the extractor could not read can be completed rather than only rejected. **Non-invoice triage queue** (or sampled audit) with a reclassify action, so a misclassified invoice cannot be silently archived. Corrections fed back into the golden set. |
 | v2 | Multi-invoice PDF splitting, credit notes, freight/discount allocation across lines, partial receipts (3-way match with goods receipts), supplier-portal intake. STP turned on per supplier as each one's measured precision earns it. |
 | v3 | Agentic exception work: gathering evidence, drafting supplier queries, proposing PO-line mappings. **Agents still only propose.** Decision and submission stay deterministic. |
 

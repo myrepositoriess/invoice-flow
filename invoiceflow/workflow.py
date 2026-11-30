@@ -11,6 +11,9 @@ Properties:
   * `next_step` is the resume pointer; a human correction moves it back only as far as needed,
     so OCR/LLM extraction is never re-run (and never re-billed) because someone fixed a PO number
   * each step is safe to re-run (pure, or guarded by idempotency keys in submission)
+  * a step's bookkeeping (step_runs row, case state + resume pointer, audit event, follow-up job) commits
+    in ONE transaction, so state and history can never disagree; the step's own work (OCR, LLM, P2P)
+    runs outside any transaction
   * transient failures are retried by the job runner with backoff; the step re-runs, earlier ones do not
 
 In production this maps 1:1 onto Temporal/Step Functions activities; the step functions would not change.
@@ -45,6 +48,7 @@ class StepOutcome:
     state: str
     output: dict = field(default_factory=dict)
     route: Optional[str] = None
+    followup: Optional[tuple[str, float]] = None   # (job kind, delay seconds) queued with the state change
 
 
 class Workflow:
@@ -62,36 +66,51 @@ class Workflow:
             component = (f"{self.extractor.name}@{self.extractor.version}" if step == "extract"
                          else f"rules:{rules.ruleset_version()}" if step == "validate"
                          else f"{step}@{COMPONENT_VERSIONS.get(step, '1.0.0')}")
-            run_id = self.store.start_step(case_id, step, case["generation"], component)
-            self.store.update_case(case_id, state="PROCESSING")
+            with self.store.transaction():
+                run_id = self.store.start_step(case_id, step, case["generation"], component)
+                self.store.update_case(case_id, state="PROCESSING")
             try:
-                out: StepOutcome = getattr(self, f"_step_{step}")(case_id, inv)
+                out: StepOutcome = getattr(self, f"_step_{step}")(case_id, inv)   # no transaction held here
             except TransientError as e:
-                self.store.finish_step(run_id, "retryable_error", error=str(e))
-                self.store.event(case_id, "step.transient_error", {"step": step, "error": str(e)})
+                with self.store.transaction():
+                    self.store.finish_step(run_id, "retryable_error", error=str(e))
+                    self.store.event(case_id, "step.transient_error", {"step": step, "error": str(e)})
                 raise
             except Exception as e:  # unexpected: park the case, keep the evidence
-                self.store.finish_step(run_id, "error", error=traceback.format_exc()[-2000:])
-                self.store.update_case(case_id, state="FAILED", next_step=step, invoice=inv.model_dump())
-                self.store.event(case_id, "step.failed", {"step": step, "error": repr(e)})
+                with self.store.transaction():
+                    self.store.finish_step(run_id, "error", error=traceback.format_exc()[-2000:])
+                    self.store.update_case(case_id, state="FAILED", next_step=step, invoice=inv.model_dump())
+                    self.store.event(case_id, "step.failed", {"step": step, "error": repr(e)})
                 return "FAILED"
-            self.store.finish_step(run_id, "ok", out.output)
-            self.store.update_case(case_id, state=out.state, next_step=out.next_step,
-                                   route=out.route if out.route is not None else inv.route,
-                                   invoice=inv.model_dump())
-            self.store.event(case_id, f"step.{step}.completed", {"state": out.state, **_brief(out.output)})
+            self._complete(case_id, run_id, inv, out, f"step.{step}.completed",
+                           {"state": out.state, **_brief(out.output)})
             step, state = out.next_step, out.state
             if out.state in ("AWAITING_REVIEW",):
                 break
         return state
 
+    def _complete(self, case_id: str, run_id: int, inv: Invoice, out: StepOutcome, event: str,
+                  payload: dict) -> None:
+        """Record a finished step atomically: journal row, case state + resume pointer, audit event, follow-up."""
+        with self.store.transaction():
+            self.store.finish_step(run_id, "ok", out.output)
+            self.store.update_case(case_id, state=out.state, next_step=out.next_step,
+                                   route=out.route if out.route is not None else inv.route,
+                                   invoice=inv.model_dump())
+            self.store.event(case_id, event, payload)
+            if out.followup:
+                kind, delay = out.followup
+                self.store.enqueue(case_id, kind, delay_seconds=delay)
+
     def resume(self, case_id: str, from_step: str, actor: str, reason: str) -> None:
-        case = self.store.get_case(case_id)
-        reused = STEPS[:STEPS.index(from_step)]
-        self.store.update_case(case_id, next_step=from_step, generation=case["generation"] + 1, state="QUEUED")
-        self.store.event(case_id, "workflow.resumed", {"from_step": from_step, "reused_steps": reused,
-                                                       "reason": reason}, actor=actor, actor_type="human")
-        self.store.enqueue(case_id, "process")
+        with self.store.transaction():
+            case = self.store.get_case(case_id)
+            reused = STEPS[:STEPS.index(from_step)]
+            self.store.update_case(case_id, next_step=from_step, generation=case["generation"] + 1,
+                                   state="QUEUED")
+            self.store.event(case_id, "workflow.resumed", {"from_step": from_step, "reused_steps": reused,
+                                                           "reason": reason}, actor=actor, actor_type="human")
+            self.store.enqueue(case_id, "process")
 
     # ---------------- steps ----------------
     def _text_path(self, sha: str) -> Path:
@@ -166,12 +185,11 @@ class Workflow:
         case = self.store.get_case(case_id)
         inv = Invoice(**case["invoice"])
         run_id = self.store.start_step(case_id, "reconcile", case["generation"], "submit@1.0.0")
-        res = self.submitter.reconcile(case_id, inv)
+        res = self.submitter.reconcile(case_id, inv)          # P2P lookup: outside any transaction
         out = self._submit_outcome(case_id, inv, res)
-        self.store.finish_step(run_id, "ok", out.output)
-        self.store.update_case(case_id, state=out.state, next_step=out.next_step, route=out.route or inv.route,
-                               invoice=inv.model_dump())
-        self.store.event(case_id, "submission.reconciled", out.output)
+        if out.route is None:
+            out.route = inv.route
+        self._complete(case_id, run_id, inv, out, "submission.reconciled", out.output)
         return out.state
 
     def _submit_outcome(self, case_id: str, inv: Invoice, res) -> StepOutcome:
@@ -180,8 +198,8 @@ class Workflow:
             inv.source["p2p_ref"] = res.p2p_ref
             return StepOutcome(None, "SUBMITTED", out)
         if res.status == "UNKNOWN":
-            self.store.enqueue(case_id, "reconcile", delay_seconds=RECONCILE_DELAY_SECONDS)
-            return StepOutcome(None, "SUBMISSION_UNKNOWN", out)
+            return StepOutcome(None, "SUBMISSION_UNKNOWN", out,
+                               followup=("reconcile", RECONCILE_DELAY_SECONDS))
         if res.status == "DUPLICATE":
             inv.route = "DUPLICATE"
             return StepOutcome(None, "DUPLICATE", out, route="DUPLICATE")
@@ -221,12 +239,14 @@ class Worker:
                     self.store.finish_job(job["id"], "done")
                 except TransientError as e:
                     attempts = job["attempts"] + 1
-                    if attempts >= MAX_JOB_ATTEMPTS:
-                        self.store.finish_job(job["id"], "dead", str(e))
-                        self.store.update_case(job["case_id"], state="FAILED")
-                        self.store.event(job["case_id"], "job.dead_lettered", {"kind": job["kind"], "error": str(e)})
-                    else:
-                        self.store.retry_job(job["id"], delay_seconds=2 ** attempts, error=str(e))
-                        self.store.event(job["case_id"], "job.retry_scheduled",
-                                         {"kind": job["kind"], "attempt": attempts, "error": str(e)})
+                    with self.store.transaction():
+                        if attempts >= MAX_JOB_ATTEMPTS:
+                            self.store.finish_job(job["id"], "dead", str(e))
+                            self.store.update_case(job["case_id"], state="FAILED")
+                            self.store.event(job["case_id"], "job.dead_lettered",
+                                             {"kind": job["kind"], "error": str(e)})
+                        else:
+                            self.store.retry_job(job["id"], delay_seconds=2 ** attempts, error=str(e))
+                            self.store.event(job["case_id"], "job.retry_scheduled",
+                                             {"kind": job["kind"], "attempt": attempts, "error": str(e)})
         return n

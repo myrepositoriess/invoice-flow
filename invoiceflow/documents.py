@@ -63,7 +63,8 @@ def classify(doc: DocumentText) -> tuple[str, str]:
     """Deterministic triage. Returns (document_type, reason).
 
     Conservative by design: anything that is not clearly an invoice is kept out of the invoice workflow
-    but still archived with its email, so nothing is silently dropped.
+    but still archived with its email. Nobody reviews archived documents yet: a triage queue with a
+    reclassify action is planned for v1.1 (docs/ARCHITECTURE.md, section 2).
     """
     text = "\n".join(doc.pages).lower()
     head = "\n".join(text.splitlines()[:8])

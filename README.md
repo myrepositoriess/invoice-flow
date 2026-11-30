@@ -150,6 +150,8 @@ python -m invoiceflow eval --corpus sample_inv --extractor replay-only --against
 - One invoice per attachment. Multi-invoice PDFs and credit notes are v2.
 - Freight and discounts are checked at header level, not allocated to PO lines. There is no goods-receipt (3-way) match.
 - The review interface is the CLI and REST API. There is no UI and no page-image highlighting yet.
+- Reviewers cannot add, edit or remove line items, so an invoice the extractor reads no lines from (`NO_LINE_ITEMS`, e.g. the unseen-layout case C0017) can only be rejected. Line-item correction is v1.1.
+- `NOT_INVOICE` is terminal: statements, credit notes and remittances are archived with their email but nobody reviews them, so a misclassified invoice would not be caught. A triage queue (or sampled audit) with a reclassify action is v1.1.
 - SQLite and an in-process job runner stand in for Postgres and Temporal. Single process.
 - The Claude extractor is unit- and integration-tested offline (fake client, mocked HTTP, fallback path) but has not yet been run live: no API key in the build environment, so there are no LLM accuracy numbers yet (see above to produce them).
 - Known gap TC-06 / SM-05: no rule compares remit-to / bank details with the Supplier Master, so a bank-change invoice auto-submits. Documented as a known gap in `sample_inv/eval_plan.json` and an xfail test.

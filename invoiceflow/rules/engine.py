@@ -15,11 +15,12 @@ Outcomes:
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import dataclass
 from typing import Callable, Optional
 
 from ..enterprise import EnterpriseSystems
-from ..models import Invoice, RuleResult
+from ..models import HEADER_FIELDS, Invoice, RuleResult
 
 ROLE_RANK = {"viewer": 0, "ap_specialist": 1, "ap_manager": 2}
 
@@ -75,6 +76,25 @@ def can_approve(role: str, required: Optional[str]) -> bool:
     return required is not None and ROLE_RANK.get(role, -1) >= ROLE_RANK[required]
 
 
+LINE_ATTRS = ("description", "quantity", "unit_price", "amount")
+
+
+def approval_basis(inv: Invoice, res: RuleResult) -> str:
+    """Fingerprint of exactly what an approver signed off: the exception (rule version, code, details)
+    plus every final header and line value. Any later change to the invoice, whether a correction,
+    a different supplier or PO, or new enterprise data, produces a different fingerprint, so the old
+    approval stops applying and the exception goes back to an authorised person."""
+    snapshot = {
+        "rule": f"{res.rule_id}@{res.rule_version}",
+        "code": res.code,
+        "details": res.details,
+        "fields": {k: inv.val(k) for k in HEADER_FIELDS},
+        "lines": [{"po_line": li.po_line, **{a: li.field(a).final for a in LINE_ATTRS}} for li in inv.lines],
+    }
+    blob = json.dumps(snapshot, sort_keys=True, default=str)
+    return "ab-" + hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
 def evaluate(inv: Invoice, ent: EnterpriseSystems, case_id: str) -> list[RuleResult]:
     ctx = Ctx(inv, ent, case_id)
     results: list[RuleResult] = []
@@ -82,12 +102,21 @@ def evaluate(inv: Invoice, ent: EnterpriseSystems, case_id: str) -> list[RuleRes
         for res in r.fn(ctx) or []:
             res.rule_id, res.rule_version = r.id, r.version
             results.append(res)
-    # apply recorded human approvals (only to exceptions that permit it, only by a sufficient role)
+    # Apply recorded human approvals: only to exceptions that permit it, only by a sufficient role,
+    # and only while the invoice is still exactly what the approver saw (same fingerprint).
     for res in results:
         if res.outcome != "review":
             continue
-        appr = next((a for a in reversed(inv.approvals) if a.code == res.code), None)
-        if appr and can_approve(appr.role, res.overridable_by):
+        approvals = [a for a in inv.approvals if a.code == res.code and can_approve(a.role, res.overridable_by)]
+        if not approvals:
+            continue
+        basis = approval_basis(inv, res)
+        appr = next((a for a in reversed(approvals) if a.basis == basis), None)
+        if appr:
             res.outcome = "overridden"
             res.override = appr.model_dump()
+        else:
+            last = approvals[-1]
+            res.message += (f" (approval by {last.by} at {last.at} no longer applies: "
+                            f"the invoice changed after it was approved)")
     return results

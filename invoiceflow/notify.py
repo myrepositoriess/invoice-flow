@@ -242,29 +242,23 @@ class NotificationDispatcher:
     def collect(self) -> int:
         """Turn new events into pending notifications. Cursor + rows commit together (exactly-once)."""
         conn = self.store.conn
-        with self.store._lock:
-            conn.execute("BEGIN IMMEDIATE")
-            try:
-                last = self._cursor()
-                rows = conn.execute("SELECT * FROM events WHERE seq>? ORDER BY seq", (last,)).fetchall()
-                created = 0
-                for r in rows:
-                    ev = {**dict(r), "payload": json.loads(r["payload_json"] or "{}")}
-                    for a in alerts_for(ev):
-                        body = {**self._case_context(ev["case_id"]), **a.details}
-                        cur = conn.execute(
-                            "INSERT OR IGNORE INTO notifications(event_seq,kind,case_id,severity,channel,title,"
-                            "body_json,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
-                            (ev["seq"], a.kind, ev["case_id"], a.severity, a.channel, a.title,
-                             json.dumps(body, default=str), "pending", utcnow()))
-                        created += cur.rowcount
-                    last = ev["seq"]
-                conn.execute("INSERT INTO notification_cursor VALUES(?,?) ON CONFLICT(name) DO UPDATE SET "
-                             "last_seq=excluded.last_seq", (self.CURSOR, last))
-                conn.execute("COMMIT")
-            except Exception:
-                conn.execute("ROLLBACK")
-                raise
+        with self.store.transaction():
+            last = self._cursor()
+            rows = conn.execute("SELECT * FROM events WHERE seq>? ORDER BY seq", (last,)).fetchall()
+            created = 0
+            for r in rows:
+                ev = {**dict(r), "payload": json.loads(r["payload_json"] or "{}")}
+                for a in alerts_for(ev):
+                    body = {**self._case_context(ev["case_id"]), **a.details}
+                    cur = conn.execute(
+                        "INSERT OR IGNORE INTO notifications(event_seq,kind,case_id,severity,channel,title,"
+                        "body_json,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                        (ev["seq"], a.kind, ev["case_id"], a.severity, a.channel, a.title,
+                         json.dumps(body, default=str), "pending", utcnow()))
+                    created += cur.rowcount
+                last = ev["seq"]
+            conn.execute("INSERT INTO notification_cursor VALUES(?,?) ON CONFLICT(name) DO UPDATE SET "
+                         "last_seq=excluded.last_seq", (self.CURSOR, last))
         return created
 
     def _case_context(self, case_id: Optional[str]) -> dict:

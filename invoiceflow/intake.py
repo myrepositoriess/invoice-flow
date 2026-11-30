@@ -21,6 +21,18 @@ ALLOWED_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 
 
 def ingest_email(store: Store, email: dict, var: Path) -> dict:
+    """Ingest one mailbox event atomically.
+
+    The message-id record, the attachment hashes, the new cases, their audit events and their queued jobs
+    commit together. A crash part-way leaves nothing behind, so the at-least-once redelivery processes the
+    email again from scratch instead of finding a hash that points to a case that was never created.
+    Blob files may be written before a rollback; they are content-addressed, so a retry reuses them.
+    """
+    with store.transaction():
+        return _ingest_email(store, email, var)
+
+
+def _ingest_email(store: Store, email: dict, var: Path) -> dict:
     mid = email["message_id"]
     if not store.record_email(mid, email.get("received_at", ""), email.get("from", ""), email.get("subject", ""),
                               email.get("body", "")):

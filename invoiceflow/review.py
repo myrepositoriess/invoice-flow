@@ -6,11 +6,13 @@ Every action:
   3. writes a correction/approval layer, never overwriting the extracted or enterprise value
   4. appends an audit event with before/after, reviewer, role and reason
   5. resumes the workflow from the earliest step the change affects, reusing everything before it
+  Steps 3 to 5 commit as one transaction: the audit log never records an action that didn't take effect.
 
 AI never calls these: there is no AI identity in the user directory, so it cannot approve anything.
 """
 from __future__ import annotations
 
+import functools
 from decimal import Decimal
 from typing import Any, Optional
 
@@ -18,7 +20,7 @@ from .db import Store
 from .enterprise import EnterpriseSystems
 from .models import Approval, Correction, Invoice
 from .normalize import ISO_CURRENCIES, parse_date, parse_number
-from .rules.engine import can_approve
+from .rules.engine import approval_basis, can_approve
 from .workflow import Workflow
 
 EDIT_ROLES = {"ap_specialist", "ap_manager"}
@@ -33,6 +35,15 @@ ENRICH_FIELDS = {"supplier_name", "supplier_tax_id", "supplier_id", "po_number",
 
 class ReviewError(Exception):
     pass
+
+
+def _atomic(method):
+    """Run a review action in one store transaction (any ReviewError rolls back everything it wrote)."""
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self.store.transaction():
+            return method(self, *args, **kwargs)
+    return wrapper
 
 
 class ReviewService:
@@ -83,6 +94,7 @@ class ReviewService:
         return {"case_id": case_id, "resumed_from": from_step}
 
     # ---------- actions ----------
+    @_atomic
     def correct_field(self, case_id: str, field: str, value: Any, user_id: str, reason: str,
                       line: Optional[int] = None) -> dict:
         user = self._actor(user_id)
@@ -102,6 +114,7 @@ class ReviewService:
                           "reason": reason, "extracted_raw": fv.raw}, actor=user["user_id"], actor_type="human")
         return self._save_and_resume(case_id, inv, "enrich" if field in ENRICH_FIELDS else "validate", user, reason)
 
+    @_atomic
     def verify_fields(self, case_id: str, user_id: str, reason: str, fields: Optional[list[str]] = None) -> dict:
         """Confirm low-confidence values as correct after checking them against the document image."""
         user = self._actor(user_id)
@@ -125,6 +138,7 @@ class ReviewService:
                          actor=user["user_id"], actor_type="human")
         return self._save_and_resume(case_id, inv, "validate", user, reason)
 
+    @_atomic
     def resolve_supplier(self, case_id: str, supplier_id: str, user_id: str, reason: str) -> dict:
         user = self._actor(user_id)
         _, inv = self._load(case_id)
@@ -140,6 +154,7 @@ class ReviewService:
                           "reason": reason}, actor=user["user_id"], actor_type="human")
         return self._save_and_resume(case_id, inv, "enrich", user, reason)
 
+    @_atomic
     def approve(self, case_id: str, code: str, user_id: str, reason: str) -> dict:
         user = self._actor(user_id)
         if not reason:
@@ -152,12 +167,15 @@ class ReviewService:
             raise ReviewError(f"{code} cannot be approved; the data must be corrected or the invoice rejected")
         if not can_approve(user["role"], issue.overridable_by):
             raise ReviewError(f"{code} requires role {issue.overridable_by}; {user_id} is {user['role']}")
-        inv.approvals.append(Approval(code=code, by=user["user_id"], role=user["role"], reason=reason))
+        basis = approval_basis(inv, issue)
+        inv.approvals.append(Approval(code=code, by=user["user_id"], role=user["role"], reason=reason, basis=basis))
         self.store.event(case_id, "review.exception_approved",
                          {"code": code, "rule": issue.rule_id, "rule_version": issue.rule_version,
-                          "details": issue.details, "reason": reason}, actor=user["user_id"], actor_type="human")
+                          "details": issue.details, "basis": basis, "reason": reason},
+                         actor=user["user_id"], actor_type="human")
         return self._save_and_resume(case_id, inv, "validate", user, reason)
 
+    @_atomic
     def reject(self, case_id: str, user_id: str, reason: str) -> dict:
         user = self._actor(user_id)
         _, inv = self._load(case_id)

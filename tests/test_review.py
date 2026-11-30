@@ -49,3 +49,41 @@ def test_cannot_act_on_case_not_awaiting_review(app, ingest):
     ingest("01.json")
     with pytest.raises(ReviewError, match="not awaiting review"):
         app.review.approve("C0001", "PRICE_VARIANCE", "bob", "x")
+
+
+def _rule(app, case_id, code):
+    inv = app.store.get_case(case_id)["invoice"]
+    return next(r for r in inv["validation"] if r["code"] == code)
+
+
+def test_approval_lapses_when_invoice_changes_after_sign_off(app, ingest):
+    # 04: closed PO (fail, keeps the case in review) + $600 PO overage (review, ap_manager)
+    ingest("04.json")
+    app.review.approve("C0001", "PO_BALANCE_EXCEEDED", "bob", "budget top-up pending")
+    app.run()
+    assert _rule(app, "C0001", "PO_BALANCE_EXCEEDED")["outcome"] == "overridden"
+
+    # A specialist inflates the invoice after the manager approved the $600 overage
+    app.review.correct_field("C0001", "subtotal", "50000", "alice", "supplier re-sent")
+    app.run()
+    res = _rule(app, "C0001", "PO_BALANCE_EXCEEDED")
+    assert res["outcome"] == "review"
+    assert "no longer applies" in res["message"]
+    assert app.store.get_case("C0001")["state"] == "AWAITING_REVIEW"
+
+    # The manager can approve the new figure; that approval carries the new fingerprint
+    app.review.approve("C0001", "PO_BALANCE_EXCEEDED", "bob", "re-checked at 50,000")
+    app.run()
+    assert _rule(app, "C0001", "PO_BALANCE_EXCEEDED")["outcome"] == "overridden"
+    bases = [a["basis"] for a in app.store.get_case("C0001")["invoice"]["approvals"]]
+    assert len(bases) == 2 and bases[0] != bases[1] and all(bases)
+
+
+def test_approval_survives_revalidation_when_nothing_changed(app, ingest):
+    ingest("02.json")
+    app.review.approve("C0001", "PRICE_VARIANCE", "alice", "contract amendment #7")
+    app.run()
+    case = app.store.get_case("C0001")
+    assert case["state"] == "SUBMITTED"
+    ev = [e for e in app.store.events("C0001") if e["type"] == "review.exception_approved"][0]
+    assert ev["payload"]["basis"].startswith("ab-")
