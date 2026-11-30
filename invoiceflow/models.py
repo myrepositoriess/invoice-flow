@@ -114,6 +114,9 @@ class Approval(BaseModel):
     role: str
     reason: str
     at: str = Field(default_factory=utcnow)
+    # Fingerprint of the exception and every final invoice value at the moment of approval
+    # (rules.engine.approval_basis). The approval only counts while the invoice still matches it.
+    basis: Optional[str] = None
 
 
 HEADER_FIELDS = [

@@ -8,15 +8,20 @@ Tables:
   events       - append-only audit log; no update/delete methods exist on purpose
   jobs         - durable work queue (process / reconcile), with attempts and backoff
   outbox       - one row per downstream submission, keyed by the business idempotency key
+
+Atomicity: every state change that spans more than one write (a step finishing, a case resuming, an
+email being ingested) runs inside `Store.transaction()`, so case state, step journal, audit events and
+queued jobs can never disagree after a crash. External calls (OCR, LLM, P2P) never run inside one.
 """
 from __future__ import annotations
 
 import json
 import sqlite3
 import threading
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 
 from .models import utcnow
 
@@ -49,14 +54,66 @@ def _dumps(obj: Any) -> str:
     return json.dumps(obj, default=str, sort_keys=True)
 
 
+class _LockedConnection:
+    """The one shared SQLite connection, with every statement serialised on the store's lock.
+
+    The API serves requests from a thread pool on this connection. Without the lock, another thread's
+    statement could run inside (and be rolled back with) a transaction it knows nothing about.
+    """
+
+    def __init__(self, raw: sqlite3.Connection, lock: threading.RLock):
+        self._raw, self._lock = raw, lock
+
+    def execute(self, sql: str, args: tuple = ()) -> sqlite3.Cursor:
+        with self._lock:
+            return self._raw.execute(sql, args)
+
+    def executescript(self, script: str) -> sqlite3.Cursor:
+        with self._lock:
+            return self._raw.executescript(script)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._raw, name)
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
-        self.conn = sqlite3.connect(str(path), check_same_thread=False, isolation_level=None)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.executescript(SCHEMA)
         self._lock = threading.RLock()
+        raw = sqlite3.connect(str(path), check_same_thread=False, isolation_level=None)
+        raw.row_factory = sqlite3.Row
+        raw.execute("PRAGMA journal_mode=WAL")
+        raw.executescript(SCHEMA)
+        self.conn = _LockedConnection(raw, self._lock)
+        self._tx_depth = 0
+
+    # ---------- transactions ----------
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """Run a group of writes as one atomic unit: all of them land, or none do.
+
+        Reentrant: a nested call becomes a SAVEPOINT inside the outer transaction, so a helper that is
+        atomic on its own (e.g. Workflow.resume) stays atomic when called from a larger unit (a review).
+        The lock is held for the whole transaction, so other threads wait rather than interleave.
+        """
+        with self._lock:
+            if self._tx_depth == 0:
+                begin, commit, rollback = "BEGIN IMMEDIATE", "COMMIT", "ROLLBACK"
+            else:
+                sp = f"sp{self._tx_depth}"
+                begin, commit, rollback = f"SAVEPOINT {sp}", f"RELEASE {sp}", f"ROLLBACK TO {sp}; RELEASE {sp}"
+            self.conn.execute(begin)
+            self._tx_depth += 1
+            try:
+                yield
+            except BaseException:
+                self._tx_depth -= 1
+                for stmt in rollback.split("; "):
+                    self.conn.execute(stmt)
+                raise
+            else:
+                self._tx_depth -= 1
+                self.conn.execute(commit)
 
     # ---------- generic ----------
     def _one(self, sql: str, *args) -> Optional[sqlite3.Row]:
