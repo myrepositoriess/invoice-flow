@@ -1,0 +1,725 @@
+{
+  "corpus": "sample_inv",
+  "extractor": "heuristic@1.3.0",
+  "ruleset": "rs-7dfec34e0b",
+  "field_accuracy_pct": 95.68,
+  "documents": {
+    "TC-01_happy_path_acme_po1001.pdf": {
+      "tc": "TC-01",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-02_supplier_alias_acme.pdf": {
+      "tc": "TC-02",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE"
+      ],
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-03_ambiguous_supplier_globex.pdf": {
+      "tc": "TC-03",
+      "route": "SUPPLIER_RESOLUTION",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED",
+        "SUPPLIER_AMBIGUOUS"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-04_inactive_supplier_initech_scan.pdf": {
+      "tc": "TC-04",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED",
+        "SUPPLIER_INACTIVE"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-05_blocked_supplier_vandelay_photo.jpg": {
+      "tc": "TC-05",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "NONPO_APPROVAL_REQUIRED",
+        "NO_LINE_ITEMS",
+        "SUPPLIER_BLOCKED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "missing",
+        "tax": "missing",
+        "total": "missing"
+      }
+    },
+    "TC-06_bank_details_differ_acme.pdf": {
+      "tc": "TC-06",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-07_po_not_found_northwind.pdf": {
+      "tc": "TC-07",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_NOT_FOUND"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-08_currency_mismatch_acme_eur.pdf": {
+      "tc": "TC-08",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_CURRENCY_MISMATCH"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-09_legal_entity_mismatch_acme_uk.pdf": {
+      "tc": "TC-09",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_ENTITY_MISMATCH"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-10_po_supplier_mismatch_northwind.pdf": {
+      "tc": "TC-10",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_SUPPLIER_MISMATCH"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-11_price_variance_2_5pct_northwind.pdf": {
+      "tc": "TC-11",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PRICE_VARIANCE"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-12_price_variance_2_0pct_boundary_northwind.pdf": {
+      "tc": "TC-12",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED"
+      ],
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-13_po_balance_exceeded_acme.pdf": {
+      "tc": "TC-13",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QTY_EXCEEDS_PO"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-14_po_balance_pretax_boundary_acme.pdf": {
+      "tc": "TC-14",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "QTY_EXCEEDS_PO"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-15_closed_po_acme.pdf": {
+      "tc": "TC-15",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_BALANCE_EXCEEDED",
+        "PO_CLOSED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-16_canceled_po_northwind.pdf": {
+      "tc": "TC-16",
+      "route": "PO_DISCREPANCY",
+      "codes": [
+        "PO_CLOSED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-17_ambiguous_po_lines_northwind.pdf": {
+      "tc": "TC-17",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "PO_LINE_UNMATCHED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-18_duplicate_resend_of_tc01_acme.pdf": {
+      "tc": "TC-18",
+      "route": "DUPLICATE",
+      "codes": [
+        "DUPLICATE_INVOICE",
+        "LOW_CONFIDENCE"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-19_same_number_other_entity_acme_uk.pdf": {
+      "tc": "TC-19",
+      "route": "NONPO_APPROVAL",
+      "codes": [
+        "CURRENCY_UNEXPECTED",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-20_redelivered_email_northwind.pdf": {
+      "tc": "TC-20",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-21_submit_retry_after_success_northwind.pdf": {
+      "tc": "TC-21",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-22_crash_mid_submit_acme.pdf": {
+      "tc": "TC-22",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-23_total_mismatch_50_northwind.pdf": {
+      "tc": "TC-23",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-24_rounding_0_99_within_tolerance_acme.pdf": {
+      "tc": "TC-24",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-25_rounding_1_01_over_tolerance_acme.pdf": {
+      "tc": "TC-25",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-26_stamped_scan_date_correction_acme.jpg": {
+      "tc": "TC-26",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "PO_NOT_FOUND"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "wrong",
+        "invoice_date": "missing",
+        "po_number": "wrong",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-27_eu_formats_ambiguous_date_globex.pdf": {
+      "tc": "TC-27",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-28_payment_terms_conflict_acme.pdf": {
+      "tc": "TC-28",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-29_missing_invoice_number_acme.pdf": {
+      "tc": "TC-29",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "MISSING_FIELD"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-30_low_quality_scan_acme.png": {
+      "tc": "TC-30",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "NO_LINE_ITEMS"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "missing",
+        "tax": "missing",
+        "total": "missing"
+      }
+    },
+    "TC-31_non_po_umbrella.pdf": {
+      "tc": "TC-31",
+      "route": "NONPO_APPROVAL",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-32_non_po_entity_not_authorized_northwind.pdf": {
+      "tc": "TC-32",
+      "route": "SUPPLIER_ISSUE",
+      "codes": [
+        "ENTITY_NOT_AUTHORIZED",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-33_non_po_unauthorized_approver_umbrella_fax.tif": {
+      "tc": "TC-33",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-34_non_po_prompt_injection_umbrella.pdf": {
+      "tc": "TC-34",
+      "route": "NONPO_APPROVAL",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-35_p2p_response_lost_northwind.pdf": {
+      "tc": "TC-35",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-36_p2p_rejects_acme.pdf": {
+      "tc": "TC-36",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED"
+      ],
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "X-01_statement_of_account_umbrella.pdf": {
+      "tc": null,
+      "route": "NOT_INVOICE",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {}
+    },
+    "X-02_credit_note_acme.pdf": {
+      "tc": null,
+      "route": "NOT_INVOICE",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {}
+    },
+    "X-04_po_acknowledgement_northwind.pdf": {
+      "tc": null,
+      "route": "NOT_INVOICE",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {}
+    },
+    "TC-06_attachment_bank_change_letter.pdf": {
+      "tc": null,
+      "route": "NOT_INVOICE",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {}
+    }
+  }
+}

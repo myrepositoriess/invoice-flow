@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-33.non_po_unauthorize@umbrella-office.example>",
+  "from": "receivables@umbrella-office.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice UOS-6033",
+  "received_at": "2026-11-28T09:30:00Z",
+  "body": "Hello,\n\nPlease find attached invoice UOS-6033.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-33_non_po_unauthorized_approver_umbrella_fax.tif",
+      "path": "sample_inv/documents/TC-33_non_po_unauthorized_approver_umbrella_fax.tif"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-02.supplier_alias_acm@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2002",
+  "received_at": "2026-11-28T08:03:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2002.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-02_supplier_alias_acme.pdf",
+      "path": "sample_inv/documents/TC-02_supplier_alias_acme.pdf"
+    }
+  ]
+}

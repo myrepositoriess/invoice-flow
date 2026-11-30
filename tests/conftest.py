@@ -12,7 +12,7 @@ from invoiceflow.app import build_app  # noqa: E402
 
 @pytest.fixture
 def app(tmp_path):
-    return build_app(var=tmp_path / "var", extractor="heuristic", reset=True)
+    return build_app(var=tmp_path / "var", extractor="heuristic", reset=True, notifier="file")
 
 
 def inbox(name: str) -> dict:

@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-31.non_po_umbrella@umbrella-office.example>",
+  "from": "receivables@umbrella-office.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice UOS-6031",
+  "received_at": "2026-11-28T09:24:00Z",
+  "body": "Hello,\n\nPlease find attached invoice UOS-6031.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-31_non_po_umbrella.pdf",
+      "path": "sample_inv/documents/TC-31_non_po_umbrella.pdf"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-14.po_balance_pretax_@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2014",
+  "received_at": "2026-11-28T08:39:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2014.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-14_po_balance_pretax_boundary_acme.pdf",
+      "path": "sample_inv/documents/TC-14_po_balance_pretax_boundary_acme.pdf"
+    }
+  ]
+}

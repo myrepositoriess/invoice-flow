@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-07.po_not_found_north@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89107",
+  "received_at": "2026-11-28T08:18:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89107.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-07_po_not_found_northwind.pdf",
+      "path": "sample_inv/documents/TC-07_po_not_found_northwind.pdf"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-09.legal_entity_misma@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2009",
+  "received_at": "2026-11-28T08:24:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2009.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-09_legal_entity_mismatch_acme_uk.pdf",
+      "path": "sample_inv/documents/TC-09_legal_entity_mismatch_acme_uk.pdf"
+    }
+  ]
+}

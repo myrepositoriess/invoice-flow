@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-12.price_variance_2_0@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89112",
+  "received_at": "2026-11-28T08:33:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89112.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-12_price_variance_2_0pct_boundary_northwind.pdf",
+      "path": "sample_inv/documents/TC-12_price_variance_2_0pct_boundary_northwind.pdf"
+    }
+  ]
+}

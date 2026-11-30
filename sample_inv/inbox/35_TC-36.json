@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-36.p2p_rejects_acme@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2036",
+  "received_at": "2026-11-28T09:39:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2036.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-36_p2p_rejects_acme.pdf",
+      "path": "sample_inv/documents/TC-36_p2p_rejects_acme.pdf"
+    }
+  ]
+}

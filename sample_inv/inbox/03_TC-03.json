@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-03.ambiguous_supplier@globex.example>",
+  "from": "accounts@globex.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice GX-8102",
+  "received_at": "2026-11-28T08:06:00Z",
+  "body": "Hi team, invoice for this month's brokerage attached. Cheers",
+  "attachments": [
+    {
+      "filename": "TC-03_ambiguous_supplier_globex.pdf",
+      "path": "sample_inv/documents/TC-03_ambiguous_supplier_globex.pdf"
+    }
+  ]
+}

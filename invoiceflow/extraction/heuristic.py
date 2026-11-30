@@ -151,6 +151,12 @@ def get_extractor(name: Optional[str] = None):
     if name == "heuristic":
         return HeuristicExtractor()
     if name in ("claude", "replay"):
+        # LLM first, heuristic as fallback and cross-check (see extraction/fallback.py)
         from .claude import ClaudeExtractor
-        return ClaudeExtractor(replay_only=(name == "replay"))
+        from .fallback import FallbackExtractor
+        return FallbackExtractor(ClaudeExtractor(replay_only=(name == "replay")), HeuristicExtractor())
+    if name in ("claude-only", "replay-only"):
+        # the raw model with no fallback or cross-check: for measuring the model itself
+        from .claude import ClaudeExtractor
+        return ClaudeExtractor(replay_only=(name == "replay-only"))
     raise ValueError(f"unknown extractor {name}")

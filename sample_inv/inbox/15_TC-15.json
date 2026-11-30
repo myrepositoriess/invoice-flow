@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-15.closed_po_acme@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2015",
+  "received_at": "2026-11-28T08:42:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2015.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-15_closed_po_acme.pdf",
+      "path": "sample_inv/documents/TC-15_closed_po_acme.pdf"
+    }
+  ]
+}

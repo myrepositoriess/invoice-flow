@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-08.currency_mismatch_@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2008",
+  "received_at": "2026-11-28T08:21:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2008.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-08_currency_mismatch_acme_eur.pdf",
+      "path": "sample_inv/documents/TC-08_currency_mismatch_acme_eur.pdf"
+    }
+  ]
+}

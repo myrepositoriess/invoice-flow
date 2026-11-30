@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-28.payment_terms_conf@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2028",
+  "received_at": "2026-11-28T09:15:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2028.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-28_payment_terms_conflict_acme.pdf",
+      "path": "sample_inv/documents/TC-28_payment_terms_conflict_acme.pdf"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-05.blocked_supplier_v@vandelay.example>",
+  "from": "billing@vandelay.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice VI-20431",
+  "received_at": "2026-11-28T08:12:00Z",
+  "body": "Hello,\n\nPlease find attached invoice VI-20431.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-05_blocked_supplier_vandelay_photo.jpg",
+      "path": "sample_inv/documents/TC-05_blocked_supplier_vandelay_photo.jpg"
+    }
+  ]
+}

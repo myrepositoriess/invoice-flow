@@ -32,3 +32,21 @@ MAX_JOB_ATTEMPTS = 3
 MAX_SUBMIT_ATTEMPTS = 3
 RECONCILE_DELAY_SECONDS = 30
 P2P_RATE_LIMIT_PER_SECOND = 5.0
+
+# --- Anomaly notifications (invoiceflow/notify.py) ---
+# slack | file | console | off. Default: slack if SLACK_WEBHOOK_URL is set, else file (var/notifications.jsonl).
+NOTIFIER = os.environ.get("INVOICEFLOW_NOTIFIER")
+NOTIFY_MAX_ATTEMPTS = 5
+SLACK_TIMEOUT_SECONDS = 5.0
+# Logical channels; each can have its own webhook via SLACK_WEBHOOK_URL_<CHANNEL> (e.g. ..._AP_PURCHASING).
+NOTIFY_CHANNEL_BY_ROUTE = {
+    "NEEDS_CORRECTION": "#ap-review",
+    "SUPPLIER_RESOLUTION": "#ap-vendor-master",
+    "SUPPLIER_ISSUE": "#ap-vendor-master",
+    "PO_DISCREPANCY": "#ap-purchasing",
+    "NONPO_APPROVAL": "#ap-approvers",
+    "DUPLICATE": "#ap-review",
+    "DOWNSTREAM_REJECTED": "#ap-ops",
+}
+NOTIFY_OPS_CHANNEL = "#ap-ops"
+NOTIFY_ENG_CHANNEL = "#invoiceflow-oncall"
