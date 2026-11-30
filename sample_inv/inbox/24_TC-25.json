@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-25.rounding_1_01_over@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2025",
+  "received_at": "2026-11-28T09:06:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2025.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-25_rounding_1_01_over_tolerance_acme.pdf",
+      "path": "sample_inv/documents/TC-25_rounding_1_01_over_tolerance_acme.pdf"
+    }
+  ]
+}

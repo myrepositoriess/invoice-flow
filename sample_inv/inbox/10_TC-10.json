@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-10.po_supplier_mismat@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89110",
+  "received_at": "2026-11-28T08:27:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89110.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-10_po_supplier_mismatch_northwind.pdf",
+      "path": "sample_inv/documents/TC-10_po_supplier_mismatch_northwind.pdf"
+    }
+  ]
+}

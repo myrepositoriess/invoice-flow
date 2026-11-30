@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-16.canceled_po_northw@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89116",
+  "received_at": "2026-11-28T08:45:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89116.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-16_canceled_po_northwind.pdf",
+      "path": "sample_inv/documents/TC-16_canceled_po_northwind.pdf"
+    }
+  ]
+}

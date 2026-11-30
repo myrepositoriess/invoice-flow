@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-20.redelivered_email_@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89120",
+  "received_at": "2026-11-28T08:57:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89120.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-20_redelivered_email_northwind.pdf",
+      "path": "sample_inv/documents/TC-20_redelivered_email_northwind.pdf"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ As the assignment allows, this prototype was built with an AI coding assistant (
 
 ## Not verified in this environment
 
-- The **Claude extractor** (`invoiceflow/extraction/claude.py`) is implemented and unit-tested with a fake client (quote verification, confidence capping, cache/replay). It was **not run against the live API**, because the build sandbox had no outbound access. Run it with `INVOICEFLOW_EXTRACTOR=claude` and `ANTHROPIC_API_KEY` set, then `python -m invoiceflow eval --extractor claude`.
+- The **Claude extractor** (`invoiceflow/extraction/claude.py`) now uses a strict tool schema with a local schema check and runs behind `FallbackExtractor` (heuristic fallback + cross-check). It is tested offline with a fake client, a mocked HTTP transport and a full-corpus fallback run, but has **not been run against the live API** (no key in the build environment). To measure it: `ANTHROPIC_API_KEY=... python -m invoiceflow eval --corpus sample_inv --extractor claude --against heuristic`.
+- The **evaluation harness extension** (corpus support, reason-code checks, baselines and change detection), `sample_inv/eval_plan.json` and `tests/test_eval_corpus.py` were drafted with Claude; the expected reason codes per test case were mapped from the traceability matrix and should be reviewed by the author.
 
 Every line in the repository has been read, run and can be explained by the author.

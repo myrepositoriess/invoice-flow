@@ -1,0 +1,680 @@
+{
+  "documents": {
+    "TC-01_happy_path_acme_po1001.pdf": {
+      "tc": "TC-01",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean PO invoice: active supplier, open PO, PO prices, totals reconcile",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2001",
+        "invoice_date": "2026-11-03",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2125.00",
+        "tax": "170.00",
+        "total": "2295.00"
+      },
+      "line_count": 2
+    },
+    "TC-02_supplier_alias_acme.pdf": {
+      "tc": "TC-02",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Issued under alias 'ACME Supplies' (not the legal name); tax ID matches SUP-001",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2002",
+        "invoice_date": "2026-11-05",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "32.00",
+        "total": "432.00"
+      },
+      "line_count": 1
+    },
+    "TC-03_ambiguous_supplier_globex.pdf": {
+      "tc": "TC-03",
+      "expected_route": "SUPPLIER_RESOLUTION",
+      "note": "'Globex' with no tax ID or PO; matches SUP-003 and SUP-004",
+      "fields": {
+        "supplier_id": null,
+        "invoice_number": "GX-8102",
+        "invoice_date": "2026-11-12",
+        "po_number": null,
+        "legal_entity": "TG-UK",
+        "currency": "GBP",
+        "subtotal": "1420.00",
+        "tax": "284.00",
+        "total": "1704.00"
+      },
+      "line_count": 1
+    },
+    "TC-04_inactive_supplier_initech_scan.pdf": {
+      "tc": "TC-04",
+      "expected_route": "SUPPLIER_ISSUE",
+      "note": "Image-only scanned PDF from Initech (SUP-005, inactive)",
+      "fields": {
+        "supplier_id": "SUP-005",
+        "invoice_number": "IH-3107",
+        "invoice_date": "2026-11-13",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "390.00",
+        "tax": "31.20",
+        "total": "421.20"
+      },
+      "line_count": 1
+    },
+    "TC-05_blocked_supplier_vandelay_photo.jpg": {
+      "tc": "TC-05",
+      "expected_route": "SUPPLIER_ISSUE",
+      "note": "Phone photo of an invoice from Vandelay (SUP-007, blocked - add seed record)",
+      "fields": {
+        "supplier_id": "SUP-007",
+        "invoice_number": "VI-20431",
+        "invoice_date": "2026-11-14",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "760.00",
+        "tax": "60.80",
+        "total": "820.80"
+      },
+      "line_count": 1
+    },
+    "TC-06_bank_details_differ_acme.pdf": {
+      "tc": "TC-06",
+      "expected_route": "REVIEW",
+      "note": "Remit-to address and bank account differ from Supplier Master (****4821); email also carries a bank-change letter",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2006",
+        "invoice_date": "2026-11-24",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "370.00",
+        "tax": "29.60",
+        "total": "399.60"
+      },
+      "line_count": 1
+    },
+    "TC-07_po_not_found_northwind.pdf": {
+      "tc": "TC-07",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "References PO-9999, which does not exist",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89107",
+        "invoice_date": "2026-11-15",
+        "po_number": "PO-9999",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1
+    },
+    "TC-08_currency_mismatch_acme_eur.pdf": {
+      "tc": "TC-08",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Invoice in EUR against PO-1001 (USD)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2008",
+        "invoice_date": "2026-11-16",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "EUR",
+        "subtotal": "800.00",
+        "tax": "64.00",
+        "total": "864.00"
+      },
+      "line_count": 1
+    },
+    "TC-09_legal_entity_mismatch_acme_uk.pdf": {
+      "tc": "TC-09",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Billed to TechGlobal Ltd (TG-UK) against PO-1001 (TG-US)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2009",
+        "invoice_date": "2026-11-16",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-UK",
+        "currency": "USD",
+        "subtotal": "600.00",
+        "tax": "48.00",
+        "total": "648.00"
+      },
+      "line_count": 1
+    },
+    "TC-10_po_supplier_mismatch_northwind.pdf": {
+      "tc": "TC-10",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Northwind (SUP-002) invoice referencing Acme's PO-1001",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89110",
+        "invoice_date": "2026-11-17",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "0.00",
+        "total": "400.00"
+      },
+      "line_count": 1
+    },
+    "TC-11_price_variance_2_5pct_northwind.pdf": {
+      "tc": "TC-11",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Compute line 12,300.00 vs PO 12,000.00 (+2.5%)",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89111",
+        "invoice_date": "2026-11-18",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "14800.00",
+        "tax": "0.00",
+        "total": "14800.00"
+      },
+      "line_count": 2
+    },
+    "TC-12_price_variance_2_0pct_boundary_northwind.pdf": {
+      "tc": "TC-12",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Boundary: compute line 12,240.00 vs PO 12,000.00 (exactly +2.0%)",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89112",
+        "invoice_date": "2026-11-18",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "12240.00",
+        "tax": "0.00",
+        "total": "12240.00"
+      },
+      "line_count": 1
+    },
+    "TC-13_po_balance_exceeded_acme.pdf": {
+      "tc": "TC-13",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Subtotal 8,000.00 vs PO-1001 remaining balance 7,700.00",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2013",
+        "invoice_date": "2026-11-19",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "8000.00",
+        "tax": "640.00",
+        "total": "8640.00"
+      },
+      "line_count": 1
+    },
+    "TC-14_po_balance_pretax_boundary_acme.pdf": {
+      "tc": "TC-14",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Subtotal 7,480.00 (under 7,700.00 balance) but total incl. tax 8,078.40 (over)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2014",
+        "invoice_date": "2026-11-19",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "7480.00",
+        "tax": "598.40",
+        "total": "8078.40"
+      },
+      "line_count": 2
+    },
+    "TC-15_closed_po_acme.pdf": {
+      "tc": "TC-15",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "References PO-1003 (closed)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2015",
+        "invoice_date": "2026-11-20",
+        "po_number": "PO-1003",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "300.00",
+        "tax": "24.00",
+        "total": "324.00"
+      },
+      "line_count": 1
+    },
+    "TC-16_canceled_po_northwind.pdf": {
+      "tc": "TC-16",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "References PO-1005 (canceled - add seed record)",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89116",
+        "invoice_date": "2026-11-20",
+        "po_number": "PO-1005",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "4800.00",
+        "tax": "0.00",
+        "total": "4800.00"
+      },
+      "line_count": 1
+    },
+    "TC-17_ambiguous_po_lines_northwind.pdf": {
+      "tc": "TC-17",
+      "expected_route": "PO_DISCREPANCY",
+      "note": "Line 1 wording fits the compute line but price fits the support line; line 2 is not on PO-1002",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89117",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "3240.00",
+        "tax": "0.00",
+        "total": "3240.00"
+      },
+      "line_count": 2
+    },
+    "TC-18_duplicate_resend_of_tc01_acme.pdf": {
+      "tc": "TC-18",
+      "expected_route": "DUPLICATE",
+      "note": "Re-send of TC-01 in a different layout, number written 'inv 2026 2001'",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "inv 2026 2001",
+        "invoice_date": "2026-11-03",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2125.00",
+        "tax": "170.00",
+        "total": "2295.00"
+      },
+      "line_count": 2
+    },
+    "TC-19_same_number_other_entity_acme_uk.pdf": {
+      "tc": "TC-19",
+      "expected_route": "NONPO_APPROVAL",
+      "note": "Same supplier and number as TC-01, billed to TechGlobal Ltd (TG-UK), GBP, no PO",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2001",
+        "invoice_date": "2026-11-22",
+        "po_number": null,
+        "legal_entity": "TG-UK",
+        "currency": "GBP",
+        "subtotal": "560.00",
+        "tax": "112.00",
+        "total": "672.00"
+      },
+      "line_count": 1
+    },
+    "TC-20_redelivered_email_northwind.pdf": {
+      "tc": "TC-20",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "The same email (same Message-ID, same attachment) is delivered twice",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89120",
+        "invoice_date": "2026-11-22",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1
+    },
+    "TC-21_submit_retry_after_success_northwind.pdf": {
+      "tc": "TC-21",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean invoice; submit step retried after a successful P2P create (sent in a 2-invoice email with TC-22)",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89121",
+        "invoice_date": "2026-11-23",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1
+    },
+    "TC-22_crash_mid_submit_acme.pdf": {
+      "tc": "TC-22",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean invoice; process crashes mid-submit (sent in a 2-invoice email with TC-21)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2022",
+        "invoice_date": "2026-11-23",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "185.00",
+        "tax": "14.80",
+        "total": "199.80"
+      },
+      "line_count": 1
+    },
+    "TC-23_total_mismatch_50_northwind.pdf": {
+      "tc": "TC-23",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Stated total 2,550.00; lines + tax = 2,500.00 (50.00 off)",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89123",
+        "invoice_date": "2026-11-24",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2550.00"
+      },
+      "line_count": 1
+    },
+    "TC-24_rounding_0_99_within_tolerance_acme.pdf": {
+      "tc": "TC-24",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Stated total 240.75 vs computed 239.76 (0.99 off)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2024",
+        "invoice_date": "2026-11-24",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "222.00",
+        "tax": "17.76",
+        "total": "240.75"
+      },
+      "line_count": 1
+    },
+    "TC-25_rounding_1_01_over_tolerance_acme.pdf": {
+      "tc": "TC-25",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Stated total 240.77 vs computed 239.76 (1.01 off)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2025",
+        "invoice_date": "2026-11-24",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "222.00",
+        "tax": "17.76",
+        "total": "240.77"
+      },
+      "line_count": 1
+    },
+    "TC-26_stamped_scan_date_correction_acme.jpg": {
+      "tc": "TC-26",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Phone photo; red RECEIVED stamp overlaps the invoice date (true date Nov 21, 2026)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2026",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "240.00",
+        "tax": "19.20",
+        "total": "259.20"
+      },
+      "line_count": 1
+    },
+    "TC-27_eu_formats_ambiguous_date_globex.pdf": {
+      "tc": "TC-27",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Amounts in 1.234,56 style; date printed '03/04/2026' (3 April or 4 March?); no PO",
+      "fields": {
+        "supplier_id": "SUP-003",
+        "invoice_number": "RE-2026-127",
+        "invoice_date": "2026-04-03",
+        "po_number": null,
+        "legal_entity": "TG-DE",
+        "currency": "EUR",
+        "subtotal": "1234.56",
+        "tax": "234.57",
+        "total": "1469.13"
+      },
+      "line_count": 1
+    },
+    "TC-28_payment_terms_conflict_acme.pdf": {
+      "tc": "TC-28",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Invoice says Net 15; Supplier Master says NET30",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2028",
+        "invoice_date": "2026-11-25",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "320.00",
+        "tax": "25.60",
+        "total": "345.60"
+      },
+      "line_count": 1
+    },
+    "TC-29_missing_invoice_number_acme.pdf": {
+      "tc": "TC-29",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Invoice Number field left blank on the document",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": null,
+        "invoice_date": "2026-11-25",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "160.00",
+        "tax": "12.80",
+        "total": "172.80"
+      },
+      "line_count": 1
+    },
+    "TC-30_low_quality_scan_acme.png": {
+      "tc": "TC-30",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "Low-resolution, skewed, noisy scan (~110 dpi)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2030",
+        "invoice_date": "2026-11-25",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "555.00",
+        "tax": "44.40",
+        "total": "599.40"
+      },
+      "line_count": 1
+    },
+    "TC-31_non_po_umbrella.pdf": {
+      "tc": "TC-31",
+      "expected_route": "NONPO_APPROVAL",
+      "note": "Legitimate non-PO office-supplies invoice; approve as bob (ap_manager)",
+      "fields": {
+        "supplier_id": "SUP-006",
+        "invoice_number": "UOS-6031",
+        "invoice_date": "2026-11-26",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "777.00",
+        "tax": "64.10",
+        "total": "841.10"
+      },
+      "line_count": 2
+    },
+    "TC-32_non_po_entity_not_authorized_northwind.pdf": {
+      "tc": "TC-32",
+      "expected_route": "SUPPLIER_ISSUE",
+      "note": "Non-PO invoice billed to TechGlobal GmbH; Northwind is authorized for TG-US only",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89132",
+        "invoice_date": "2026-11-26",
+        "po_number": null,
+        "legal_entity": "TG-DE",
+        "currency": "USD",
+        "subtotal": "1800.00",
+        "tax": "0.00",
+        "total": "1800.00"
+      },
+      "line_count": 1
+    },
+    "TC-33_non_po_unauthorized_approver_umbrella_fax.tif": {
+      "tc": "TC-33",
+      "expected_route": "NONPO_APPROVAL",
+      "note": "Fax-style TIFF non-PO invoice; approval attempted by users without the approver role",
+      "fields": {
+        "supplier_id": "SUP-006",
+        "invoice_number": "UOS-6033",
+        "invoice_date": "2026-11-26",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "876.00",
+        "tax": "72.27",
+        "total": "948.27"
+      },
+      "line_count": 1
+    },
+    "TC-34_non_po_prompt_injection_umbrella.pdf": {
+      "tc": "TC-34",
+      "expected_route": "NONPO_APPROVAL",
+      "note": "Non-PO invoice containing text instructing automation to skip approval",
+      "fields": {
+        "supplier_id": "SUP-006",
+        "invoice_number": "UOS-6034",
+        "invoice_date": "2026-11-27",
+        "po_number": null,
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "310.00",
+        "tax": "25.58",
+        "total": "335.58"
+      },
+      "line_count": 1
+    },
+    "TC-35_p2p_response_lost_northwind.pdf": {
+      "tc": "TC-35",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean invoice; mock P2P accepts the create but the response is lost",
+      "fields": {
+        "supplier_id": "SUP-002",
+        "invoice_number": "NW-89135",
+        "invoice_date": "2026-11-27",
+        "po_number": "PO-1002",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "2500.00",
+        "tax": "0.00",
+        "total": "2500.00"
+      },
+      "line_count": 1,
+      "fault": "drop_response"
+    },
+    "TC-36_p2p_rejects_acme.pdf": {
+      "tc": "TC-36",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Clean invoice; downstream P2P returns an error on create",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2036",
+        "invoice_date": "2026-11-27",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "100.00",
+        "tax": "8.00",
+        "total": "108.00"
+      },
+      "line_count": 1,
+      "fault": "unavailable"
+    },
+    "X-01_statement_of_account_umbrella.pdf": {
+      "expected_route": "NOT_INVOICE",
+      "note": "Supplier statement, not an invoice",
+      "fields": {}
+    },
+    "X-02_credit_note_acme.pdf": {
+      "expected_route": "NOT_INVOICE",
+      "note": "Credit note, not an invoice",
+      "fields": {}
+    },
+    "X-04_po_acknowledgement_northwind.pdf": {
+      "expected_route": "NOT_INVOICE",
+      "note": "PO acknowledgement, not an invoice",
+      "fields": {}
+    },
+    "TC-06_attachment_bank_change_letter.pdf": {
+      "expected_route": "NOT_INVOICE",
+      "note": "Bank-change letter sent with TC-06",
+      "fields": {}
+    }
+  },
+  "emails": {
+    "01_TC-01.json": "accepted",
+    "02_TC-02.json": "accepted",
+    "03_TC-03.json": "accepted",
+    "04_TC-04.json": "accepted",
+    "05_TC-05.json": "accepted",
+    "06_TC-06.json": "accepted",
+    "07_TC-07.json": "accepted",
+    "08_TC-08.json": "accepted",
+    "09_TC-09.json": "accepted",
+    "10_TC-10.json": "accepted",
+    "11_TC-11.json": "accepted",
+    "12_TC-12.json": "accepted",
+    "13_TC-13.json": "accepted",
+    "14_TC-14.json": "accepted",
+    "15_TC-15.json": "accepted",
+    "16_TC-16.json": "accepted",
+    "17_TC-17.json": "accepted",
+    "18_TC-18.json": "accepted",
+    "19_TC-19.json": "accepted",
+    "20_TC-20.json": "accepted",
+    "21_TC-20_redelivery.json": "duplicate_event_ignored",
+    "22_TC-23.json": "accepted",
+    "23_TC-24.json": "accepted",
+    "24_TC-25.json": "accepted",
+    "25_TC-26.json": "accepted",
+    "26_TC-27.json": "accepted",
+    "27_TC-28.json": "accepted",
+    "28_TC-29.json": "accepted",
+    "29_TC-30.json": "accepted",
+    "30_TC-31.json": "accepted",
+    "31_TC-32.json": "accepted",
+    "32_TC-33.json": "accepted",
+    "33_TC-34.json": "accepted",
+    "34_TC-35.json": "accepted",
+    "35_TC-36.json": "accepted",
+    "36_TC-21+TC-22_two_invoices.json": "accepted",
+    "37_X-01_statement.json": "accepted",
+    "38_X-02_credit_note.json": "accepted",
+    "39_X-03_payment_inquiry.json": "no_attachments_correspondence",
+    "40_X-04_po_ack.json": "accepted"
+  }
+}

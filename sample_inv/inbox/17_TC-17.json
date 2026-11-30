@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-17.ambiguous_po_lines@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice NW-89117",
+  "received_at": "2026-11-28T08:48:00Z",
+  "body": "Hello,\n\nPlease find attached invoice NW-89117.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-17_ambiguous_po_lines_northwind.pdf",
+      "path": "sample_inv/documents/TC-17_ambiguous_po_lines_northwind.pdf"
+    }
+  ]
+}

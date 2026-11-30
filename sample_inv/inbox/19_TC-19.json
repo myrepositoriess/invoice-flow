@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-19.same_number_other_@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2026-2001",
+  "received_at": "2026-11-28T08:54:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2026-2001.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-19_same_number_other_entity_acme_uk.pdf",
+      "path": "sample_inv/documents/TC-19_same_number_other_entity_acme_uk.pdf"
+    }
+  ]
+}

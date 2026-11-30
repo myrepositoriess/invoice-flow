@@ -1,0 +1,14 @@
+{
+  "message_id": "<cn-0042@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Credit note CN-2026-0042",
+  "received_at": "2026-11-28T09:48:00Z",
+  "body": "Credit for 5 damaged hard hats attached.",
+  "attachments": [
+    {
+      "filename": "X-02_credit_note_acme.pdf",
+      "path": "sample_inv/documents/X-02_credit_note_acme.pdf"
+    }
+  ]
+}

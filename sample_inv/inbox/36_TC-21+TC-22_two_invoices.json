@@ -1,0 +1,18 @@
+{
+  "message_id": "<batch-1123@billing-hub.example>",
+  "from": "noreply@billing-hub.example",
+  "to": "invoices@techglobal.example",
+  "subject": "2 invoices from your suppliers",
+  "received_at": "2026-11-28T09:42:00Z",
+  "body": "Two invoices are attached (Northwind NW-89121, Acme INV-2026-2022).",
+  "attachments": [
+    {
+      "filename": "TC-21_submit_retry_after_success_northwind.pdf",
+      "path": "sample_inv/documents/TC-21_submit_retry_after_success_northwind.pdf"
+    },
+    {
+      "filename": "TC-22_crash_mid_submit_acme.pdf",
+      "path": "sample_inv/documents/TC-22_crash_mid_submit_acme.pdf"
+    }
+  ]
+}

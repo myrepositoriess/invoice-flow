@@ -1,0 +1,9 @@
+{
+  "message_id": "<q-1127@northwind.example>",
+  "from": "ar@northwind.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Payment status for NW-88123?",
+  "received_at": "2026-11-28T09:51:00Z",
+  "body": "Hi AP team, could you confirm when NW-88123 is scheduled for payment? Thanks.",
+  "attachments": []
+}

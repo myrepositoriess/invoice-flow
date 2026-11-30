@@ -1,0 +1,10 @@
+Message-ID: <q-1127@northwind.example>
+From: ar@northwind.example
+To: invoices@techglobal.example
+Subject: Payment status for NW-88123?
+Date: Sat, 28 Nov 2026 09:51:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi AP team, could you confirm when NW-88123 is scheduled for payment? Thanks.

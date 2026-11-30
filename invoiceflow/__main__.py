@@ -11,6 +11,7 @@
     python -m invoiceflow resolve-supplier C0005 SUP-004 --user alice --reason "..."
     python -m invoiceflow approve C0002 PRICE_VARIANCE --user alice --reason "..."
     python -m invoiceflow reject C0004 --user bob --reason "..."
+    python -m invoiceflow notify [--status S] [--test]   # anomaly notifications (Slack / file / console)
     python -m invoiceflow eval                 # golden-set evaluation report
     python -m invoiceflow serve                # REST API on :8000 (OpenAPI docs at /docs)
 """
@@ -109,6 +110,21 @@ def attempt(label: str, fn) -> None:
         print(f"> {label}\n  REFUSED: {e}")
 
 
+def print_notifications(app: App, status=None) -> None:
+    rows = app.notifications.list(status) if app.notifications else []
+    print(table([{"seq": r["event_seq"], "case": r["case_id"] or "-", "severity": r["severity"],
+                  "channel": r["channel"], "status": r["status"], "title": r["title"][:60],
+                  "reasons": ",".join(r["body"].get("reasons", []))} for r in rows],
+                ["seq", "case", "severity", "channel", "status", "title", "reasons"]))
+
+
+def notify_summary(app: App) -> None:
+    s = app.last_notify
+    if s and (s.get("created") or s.get("failed") or s.get("error")):
+        extra = f", error={s['error']}" if s.get("error") else ""
+        print(f"notifications via {s['notifier']}: {s['created']} new, {s['sent']} sent, {s['failed']} failed{extra}")
+
+
 def demo(var=None) -> None:
     app = build_app(var=var, reset=True)
     app.ent.p2p.inject_fault("drop_response", "NW88400")   # P2P will accept NW-88400 then lose the response
@@ -171,7 +187,12 @@ def demo(var=None) -> None:
     banner("7. TRACE: where did C0012's submitted total come from?")
     print(json.dumps(app.trace("C0012", "total"), indent=2, default=str))
 
-    banner("8. FINAL STATE")
+    banner("8. ANOMALY NOTIFICATIONS: what the AP, ops and on-call channels were told (event-log subscriber)")
+    print_notifications(app)
+    print(f"  delivered via: {app.notifications.notifier.name}"
+          " (set SLACK_WEBHOOK_URL to post to Slack; see invoiceflow/notify.py)")
+
+    banner("9. FINAL STATE")
     print_cases(app)
     print("\nP2P platform:")
     print(table(app.ent.p2p.all_invoices(), ["p2p_id", "supplier_id", "legal_entity", "invoice_number_normalized",
@@ -181,6 +202,10 @@ def demo(var=None) -> None:
 
 # ---------------------------------------------------------------- main
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["eval"]:  # the evaluation harness owns its own options
+        from .evaluation import main as eval_main
+        return eval_main(argv[1:])
     p = argparse.ArgumentParser(prog="invoiceflow")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo")
@@ -205,15 +230,16 @@ def main(argv=None) -> int:
             s.add_argument("--fields", nargs="*")
         s.add_argument("--user", required=True); s.add_argument("--reason", required=True)
         s.add_argument("--no-run", action="store_true", help="queue the resume but don't run it")
-    s = sub.add_parser("eval"); s.add_argument("--extractor", choices=["heuristic", "claude", "replay"])
+    sub.add_parser("eval", help="golden-set evaluation: eval [--corpus golden|sample_inv] [--extractor ...] "
+                                "[--against NAME] [--update-baseline]")
+    s = sub.add_parser("notify", help="drain + list anomaly notifications")
+    s.add_argument("--status", choices=["pending", "sent", "failed"])
+    s.add_argument("--test", action="store_true", help="send a synthetic test notification")
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8000)
     a = p.parse_args(argv)
 
     if a.cmd == "demo":
         demo(); return 0
-    if a.cmd == "eval":
-        from .evaluation import main as eval_main
-        return eval_main(["--extractor", a.extractor] if a.extractor else None)
     if a.cmd == "serve":
         import uvicorn
         from .api import create_api
@@ -227,7 +253,7 @@ def main(argv=None) -> int:
             for f in (a.files or inbox_files()):
                 print(Path(f).name, app.ingest_file(Path(f)))
         elif a.cmd == "run":
-            print(f"ran {app.run(ignore_schedule=a.now)} job(s)"); print_cases(app)
+            print(f"ran {app.run(ignore_schedule=a.now)} job(s)"); print_cases(app); notify_summary(app)
         elif a.cmd == "cases":
             print_cases(app)
         elif a.cmd == "queue":
@@ -244,6 +270,11 @@ def main(argv=None) -> int:
             steps(app, a.case)
         elif a.cmd == "trace":
             print(json.dumps(app.trace(a.case, a.field), indent=2, default=str))
+        elif a.cmd == "notify":
+            if a.test:
+                app.store.event(None, "notify.test", {"detail": "connectivity check from python -m invoiceflow notify --test"})
+            print(app.notifications.drain())
+            print_notifications(app, a.status)
         elif a.cmd == "fault":
             app.ent.p2p.inject_fault(a.kind, a.invoice_number_normalized, a.times); print("fault armed")
         else:
@@ -261,7 +292,7 @@ def main(argv=None) -> int:
             print(r)
             if not a.no_run:
                 app.run(); c = app.store.get_case(a.case)
-                print(f"{a.case} -> {c['state']} / {c['route']}")
+                print(f"{a.case} -> {c['state']} / {c['route']}"); notify_summary(app)
     except ReviewError as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2

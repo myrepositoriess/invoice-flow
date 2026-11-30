@@ -64,5 +64,16 @@
     "payment_terms": "NET15",
     "default_currency": "USD",
     "bank_account_masked": "****3141"
+  },
+  {
+    "supplier_id": "SUP-007",
+    "legal_name": "Vandelay Industries LLC",
+    "aliases": ["Vandelay"],
+    "tax_id": "US-77-4040404",
+    "status": "blocked",
+    "legal_entities": ["TG-US"],
+    "payment_terms": "NET30",
+    "default_currency": "USD",
+    "bank_account_masked": "****4040"
   }
 ]

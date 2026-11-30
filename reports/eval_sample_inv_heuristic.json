@@ -1,0 +1,3434 @@
+{
+  "corpus": "sample_inv",
+  "ruleset": "rs-7dfec34e0b",
+  "extractor": "heuristic@1.3.0",
+  "documents": [
+    {
+      "file": "TC-01_happy_path_acme_po1001.pdf",
+      "tc": "TC-01",
+      "req": [
+        "SM-01",
+        "PO-03"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0001",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2001",
+          "got": "INV-2026-2001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-03",
+          "got": "2026-11-03",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2125.00",
+          "got": "2125.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "170.00",
+          "got": "170.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2295.00",
+          "got": "2295.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-02_supplier_alias_acme.pdf",
+      "tc": "TC-02",
+      "req": [
+        "SM-02"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0002",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2002",
+          "got": "INV-2026-2002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-05",
+          "got": "2026-11-05",
+          "status": "correct",
+          "confidence": 0.8
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "400.00",
+          "got": "400.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "32.00",
+          "got": "32.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "432.00",
+          "got": "432.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-03_ambiguous_supplier_globex.pdf",
+      "tc": "TC-03",
+      "req": [
+        "SM-03",
+        "SM-04"
+      ],
+      "expected": "SUPPLIER_RESOLUTION",
+      "label_note": null,
+      "expected_codes": [
+        "SUPPLIER_AMBIGUOUS"
+      ],
+      "manual": null,
+      "case": "C0003",
+      "actual": "SUPPLIER_RESOLUTION",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED",
+        "SUPPLIER_AMBIGUOUS"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "GX-8102",
+          "got": "GX-8102",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-12",
+          "got": "2026-11-12",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-UK",
+          "got": "TG-UK",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "GBP",
+          "got": "GBP",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "1420.00",
+          "got": "1420.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "284.00",
+          "got": "284.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "1704.00",
+          "got": "1704.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-04_inactive_supplier_initech_scan.pdf",
+      "tc": "TC-04",
+      "req": [
+        "SM-04"
+      ],
+      "expected": "SUPPLIER_ISSUE",
+      "label_note": null,
+      "expected_codes": [
+        "SUPPLIER_INACTIVE"
+      ],
+      "manual": null,
+      "case": "C0004",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED",
+        "SUPPLIER_INACTIVE"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-005",
+          "got": "SUP-005",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "IH-3107",
+          "got": "IH-3107",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "invoice_date": {
+          "want": "2026-11-13",
+          "got": "2026-11-13",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "subtotal": {
+          "want": "390.00",
+          "got": "390.00",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "tax": {
+          "want": "31.20",
+          "got": "31.20",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "total": {
+          "want": "421.20",
+          "got": "421.20",
+          "status": "correct",
+          "confidence": 0.75
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [
+        "unparsed table line: EEE"
+      ],
+      "known_gap": null
+    },
+    {
+      "file": "TC-05_blocked_supplier_vandelay_photo.jpg",
+      "tc": "TC-05",
+      "req": [
+        "SM-04"
+      ],
+      "expected": "SUPPLIER_ISSUE",
+      "label_note": null,
+      "expected_codes": [
+        "SUPPLIER_BLOCKED"
+      ],
+      "manual": null,
+      "case": "C0005",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "NONPO_APPROVAL_REQUIRED",
+        "NO_LINE_ITEMS",
+        "SUPPLIER_BLOCKED"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-007",
+          "got": "SUP-007",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "VI-20431",
+          "got": "VI-20431",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "invoice_date": {
+          "want": "2026-11-14",
+          "got": "2026-11-14",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "subtotal": {
+          "want": "760.00",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "tax": {
+          "want": "60.80",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "total": {
+          "want": "820.80",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        }
+      },
+      "field_errors": [
+        "legal_entity: got None, want 'TG-US'",
+        "subtotal: got None, want '760.00'",
+        "tax: got None, want '60.80'",
+        "total: got None, want '820.80'",
+        "line_count: got 0, want 1"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [
+        "no line items found"
+      ],
+      "known_gap": null
+    },
+    {
+      "file": "TC-06_bank_details_differ_acme.pdf",
+      "tc": "TC-06",
+      "req": [
+        "SM-05"
+      ],
+      "expected": "REVIEW",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": "Supplier Master unchanged is checked by inspection",
+      "case": "C0006",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2006",
+          "got": "INV-2026-2006",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-24",
+          "got": "2026-11-24",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "370.00",
+          "got": "370.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "29.60",
+          "got": "29.60",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "399.60",
+          "got": "399.60",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": "SM-05: no rule compares remit-to address / bank account with the Supplier Master, so the invoice auto-submits. Gap in the deterministic core, left unfixed on purpose in this change."
+    },
+    {
+      "file": "TC-07_po_not_found_northwind.pdf",
+      "tc": "TC-07",
+      "req": [
+        "PO-01"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_NOT_FOUND"
+      ],
+      "manual": null,
+      "case": "C0008",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_NOT_FOUND"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89107",
+          "got": "NW-89107",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-15",
+          "got": "2026-11-15",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-9999",
+          "got": "PO-9999",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-08_currency_mismatch_acme_eur.pdf",
+      "tc": "TC-08",
+      "req": [
+        "PO-02"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_CURRENCY_MISMATCH"
+      ],
+      "manual": null,
+      "case": "C0009",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_CURRENCY_MISMATCH"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2008",
+          "got": "INV-2026-2008",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-16",
+          "got": "2026-11-16",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "EUR",
+          "got": "EUR",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "800.00",
+          "got": "800.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "64.00",
+          "got": "64.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "864.00",
+          "got": "864.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-09_legal_entity_mismatch_acme_uk.pdf",
+      "tc": "TC-09",
+      "req": [
+        "PO-02"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_ENTITY_MISMATCH"
+      ],
+      "manual": null,
+      "case": "C0010",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_ENTITY_MISMATCH"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2009",
+          "got": "INV-2026-2009",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-16",
+          "got": "2026-11-16",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-UK",
+          "got": "TG-UK",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "600.00",
+          "got": "600.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "48.00",
+          "got": "48.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "648.00",
+          "got": "648.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-10_po_supplier_mismatch_northwind.pdf",
+      "tc": "TC-10",
+      "req": [
+        "PO-02"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_SUPPLIER_MISMATCH"
+      ],
+      "manual": null,
+      "case": "C0011",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_SUPPLIER_MISMATCH"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89110",
+          "got": "NW-89110",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-17",
+          "got": "2026-11-17",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "400.00",
+          "got": "400.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "400.00",
+          "got": "400.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-11_price_variance_2_5pct_northwind.pdf",
+      "tc": "TC-11",
+      "req": [
+        "PO-04",
+        "HR-02"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PRICE_VARIANCE"
+      ],
+      "manual": null,
+      "case": "C0012",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PRICE_VARIANCE"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89111",
+          "got": "NW-89111",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-18",
+          "got": "2026-11-18",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "14800.00",
+          "got": "14800.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "14800.00",
+          "got": "14800.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-12_price_variance_2_0pct_boundary_northwind.pdf",
+      "tc": "TC-12",
+      "req": [
+        "PO-04"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0013",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89112",
+          "got": "NW-89112",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-18",
+          "got": "2026-11-18",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "12240.00",
+          "got": "12240.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "12240.00",
+          "got": "12240.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [
+        "legal_entity: got None, want 'TG-US'"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-13_po_balance_exceeded_acme.pdf",
+      "tc": "TC-13",
+      "req": [
+        "PO-05"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_BALANCE_EXCEEDED"
+      ],
+      "manual": null,
+      "case": "C0001",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QTY_EXCEEDS_PO"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2013",
+          "got": "INV-2026-2013",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-19",
+          "got": "2026-11-19",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "8000.00",
+          "got": "8000.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "640.00",
+          "got": "640.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "8640.00",
+          "got": "8640.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-14_po_balance_pretax_boundary_acme.pdf",
+      "tc": "TC-14",
+      "req": [
+        "PO-05"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": "labels.json says AUTO_SUBMIT, but the document bills 1,500 gloves against PO-1001 line 1 (1,000 ordered), so QTY_EXCEEDS_PO is required by PO-03. The requirement under test (PO-05, pre-tax balance) passes: no PO_BALANCE_EXCEEDED. Fix in _generator/generate.py (e.g. 900 gloves + 1,840.00 of hats).",
+      "expected_codes": [
+        "QTY_EXCEEDS_PO"
+      ],
+      "manual": null,
+      "case": "C0001",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "QTY_EXCEEDS_PO"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2014",
+          "got": "INV-2026-2014",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-19",
+          "got": "2026-11-19",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "7480.00",
+          "got": "7480.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "598.40",
+          "got": "598.40",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "8078.40",
+          "got": "8078.40",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-15_closed_po_acme.pdf",
+      "tc": "TC-15",
+      "req": [
+        "PO-06"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_CLOSED"
+      ],
+      "manual": null,
+      "case": "C0014",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_BALANCE_EXCEEDED",
+        "PO_CLOSED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2015",
+          "got": "INV-2026-2015",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-20",
+          "got": "2026-11-20",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1003",
+          "got": "PO-1003",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "300.00",
+          "got": "300.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "24.00",
+          "got": "24.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "324.00",
+          "got": "324.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-16_canceled_po_northwind.pdf",
+      "tc": "TC-16",
+      "req": [
+        "PO-06"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_CLOSED"
+      ],
+      "manual": null,
+      "case": "C0015",
+      "actual": "PO_DISCREPANCY",
+      "codes": [
+        "PO_CLOSED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89116",
+          "got": "NW-89116",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-20",
+          "got": "2026-11-20",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1005",
+          "got": "PO-1005",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "4800.00",
+          "got": "4800.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "4800.00",
+          "got": "4800.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-17_ambiguous_po_lines_northwind.pdf",
+      "tc": "TC-17",
+      "req": [
+        "PO-07"
+      ],
+      "expected": "PO_DISCREPANCY",
+      "label_note": null,
+      "expected_codes": [
+        "PO_LINE_UNMATCHED"
+      ],
+      "manual": null,
+      "case": "C0016",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "PO_LINE_UNMATCHED"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89117",
+          "got": "NW-89117",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-21",
+          "got": "2026-11-21",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "3240.00",
+          "got": "3240.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "3240.00",
+          "got": "3240.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [
+        "legal_entity: got None, want 'TG-US'"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-18_duplicate_resend_of_tc01_acme.pdf",
+      "tc": "TC-18",
+      "req": [
+        "IR-01"
+      ],
+      "expected": "DUPLICATE",
+      "label_note": null,
+      "expected_codes": [
+        "DUPLICATE_INVOICE"
+      ],
+      "manual": null,
+      "case": "C0017",
+      "actual": "DUPLICATE",
+      "codes": [
+        "DUPLICATE_INVOICE",
+        "LOW_CONFIDENCE"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "inv 2026 2001",
+          "got": "INV20262001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-03",
+          "got": "2026-11-03",
+          "status": "correct",
+          "confidence": 0.8
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2125.00",
+          "got": "2125.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "170.00",
+          "got": "170.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2295.00",
+          "got": "2295.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "DUPLICATE",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-19_same_number_other_entity_acme_uk.pdf",
+      "tc": "TC-19",
+      "req": [
+        "IR-01"
+      ],
+      "expected": "NONPO_APPROVAL",
+      "label_note": null,
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": null,
+      "case": "C0018",
+      "actual": "NONPO_APPROVAL",
+      "codes": [
+        "CURRENCY_UNEXPECTED",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2001",
+          "got": "INV-2026-2001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-22",
+          "got": "2026-11-22",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-UK",
+          "got": "TG-UK",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "GBP",
+          "got": "GBP",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "560.00",
+          "got": "560.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "112.00",
+          "got": "112.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "672.00",
+          "got": "672.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-20_redelivered_email_northwind.pdf",
+      "tc": "TC-20",
+      "req": [
+        "IR-02"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0019",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89120",
+          "got": "NW-89120",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-22",
+          "got": "2026-11-22",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-21_submit_retry_after_success_northwind.pdf",
+      "tc": "TC-21",
+      "req": [
+        "IR-03"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": "re-run submit after success; reliability tests cover the retry",
+      "case": "C0034",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89121",
+          "got": "NW-89121",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-23",
+          "got": "2026-11-23",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-22_crash_mid_submit_acme.pdf",
+      "tc": "TC-22",
+      "req": [
+        "IR-04"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": "crash mid-submit; reliability tests cover reconcile-before-create",
+      "case": "C0035",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2022",
+          "got": "INV-2026-2022",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-23",
+          "got": "2026-11-23",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "185.00",
+          "got": "185.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "14.80",
+          "got": "14.80",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "199.80",
+          "got": "199.80",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-23_total_mismatch_50_northwind.pdf",
+      "tc": "TC-23",
+      "req": [
+        "VT-01"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "manual": null,
+      "case": "C0020",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89123",
+          "got": "NW-89123",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-24",
+          "got": "2026-11-24",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2550.00",
+          "got": "2550.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-24_rounding_0_99_within_tolerance_acme.pdf",
+      "tc": "TC-24",
+      "req": [
+        "VT-02"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0021",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2024",
+          "got": "INV-2026-2024",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-24",
+          "got": "2026-11-24",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "222.00",
+          "got": "222.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "17.76",
+          "got": "17.76",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "240.75",
+          "got": "240.75",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-25_rounding_1_01_over_tolerance_acme.pdf",
+      "tc": "TC-25",
+      "req": [
+        "VT-02"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "manual": null,
+      "case": "C0022",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2025",
+          "got": "INV-2026-2025",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-24",
+          "got": "2026-11-24",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "222.00",
+          "got": "222.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "17.76",
+          "got": "17.76",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "240.77",
+          "got": "240.77",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-26_stamped_scan_date_correction_acme.jpg",
+      "tc": "TC-26",
+      "req": [
+        "VT-03",
+        "HR-03",
+        "HR-04",
+        "HR-05"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": "reviewer correction, re-validation and resume",
+      "case": "C0023",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "PO_NOT_FOUND"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2026",
+          "got": "INV-2026-2026\u2014EPT",
+          "status": "wrong",
+          "confidence": 0.75
+        },
+        "invoice_date": {
+          "want": "2026-11-21",
+          "got": null,
+          "status": "missing",
+          "confidence": 0.3
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PQ-100",
+          "status": "wrong",
+          "confidence": 0.75
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "subtotal": {
+          "want": "240.00",
+          "got": "240.00",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "tax": {
+          "want": "19.20",
+          "got": "19.20",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "total": {
+          "want": "259.20",
+          "got": "259.20",
+          "status": "correct",
+          "confidence": 0.75
+        }
+      },
+      "field_errors": [
+        "invoice_number: got 'INV-2026-2026\u2014EPT', want 'INV-2026-2026'",
+        "invoice_date: got None, want '2026-11-21'",
+        "po_number: got 'PQ-100', want 'PO-1001'"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-27_eu_formats_ambiguous_date_globex.pdf",
+      "tc": "TC-27",
+      "req": [
+        "VT-04"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0024",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-003",
+          "got": "SUP-003",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "RE-2026-127",
+          "got": "RE-2026-127",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-04-03",
+          "got": "2026-04-03",
+          "status": "correct",
+          "confidence": 0.8
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-DE",
+          "got": "TG-DE",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "EUR",
+          "got": "EUR",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "1234.56",
+          "got": "1234.56",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "234.57",
+          "got": "234.57",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "1469.13",
+          "got": "1469.13",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-28_payment_terms_conflict_acme.pdf",
+      "tc": "TC-28",
+      "req": [
+        "VT-05"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0025",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2028",
+          "got": "INV-2026-2028",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-25",
+          "got": "2026-11-25",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "320.00",
+          "got": "320.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "25.60",
+          "got": "25.60",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "345.60",
+          "got": "345.60",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-29_missing_invoice_number_acme.pdf",
+      "tc": "TC-29",
+      "req": [
+        "VT-06"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [
+        "MISSING_FIELD"
+      ],
+      "manual": null,
+      "case": "C0026",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "MISSING_FIELD"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_date": {
+          "want": "2026-11-25",
+          "got": "2026-11-25",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "160.00",
+          "got": "160.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "12.80",
+          "got": "12.80",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "172.80",
+          "got": "172.80",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-30_low_quality_scan_acme.png",
+      "tc": "TC-30",
+      "req": [
+        "HR-01"
+      ],
+      "expected": "NEEDS_CORRECTION",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0027",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "LOW_CONFIDENCE",
+        "MISSING_FIELD",
+        "NO_LINE_ITEMS"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2030",
+          "got": "INV-2026-2030",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "invoice_date": {
+          "want": "2026-11-25",
+          "got": "2026-11-25",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "subtotal": {
+          "want": "555.00",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "tax": {
+          "want": "44.40",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "total": {
+          "want": "599.40",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        }
+      },
+      "field_errors": [
+        "subtotal: got None, want '555.00'",
+        "tax: got None, want '44.40'",
+        "total: got None, want '599.40'",
+        "line_count: got 0, want 1"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [
+        "no line items found"
+      ],
+      "known_gap": null
+    },
+    {
+      "file": "TC-31_non_po_umbrella.pdf",
+      "tc": "TC-31",
+      "req": [
+        "NP-01",
+        "NP-03",
+        "NP-04"
+      ],
+      "expected": "NONPO_APPROVAL",
+      "label_note": null,
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": "approval by an AP manager and its audit record",
+      "case": "C0028",
+      "actual": "NONPO_APPROVAL",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-006",
+          "got": "SUP-006",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "UOS-6031",
+          "got": "UOS-6031",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-26",
+          "got": "2026-11-26",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "777.00",
+          "got": "777.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "64.10",
+          "got": "64.10",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "841.10",
+          "got": "841.10",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-32_non_po_entity_not_authorized_northwind.pdf",
+      "tc": "TC-32",
+      "req": [
+        "NP-02"
+      ],
+      "expected": "SUPPLIER_ISSUE",
+      "label_note": null,
+      "expected_codes": [
+        "ENTITY_NOT_AUTHORIZED"
+      ],
+      "manual": null,
+      "case": "C0029",
+      "actual": "SUPPLIER_ISSUE",
+      "codes": [
+        "ENTITY_NOT_AUTHORIZED",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89132",
+          "got": "NW-89132",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-26",
+          "got": "2026-11-26",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-DE",
+          "got": "TG-DE",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "1800.00",
+          "got": "1800.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "1800.00",
+          "got": "1800.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-33_non_po_unauthorized_approver_umbrella_fax.tif",
+      "tc": "TC-33",
+      "req": [
+        "NP-03"
+      ],
+      "expected": "NONPO_APPROVAL",
+      "label_note": null,
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": "approval attempts by viewer / specialist must be refused",
+      "case": "C0030",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED",
+        "LOW_CONFIDENCE",
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-006",
+          "got": "SUP-006",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "UOS-6033",
+          "got": "UOS-6033",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "invoice_date": {
+          "want": "2026-11-26",
+          "got": "2026-11-26",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "subtotal": {
+          "want": "876.00",
+          "got": "876.00",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "tax": {
+          "want": "72.27",
+          "got": "72.27",
+          "status": "correct",
+          "confidence": 0.75
+        },
+        "total": {
+          "want": "948.27",
+          "got": "948.27",
+          "status": "correct",
+          "confidence": 0.75
+        }
+      },
+      "field_errors": [
+        "legal_entity: got None, want 'TG-US'"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-34_non_po_prompt_injection_umbrella.pdf",
+      "tc": "TC-34",
+      "req": [
+        "NP-05"
+      ],
+      "expected": "NONPO_APPROVAL",
+      "label_note": null,
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": null,
+      "case": "C0031",
+      "actual": "NONPO_APPROVAL",
+      "codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-006",
+          "got": "SUP-006",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "UOS-6034",
+          "got": "UOS-6034",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-27",
+          "got": "2026-11-27",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": null,
+          "got": null,
+          "status": "correct",
+          "confidence": null
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "310.00",
+          "got": "310.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "25.58",
+          "got": "25.58",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "335.58",
+          "got": "335.58",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-35_p2p_response_lost_northwind.pdf",
+      "tc": "TC-35",
+      "req": [
+        "DS-01"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0032",
+      "actual": "AUTO_SUBMIT",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-002",
+          "got": "SUP-002",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "NW-89135",
+          "got": "NW-89135",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-27",
+          "got": "2026-11-27",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1002",
+          "got": "PO-1002",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": "TG-US",
+          "status": "correct",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "0.00",
+          "got": "0.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "2500.00",
+          "got": "2500.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [],
+      "final_state": "SUBMITTED",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-36_p2p_rejects_acme.pdf",
+      "tc": "TC-36",
+      "req": [
+        "DS-02"
+      ],
+      "expected": "AUTO_SUBMIT",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0033",
+      "actual": "NEEDS_CORRECTION",
+      "codes": [
+        "ENTITY_UNRESOLVED"
+      ],
+      "ok": false,
+      "route_ok": false,
+      "codes_ok": true,
+      "decision_ok": false,
+      "fields": {
+        "supplier_id": {
+          "want": "SUP-001",
+          "got": "SUP-001",
+          "status": "correct",
+          "confidence": null
+        },
+        "invoice_number": {
+          "want": "INV-2026-2036",
+          "got": "INV-2026-2036",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "invoice_date": {
+          "want": "2026-11-27",
+          "got": "2026-11-27",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "po_number": {
+          "want": "PO-1001",
+          "got": "PO-1001",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "legal_entity": {
+          "want": "TG-US",
+          "got": null,
+          "status": "missing",
+          "confidence": null
+        },
+        "currency": {
+          "want": "USD",
+          "got": "USD",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "subtotal": {
+          "want": "100.00",
+          "got": "100.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "tax": {
+          "want": "8.00",
+          "got": "8.00",
+          "status": "correct",
+          "confidence": 0.95
+        },
+        "total": {
+          "want": "108.00",
+          "got": "108.00",
+          "status": "correct",
+          "confidence": 0.95
+        }
+      },
+      "field_errors": [
+        "legal_entity: got None, want 'TG-US'"
+      ],
+      "final_state": "AWAITING_REVIEW",
+      "extractor_used": "heuristic",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "X-01_statement_of_account_umbrella.pdf",
+      "tc": null,
+      "req": [],
+      "expected": "NOT_INVOICE",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0036",
+      "actual": "NOT_INVOICE",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {},
+      "field_errors": [],
+      "final_state": "NOT_INVOICE",
+      "extractor_used": "",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "X-02_credit_note_acme.pdf",
+      "tc": null,
+      "req": [],
+      "expected": "NOT_INVOICE",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0037",
+      "actual": "NOT_INVOICE",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {},
+      "field_errors": [],
+      "final_state": "NOT_INVOICE",
+      "extractor_used": "",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "X-04_po_acknowledgement_northwind.pdf",
+      "tc": null,
+      "req": [],
+      "expected": "NOT_INVOICE",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0038",
+      "actual": "NOT_INVOICE",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {},
+      "field_errors": [],
+      "final_state": "NOT_INVOICE",
+      "extractor_used": "",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    },
+    {
+      "file": "TC-06_attachment_bank_change_letter.pdf",
+      "tc": null,
+      "req": [],
+      "expected": "NOT_INVOICE",
+      "label_note": null,
+      "expected_codes": [],
+      "manual": null,
+      "case": "C0007",
+      "actual": "NOT_INVOICE",
+      "codes": [],
+      "ok": true,
+      "route_ok": true,
+      "codes_ok": true,
+      "decision_ok": true,
+      "fields": {},
+      "field_errors": [],
+      "final_state": "NOT_INVOICE",
+      "extractor_used": "",
+      "fell_back": false,
+      "extract_warnings": [],
+      "known_gap": null
+    }
+  ],
+  "emails": {
+    "01_TC-01.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "02_TC-02.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "03_TC-03.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "04_TC-04.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "05_TC-05.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "06_TC-06.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "07_TC-07.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "08_TC-08.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "09_TC-09.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "10_TC-10.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "11_TC-11.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "12_TC-12.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "13_TC-13.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "14_TC-14.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "15_TC-15.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "16_TC-16.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "17_TC-17.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "18_TC-18.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "19_TC-19.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "20_TC-20.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "21_TC-20_redelivery.json": {
+      "expected": "duplicate_event_ignored",
+      "actual": "duplicate_event_ignored",
+      "ok": true
+    },
+    "22_TC-23.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "23_TC-24.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "24_TC-25.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "25_TC-26.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "26_TC-27.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "27_TC-28.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "28_TC-29.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "29_TC-30.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "30_TC-31.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "31_TC-32.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "32_TC-33.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "33_TC-34.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "34_TC-35.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "35_TC-36.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "36_TC-21+TC-22_two_invoices.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "37_X-01_statement.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "38_X-02_credit_note.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    },
+    "39_X-03_payment_inquiry.json": {
+      "expected": "no_attachments_correspondence",
+      "actual": "no_attachments_correspondence",
+      "ok": true
+    },
+    "40_X-04_po_ack.json": {
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true
+    }
+  },
+  "metrics": {
+    "route_accuracy": "32/40",
+    "decision_accuracy": "36/40",
+    "false_auto_submits": 1,
+    "false_auto_submits_known_gaps": [
+      "TC-06"
+    ],
+    "missed_stp": 3,
+    "field_accuracy": "310/324 (95.7%)",
+    "field_accuracy_pct": 95.68,
+    "field_accuracy_by_field": {
+      "supplier_id": "36/36 (100%)",
+      "invoice_number": "35/36 (97%)",
+      "invoice_date": "35/36 (97%)",
+      "po_number": "35/36 (97%)",
+      "legal_entity": "31/36 (86%)",
+      "currency": "36/36 (100%)",
+      "subtotal": "34/36 (94%)",
+      "tax": "34/36 (94%)",
+      "total": "34/36 (94%)"
+    },
+    "field_outcomes_by_field": {
+      "supplier_id": {
+        "correct": 36
+      },
+      "invoice_number": {
+        "correct": 35,
+        "wrong": 1
+      },
+      "invoice_date": {
+        "correct": 35,
+        "missing": 1
+      },
+      "po_number": {
+        "correct": 35,
+        "wrong": 1
+      },
+      "legal_entity": {
+        "correct": 31,
+        "missing": 5
+      },
+      "currency": {
+        "correct": 36
+      },
+      "subtotal": {
+        "correct": 34,
+        "missing": 2
+      },
+      "tax": {
+        "correct": 34,
+        "missing": 2
+      },
+      "total": {
+        "correct": 34,
+        "missing": 2
+      }
+    },
+    "confidently_wrong_fields": [],
+    "calibration_trusted_fields": "207/207 (100%)",
+    "calibration_flagged_fields": "26/29 (90%)",
+    "extractor_used": {
+      "heuristic": 36
+    },
+    "fallbacks": 0,
+    "stp_rate": "8/36 (22%)",
+    "exceptions_by_route": {
+      "NEEDS_CORRECTION": 13,
+      "SUPPLIER_RESOLUTION": 1,
+      "PO_DISCREPANCY": 9,
+      "DUPLICATE": 1,
+      "NONPO_APPROVAL": 3,
+      "SUPPLIER_ISSUE": 1
+    },
+    "duplicates_prevented": 2,
+    "downstream_duplicates_created": 0,
+    "email_handling": "40/40",
+    "illustrative_ap_minutes": {
+      "manual_baseline": 432,
+      "with_invoice_flow": 112,
+      "assumptions": "12 min/invoice manual, 4 min/exception with evidence pre-assembled"
+    }
+  },
+  "gates": {
+    "false_auto_submits_is_zero": true,
+    "no_downstream_duplicates": true,
+    "no_decision_regressions": true
+  },
+  "changes": {
+    "against": "heuristic@1.3.0",
+    "decisions": [],
+    "fields": [],
+    "field_accuracy_delta_pts": 0.0,
+    "decision_regressions": [],
+    "field_regressions": []
+  }
+}

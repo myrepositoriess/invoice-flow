@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-18.duplicate_resend_o@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice inv 2026 2001",
+  "received_at": "2026-11-28T08:51:00Z",
+  "body": "We have not received payment for the invoice below yet, so we are resending it.\n\nAR team",
+  "attachments": [
+    {
+      "filename": "TC-18_duplicate_resend_of_tc01_acme.pdf",
+      "path": "sample_inv/documents/TC-18_duplicate_resend_of_tc01_acme.pdf"
+    }
+  ]
+}

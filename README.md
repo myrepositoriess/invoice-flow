@@ -60,7 +60,8 @@ Users: `alice` (AP specialist), `bob` (AP manager), `carol` (viewer).
 invoiceflow/
   intake.py           mailbox events → cases (Message-ID + sha256 dedupe)
   documents.py        text layer → OCR fallback; classify invoice / not / uncertain
-  extraction/         extractor contract; heuristic (default); Claude (structured output + quote verification)
+  extraction/         extractor contract; heuristic (default); Claude (strict tool schema + local schema check +
+                      quote verification); FallbackExtractor (LLM first, heuristic fallback + cross-check)
   normalize.py        numbers, dates, terms, invoice-number key; refuses to guess ambiguous formats
   enrich.py           legal entity, supplier candidates + resolution, PO lookup, PO-line matching
   rules/              versioned rule engine + the TechGlobal AP rules
@@ -69,17 +70,80 @@ invoiceflow/
   review.py           correct / verify / resolve / approve / reject, with RBAC and audit
   submission.py       registry claim + outbox + lookup-before-create + reconcile
   trace.py            field-level lineage
-  evaluation.py       golden-set evaluation + CI gates
+  notify.py           anomaly notifications: event-log subscriber → notifications outbox → Slack / file / console
+  evaluation.py       evaluation harness: field accuracy, decisions vs expected route + reason codes,
+                      decision/field changes vs a saved baseline, CI gates
   enterprise/         mock Supplier Master, PO, Org, Registry, users, and a deliberately non-idempotent P2P
 data/
   enterprise/         seed data for the mock systems
   documents/ inbox/   generated invoices and emails (scripts/generate_samples.py)
   golden/labels.json  ground truth for every document and email
+sample_inv/           matrix corpus TC-01..TC-36 + correspondence; labels.json (fields, route) and
+                      eval_plan.json (reason codes, requirement IDs, known gaps)
+reports/baselines/    saved eval snapshots that later runs are compared against
 ```
+
+## Anomaly notifications (Slack)
+
+`invoiceflow/notify.py` subscribes to the append-only `events` table; the workflow, rules and decision
+code don't know it exists. Each alert is written to its own `notifications` outbox (keyed by event seq +
+kind, cursor advanced in the same transaction), then delivered. A Slack outage leaves rows `failed` for
+retry and never affects a case.
+
+| Event | Alert | Channel |
+|---|---|---|
+| decide → `AWAITING_REVIEW` | route + reason codes | by route: `#ap-purchasing`, `#ap-vendor-master`, `#ap-approvers`, `#ap-review` |
+| decide/submit → `DUPLICATE` | duplicate blocked | `#ap-review` |
+| submit → `UNKNOWN` (lost response) | outcome uncertain, reconcile queued | `#ap-ops` |
+| reconcile → `SUBMITTED` / `GAVE_UP`, P2P `REJECTED` | resolved / manual reconciliation / rejected | `#ap-ops` |
+| `job.dead_lettered`, `step.failed` | platform failure | `#invoiceflow-oncall` |
+
+Messages carry identifiers only (case, document, supplier id, entity, reason codes, CLI pointer): no
+amounts, lines or bank data. Slack notifies; approvals still go through `ReviewService` (RBAC + audit).
+
+```bash
+export SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...      # default webhook
+export SLACK_WEBHOOK_URL_AP_OPS=https://hooks.slack.com/services/... # optional per-channel override
+python -m invoiceflow notify --test        # connectivity check
+python -m invoiceflow notify [--status failed]   # drain + list; re-running retries failed deliveries
+```
+Without a webhook, alerts go to `var/notifications.jsonl` (`INVOICEFLOW_NOTIFIER=console` prints them).
+The eval harness runs with notifications off.
 
 ## Implementation depth
 
 The area built in depth is the **validation, routing and resumable-workflow core, with reliable downstream submission**: versioned pure-function rules with role-scoped approvability, routing that never lets confidence alone authorise anything, step-level persistence with a resume pointer, four layers of duplicate protection, and submission that is correct under timeouts. Extraction is deliberately simpler (a deterministic heuristic, plus an LLM extractor behind the same contract), because extraction quality keeps improving with every model release, while getting payments right doesn't come from a better model.
+
+## AI-assisted extraction, and how it is measured
+
+`INVOICEFLOW_EXTRACTOR=claude` (or `--extractor claude`) runs **Claude first, the heuristic extractor as fallback and
+cross-check**, behind the unchanged extractor contract. Nothing downstream of extraction changed.
+
+- **Constrained and checked.** One schema (`extraction/schema.py`) is sent as a strict tool definition and re-validated
+  locally on every payload, including cached and replayed ones. Truncated, refused or schema-invalid output never
+  reaches normalization.
+- **Grounded.** Every value comes with a verbatim quote; values whose quote is not in the document lose trust (0.4) and go to a human.
+- **Cross-checked.** Where the model and the heuristic both read a field and disagree, confidence is capped at 0.80
+  (below the 0.85 threshold), so the existing LOW_CONFIDENCE rule routes it to review.
+- **Fails safe.** No key, network/HTTP error, refusal, schema failure or replay miss → the heuristic result is used and
+  the reason is written to the extract step's audit record.
+- **Never authorizes.** Instructions inside a document are reported (`instructions_detected`), not followed (TC-34).
+
+Measured on the matrix corpus with `python -m invoiceflow eval --corpus sample_inv [--extractor ...] [--against heuristic]`:
+field accuracy (correct / wrong / missing per field, and *confidently wrong* = wrong but trusted), decision accuracy
+(auto-submit vs review **and** the reason codes each test case must raise), and every decision or field change against a
+saved baseline, classified fixed / regressed / riskier. `tests/test_eval_corpus.py` runs this in CI and fails on any
+regression. Current heuristic baseline: decisions 36/40, fields 310/324 (95.7%), 0 confidently wrong; misses are TC-02,
+TC-12, TC-36 (missed straight-through: bill-to or low-confidence field) and the known gap TC-06.
+
+**Live measurement** (needs a key; records responses so every later run replays them for free and deterministically):
+
+```bash
+export ANTHROPIC_API_KEY=...
+python -m invoiceflow eval --corpus sample_inv --extractor claude --against heuristic       # calls the API, fills data/llm_cache/
+python -m invoiceflow eval --corpus sample_inv --extractor replay --against heuristic       # CI: cached responses only
+python -m invoiceflow eval --corpus sample_inv --extractor replay-only --against heuristic  # the raw model, no fallback
+```
 
 ## Known limitations (deliberate for the prototype)
 
@@ -87,4 +151,5 @@ The area built in depth is the **validation, routing and resumable-workflow core
 - Freight and discounts are checked at header level, not allocated to PO lines. There is no goods-receipt (3-way) match.
 - The review interface is the CLI and REST API. There is no UI and no page-image highlighting yet.
 - SQLite and an in-process job runner stand in for Postgres and Temporal. Single process.
-- The Claude extractor is unit-tested but wasn't run live in the build environment (see `AI_USAGE.md`).
+- The Claude extractor is unit- and integration-tested offline (fake client, mocked HTTP, fallback path) but has not yet been run live: no API key in the build environment, so there are no LLM accuracy numbers yet (see above to produce them).
+- Known gap TC-06 / SM-05: no rule compares remit-to / bank details with the Supplier Master, so a bank-change invoice auto-submits. Documented as a known gap in `sample_inv/eval_plan.json` and an xfail test.

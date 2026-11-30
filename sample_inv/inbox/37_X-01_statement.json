@@ -1,0 +1,14 @@
+{
+  "message_id": "<stmt-1125@umbrella-office.example>",
+  "from": "receivables@umbrella-office.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Statement of account - November",
+  "received_at": "2026-11-28T09:45:00Z",
+  "body": "Your monthly statement is attached.",
+  "attachments": [
+    {
+      "filename": "X-01_statement_of_account_umbrella.pdf",
+      "path": "sample_inv/documents/X-01_statement_of_account_umbrella.pdf"
+    }
+  ]
+}

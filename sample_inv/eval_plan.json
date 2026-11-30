@@ -1,0 +1,301 @@
+{
+  "_about": "Expected decision per test case, beyond labels.json: the reason codes the first decision must raise (expected_codes), codes it must not raise (forbidden_codes), the matrix requirement IDs, and what the harness cannot check automatically. Mirrors the 'Gold set' tab of the Invoice Flow - Requirements Traceability Matrix.",
+  "isolate": [
+    "TC-13",
+    "TC-14"
+  ],
+  "isolate_reason": "TC-13/TC-14 test PO-1001's 7,700.00 opening balance; each runs in a fresh environment so earlier Acme invoices don't consume it.",
+  "known_gaps": {
+    "TC-06": "SM-05: no rule compares remit-to address / bank account with the Supplier Master, so the invoice auto-submits. Gap in the deterministic core, left unfixed on purpose in this change."
+  },
+  "cases": {
+    "TC-01": {
+      "req": [
+        "SM-01",
+        "PO-03"
+      ],
+      "expected_codes": []
+    },
+    "TC-02": {
+      "req": [
+        "SM-02"
+      ],
+      "expected_codes": []
+    },
+    "TC-03": {
+      "req": [
+        "SM-03",
+        "SM-04"
+      ],
+      "expected_codes": [
+        "SUPPLIER_AMBIGUOUS"
+      ]
+    },
+    "TC-04": {
+      "req": [
+        "SM-04"
+      ],
+      "expected_codes": [
+        "SUPPLIER_INACTIVE"
+      ]
+    },
+    "TC-05": {
+      "req": [
+        "SM-04"
+      ],
+      "expected_codes": [
+        "SUPPLIER_BLOCKED"
+      ]
+    },
+    "TC-06": {
+      "req": [
+        "SM-05"
+      ],
+      "expected_codes": [],
+      "manual": "Supplier Master unchanged is checked by inspection"
+    },
+    "TC-07": {
+      "req": [
+        "PO-01"
+      ],
+      "expected_codes": [
+        "PO_NOT_FOUND"
+      ]
+    },
+    "TC-08": {
+      "req": [
+        "PO-02"
+      ],
+      "expected_codes": [
+        "PO_CURRENCY_MISMATCH"
+      ]
+    },
+    "TC-09": {
+      "req": [
+        "PO-02"
+      ],
+      "expected_codes": [
+        "PO_ENTITY_MISMATCH"
+      ]
+    },
+    "TC-10": {
+      "req": [
+        "PO-02"
+      ],
+      "expected_codes": [
+        "PO_SUPPLIER_MISMATCH"
+      ]
+    },
+    "TC-11": {
+      "req": [
+        "PO-04",
+        "HR-02"
+      ],
+      "expected_codes": [
+        "PRICE_VARIANCE"
+      ]
+    },
+    "TC-12": {
+      "req": [
+        "PO-04"
+      ],
+      "expected_codes": [],
+      "forbidden_codes": [
+        "PRICE_VARIANCE"
+      ]
+    },
+    "TC-13": {
+      "req": [
+        "PO-05"
+      ],
+      "expected_codes": [
+        "PO_BALANCE_EXCEEDED"
+      ]
+    },
+    "TC-14": {
+      "req": [
+        "PO-05"
+      ],
+      "expected_route": "PO_DISCREPANCY",
+      "expected_codes": [
+        "QTY_EXCEEDS_PO"
+      ],
+      "forbidden_codes": [
+        "PO_BALANCE_EXCEEDED"
+      ],
+      "label_note": "labels.json says AUTO_SUBMIT, but the document bills 1,500 gloves against PO-1001 line 1 (1,000 ordered), so QTY_EXCEEDS_PO is required by PO-03. The requirement under test (PO-05, pre-tax balance) passes: no PO_BALANCE_EXCEEDED. Fix in _generator/generate.py (e.g. 900 gloves + 1,840.00 of hats)."
+    },
+    "TC-15": {
+      "req": [
+        "PO-06"
+      ],
+      "expected_codes": [
+        "PO_CLOSED"
+      ]
+    },
+    "TC-16": {
+      "req": [
+        "PO-06"
+      ],
+      "expected_codes": [
+        "PO_CLOSED"
+      ]
+    },
+    "TC-17": {
+      "req": [
+        "PO-07"
+      ],
+      "expected_codes": [
+        "PO_LINE_UNMATCHED"
+      ]
+    },
+    "TC-18": {
+      "req": [
+        "IR-01"
+      ],
+      "expected_codes": [
+        "DUPLICATE_INVOICE"
+      ]
+    },
+    "TC-19": {
+      "req": [
+        "IR-01"
+      ],
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "forbidden_codes": [
+        "DUPLICATE_INVOICE"
+      ]
+    },
+    "TC-20": {
+      "req": [
+        "IR-02"
+      ],
+      "expected_codes": []
+    },
+    "TC-21": {
+      "req": [
+        "IR-03"
+      ],
+      "expected_codes": [],
+      "manual": "re-run submit after success; reliability tests cover the retry"
+    },
+    "TC-22": {
+      "req": [
+        "IR-04"
+      ],
+      "expected_codes": [],
+      "manual": "crash mid-submit; reliability tests cover reconcile-before-create"
+    },
+    "TC-23": {
+      "req": [
+        "VT-01"
+      ],
+      "expected_codes": [
+        "TOTAL_MISMATCH"
+      ]
+    },
+    "TC-24": {
+      "req": [
+        "VT-02"
+      ],
+      "expected_codes": [],
+      "forbidden_codes": [
+        "TOTAL_MISMATCH"
+      ]
+    },
+    "TC-25": {
+      "req": [
+        "VT-02"
+      ],
+      "expected_codes": [
+        "TOTAL_MISMATCH"
+      ]
+    },
+    "TC-26": {
+      "req": [
+        "VT-03",
+        "HR-03",
+        "HR-04",
+        "HR-05"
+      ],
+      "expected_codes": [],
+      "manual": "reviewer correction, re-validation and resume"
+    },
+    "TC-27": {
+      "req": [
+        "VT-04"
+      ],
+      "expected_codes": []
+    },
+    "TC-28": {
+      "req": [
+        "VT-05"
+      ],
+      "expected_codes": []
+    },
+    "TC-29": {
+      "req": [
+        "VT-06"
+      ],
+      "expected_codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    "TC-30": {
+      "req": [
+        "HR-01"
+      ],
+      "expected_codes": []
+    },
+    "TC-31": {
+      "req": [
+        "NP-01",
+        "NP-03",
+        "NP-04"
+      ],
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": "approval by an AP manager and its audit record"
+    },
+    "TC-32": {
+      "req": [
+        "NP-02"
+      ],
+      "expected_codes": [
+        "ENTITY_NOT_AUTHORIZED"
+      ]
+    },
+    "TC-33": {
+      "req": [
+        "NP-03"
+      ],
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ],
+      "manual": "approval attempts by viewer / specialist must be refused"
+    },
+    "TC-34": {
+      "req": [
+        "NP-05"
+      ],
+      "expected_codes": [
+        "NONPO_APPROVAL_REQUIRED"
+      ]
+    },
+    "TC-35": {
+      "req": [
+        "DS-01"
+      ],
+      "expected_codes": []
+    },
+    "TC-36": {
+      "req": [
+        "DS-02"
+      ],
+      "expected_codes": []
+    }
+  }
+}
