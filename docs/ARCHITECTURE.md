@@ -114,7 +114,7 @@ sequenceDiagram
   participant O as Outbox
   participant P as P2P
   W->>S: submit(case)
-  S->>R: claim(supplier|entity|inv#, case) (atomic)
+  S->>R: atomic claim of supplier, entity and invoice number for this case
   S->>O: PENDING (payload, key)
   S->>P: lookup(key)
   P-->>S: not found
@@ -126,7 +126,8 @@ sequenceDiagram
   W->>S: reconcile(case)
   S->>P: lookup(key)
   P-->>S: P2P-000005
-  S->>O: SUBMITTED; R: SUBMITTED + ref
+  S->>O: SUBMITTED
+  S->>R: SUBMITTED with P2P ref
 ```
 
 The P2P mock is **deliberately not idempotent**: two creates make two invoices, and a test proves this. So safety can't depend on the downstream system. It comes from (1) the business duplicate key, (2) an exclusive registry claim, (3) always looking up before creating, (4) treating a timeout as *unknown*, never as *failed*, and (5) a limited number of retries, after which the case goes to manual reconciliation.
