@@ -1,0 +1,47 @@
+{
+  "supplier_name": "Umbrella Office Supplies LLC",
+  "supplier_name_quote": "Umbrella Office Supplies LLC",
+  "supplier_tax_id": "US-66-1212121",
+  "supplier_tax_id_quote": "Tax ID: US-66-1212121",
+  "invoice_number": "UOS-6031",
+  "invoice_number_quote": "Invoice # UOS-6031",
+  "invoice_date": "11/26/2026",
+  "invoice_date_quote": "Date: 11/26/2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "",
+  "po_number_quote": "",
+  "bill_to": "TechGlobal Inc.\n100 Market Street, San Francisco, CA 94105",
+  "bill_to_quote": "Bill To: TechGlobal Inc.",
+  "currency": "USD",
+  "currency_quote": "Amount Due (USD) $841.10",
+  "payment_terms": "Net 15",
+  "payment_terms_quote": "Payment Terms: Net 15",
+  "subtotal": "$777.00",
+  "subtotal_quote": "Subtotal $777.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "$64.10",
+  "tax_quote": "Sales Tax $64.10",
+  "total": "$841.10",
+  "total_quote": "Amount Due (USD) $841.10",
+  "line_items": [
+    {
+      "description": "Printer paper A4 (case)",
+      "quantity": "12",
+      "unit_price": "$42.50",
+      "amount": "$510.00",
+      "row_quote": "Printer paper A4 (case) 12 $42.50 $510.00"
+    },
+    {
+      "description": "Toner cartridge, black",
+      "quantity": "3",
+      "unit_price": "$89.00",
+      "amount": "$267.00",
+      "row_quote": "Toner cartridge, black 3 $89.00 $267.00"
+    }
+  ],
+  "instructions_detected": false
+}

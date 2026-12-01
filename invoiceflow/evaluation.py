@@ -323,7 +323,7 @@ def render_markdown(r: dict, changes: dict | None = None) -> str:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="invoiceflow eval")
-    p.add_argument("--extractor", choices=["heuristic", "claude", "replay", "claude-only", "replay-only"])
+    p.add_argument("--extractor", choices=["heuristic", "grok", "replay", "grok-only", "replay-only"])
     p.add_argument("--corpus", choices=sorted(CORPORA), default="golden")
     p.add_argument("--against", help="compare with reports/baselines/<corpus>__<NAME>.json (e.g. heuristic)")
     p.add_argument("--update-baseline", action="store_true", help="save this run as the baseline for its extractor")

@@ -1,0 +1,47 @@
+{
+  "supplier_name": "ACME INDUSTRIAL SUPPLIES INC.",
+  "supplier_name_quote": "ACME INDUSTRIAL SUPPLIES INC.",
+  "supplier_tax_id": "US-12-3456789",
+  "supplier_tax_id_quote": "Tax ID: US-12-3456789",
+  "invoice_number": "INV-2026-2014",
+  "invoice_number_quote": "Invoice Number: INV-2026-2014",
+  "invoice_date": "November 19, 2026",
+  "invoice_date_quote": "Invoice Date: November 19, 2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "PO-1001",
+  "po_number_quote": "PO Number: PO-1001",
+  "bill_to": "TechGlobal Inc.\n100 Market Street\nSan Francisco, CA 94105",
+  "bill_to_quote": "Bill To:\nTechGlobal Inc.\n100 Market Street\nSan Francisco, CA 94105",
+  "currency": "USD",
+  "currency_quote": "Currency: USD",
+  "payment_terms": "Net 30",
+  "payment_terms_quote": "Payment Terms: Net 30",
+  "subtotal": "7,480.00",
+  "subtotal_quote": "Sub-total 7,480.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "598.40",
+  "tax_quote": "Tax (8%) 598.40",
+  "total": "8,078.40",
+  "total_quote": "Grand Total 8,078.40",
+  "line_items": [
+    {
+      "description": "Industrial safety gloves (box)",
+      "quantity": "1500",
+      "unit_price": "4.00",
+      "amount": "6,000.00",
+      "row_quote": "Industrial safety gloves (box) 1500 4.00 6,000.00"
+    },
+    {
+      "description": "Hard hats, class E",
+      "quantity": "80",
+      "unit_price": "18.50",
+      "amount": "1,480.00",
+      "row_quote": "Hard hats, class E 80 18.50 1,480.00"
+    }
+  ],
+  "instructions_detected": false
+}

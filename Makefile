@@ -15,8 +15,8 @@ eval:
 eval-corpus:
 	python -m invoiceflow eval --corpus sample_inv
 
-eval-llm:        # needs ANTHROPIC_API_KEY; records responses to data/llm_cache
-	python -m invoiceflow eval --corpus sample_inv --extractor claude --against heuristic
+eval-llm:        # needs XAI_API_KEY; records responses to data/llm_cache
+	python -m invoiceflow eval --corpus sample_inv --extractor grok --against heuristic
 
 eval-replay:
 	python -m invoiceflow eval --corpus sample_inv --extractor replay --against heuristic

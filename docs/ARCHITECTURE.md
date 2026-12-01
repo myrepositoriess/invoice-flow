@@ -160,7 +160,7 @@ The P2P mock is **deliberately not idempotent**: two creates make two invoices, 
 |---|---|
 | Intake + dedupe | `invoiceflow/intake.py` |
 | Document reading / OCR / classification | `invoiceflow/documents.py` |
-| Extraction (heuristic, Claude) | `invoiceflow/extraction/` |
+| Extraction (heuristic, Grok) | `invoiceflow/extraction/` |
 | Normalisation | `invoiceflow/normalize.py` |
 | Enrichment + matching | `invoiceflow/enrich.py` |
 | Rules (versioned) | `invoiceflow/rules/` |

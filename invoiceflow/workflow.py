@@ -142,6 +142,7 @@ class Workflow:
         return StepOutcome("normalize", "PROCESSING", {
             "extractor": f"{res.extractor}@{res.extractor_version}", "fields": sorted(res.fields),
             "line_items": len(res.lines), "warnings": res.warnings,
+            "flags": res.flags,     # embedded instructions: reported here, never obeyed
             "min_confidence": min([f.confidence for f in res.fields.values()] or [0])})
 
     def _step_normalize(self, case_id: str, inv: Invoice) -> StepOutcome:
@@ -210,7 +211,7 @@ class Workflow:
 
 
 def _brief(output: dict) -> dict:
-    keep = ("route", "reasons", "result", "p2p_ref", "method", "document_type", "extractor", "open_codes",
+    keep = ("route", "reasons", "result", "p2p_ref", "method", "document_type", "extractor", "flags", "open_codes",
             "supplier_id", "legal_entity", "detail")
     return {k: v for k, v in (output or {}).items() if k in keep}
 

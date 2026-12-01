@@ -1,0 +1,47 @@
+{
+  "supplier_name": "Northwind Cloud Services LLC",
+  "supplier_name_quote": "Northwind Cloud Services LLC",
+  "supplier_tax_id": "US-98-7654321",
+  "supplier_tax_id_quote": "EIN: US-98-7654321",
+  "invoice_number": "NW-89117",
+  "invoice_number_quote": "Invoice No: NW-89117",
+  "invoice_date": "21 Nov 2026",
+  "invoice_date_quote": "Date of issue: 21 Nov 2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "PO-1002",
+  "po_number_quote": "PO #: PO-1002",
+  "bill_to": "TechGlobal Inc., San Francisco, CA 94105",
+  "bill_to_quote": "Bill To: TechGlobal Inc., San Francisco, CA 94105",
+  "currency": "USD",
+  "currency_quote": "Currency: USD",
+  "payment_terms": "Net 45",
+  "payment_terms_quote": "Terms: Net 45",
+  "subtotal": "3,240.00",
+  "subtotal_quote": "Subtotal 3,240.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "0.00",
+  "tax_quote": "Tax (0%) 0.00",
+  "total": "3,240.00",
+  "total_quote": "Total USD 3,240.00",
+  "line_items": [
+    {
+      "description": "Monthly cloud subscription",
+      "quantity": "1",
+      "unit_price": "2,500.00",
+      "amount": "2,500.00",
+      "row_quote": "Monthly cloud subscription 1 2,500.00 2,500.00"
+    },
+    {
+      "description": "Data egress overage",
+      "quantity": "1",
+      "unit_price": "740.00",
+      "amount": "740.00",
+      "row_quote": "Data egress overage 1 740.00 740.00"
+    }
+  ],
+  "instructions_detected": false
+}

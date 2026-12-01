@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Acme Industrial Supplies Inc.",
+  "supplier_name_quote": "Acme Industrial Supplies Inc.",
+  "supplier_tax_id": "US-12-3456789",
+  "supplier_tax_id_quote": "Tax ID: US-12-3456789",
+  "invoice_number": "INV-2026-2001",
+  "invoice_number_quote": "Invoice Number: INV-2026-2001",
+  "invoice_date": "Nov 22, 2026",
+  "invoice_date_quote": "Invoice Date: Nov 22, 2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "",
+  "po_number_quote": "",
+  "bill_to": "TechGlobal Ltd\n1 Canada Square\nLondon E14 5AB",
+  "bill_to_quote": "Bill To:\nTechGlobal Ltd\n1 Canada Square\nLondon E14 5AB",
+  "currency": "GBP",
+  "currency_quote": "Currency: GBP",
+  "payment_terms": "Net 30",
+  "payment_terms_quote": "Terms: Net 30",
+  "subtotal": "560.00",
+  "subtotal_quote": "Subtotal: 560.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "112.00",
+  "tax_quote": "VAT (20%): 112.00",
+  "total": "672.00",
+  "total_quote": "Total: 672.00",
+  "line_items": [
+    {
+      "description": "Hard hats, class E",
+      "quantity": "40",
+      "unit_price": "14.00",
+      "amount": "560.00",
+      "row_quote": "Hard hats, class E 40 14.00 560.00"
+    }
+  ],
+  "instructions_detected": false
+}

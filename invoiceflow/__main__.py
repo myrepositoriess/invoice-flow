@@ -68,6 +68,14 @@ def show(app: App, case_id: str) -> None:
                      "evidence": f"p{fv.evidence.page}: {fv.evidence.snippet[:45]}" if fv.evidence else
                      (fv.enterprise.source if fv.enterprise else "")})
     print(table(rows, ["field", "final", "provenance", "raw_on_document", "conf", "evidence"]))
+    ext = next((r["output"] for r in reversed(app.store.step_runs(case_id))
+                if r["step"] == "extract" and r["output"]), {})
+    if ext.get("flags") or ext.get("warnings"):
+        print(f"\nEXTRACTION NOTES  ({ext.get('extractor')})")
+        for f in ext.get("flags", []):
+            print(f"  FLAGGED (embedded instruction, ignored): {f[:100]}")
+        for w in ext.get("warnings", []):
+            print(f"  - {w[:140]}")
     print("\nLINES")
     print(table([{"#": li.index, "description": li.description.final, "qty": li.quantity.final,
                   "unit_price": li.unit_price.final, "amount": li.amount.final, "po_line": li.po_line,
@@ -207,6 +215,9 @@ def main(argv=None) -> int:
         from .evaluation import main as eval_main
         return eval_main(argv[1:])
     p = argparse.ArgumentParser(prog="invoiceflow")
+    p.add_argument("--extractor", choices=["heuristic", "grok", "replay", "grok-only", "replay-only"],
+                   help="extraction engine (default: $INVOICEFLOW_EXTRACTOR or heuristic); grok needs XAI_API_KEY "
+                        "and falls back to the heuristic on any failure")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo")
     sub.add_parser("reset")
@@ -245,7 +256,7 @@ def main(argv=None) -> int:
         from .api import create_api
         uvicorn.run(create_api(), host="127.0.0.1", port=a.port); return 0
 
-    app = build_app(reset=(a.cmd == "reset"))
+    app = build_app(reset=(a.cmd == "reset"), extractor=a.extractor)
     try:
         if a.cmd == "reset":
             print(f"reset {app.var}")

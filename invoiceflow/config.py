@@ -23,9 +23,11 @@ PRICE_VARIANCE_TOLERANCE = Decimal("0.02")    # 2% unit-price variance vs PO lin
 CONFIDENCE_THRESHOLD = 0.85                   # below this a document-derived field needs a human
 
 # --- Extraction ---
-# heuristic (offline, deterministic) | claude (live LLM) | replay (cached LLM responses)
+# heuristic (offline, deterministic) | grok (live LLM, heuristic fallback) | replay (cached LLM responses)
+# grok-only / replay-only: the raw model with no fallback, for measuring the model itself.
 EXTRACTOR = os.environ.get("INVOICEFLOW_EXTRACTOR", "heuristic")
-CLAUDE_MODEL = os.environ.get("INVOICEFLOW_CLAUDE_MODEL", "claude-sonnet-5-5")
+# xAI model id; needs XAI_API_KEY (and optionally XAI_BASE_URL) in the environment.
+GROK_MODEL = os.environ.get("INVOICEFLOW_GROK_MODEL", "grok-4")
 
 # --- Reliability ---
 MAX_JOB_ATTEMPTS = 3

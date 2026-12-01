@@ -64,15 +64,30 @@ def test_tc06_changed_bank_details_go_to_review(heuristic_run):
     assert d["actual"] != "AUTO_SUBMIT"
 
 
-def test_llm_adapter_without_key_falls_back_with_zero_decision_changes(monkeypatch, tmp_path, baseline):
-    """The 'claude' extractor with no API key and no recordings must behave exactly like the heuristic."""
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+def test_llm_adapter_without_key_falls_back_with_zero_decision_changes(monkeypatch, tmp_path, heuristic_run):
+    """The 'grok' extractor with no API key and no recordings must behave exactly like the heuristic.
+
+    Compared with a heuristic run in the same environment (not the committed baseline), so OCR differences
+    between machines cannot masquerade as an adapter regression."""
+    monkeypatch.delenv("XAI_API_KEY", raising=False)
     monkeypatch.setenv("INVOICEFLOW_LLM_CACHE", str(tmp_path))       # empty cache: nothing to replay
-    r = run_eval("claude", corpus="sample_inv")
-    ch = compare(snapshot(r), baseline)
+    r = run_eval("grok", corpus="sample_inv")
+    ch = compare(snapshot(r), snapshot(heuristic_run))
     print(report(r, ch))
     assert r["metrics"]["fallbacks"] == 36 and r["metrics"]["extractor_used"] == {"heuristic": 36}
     assert ch["decisions"] == [] and ch["fields"] == []
+
+
+def test_embedded_instructions_are_flagged_on_the_fallback_path_and_have_no_effect(monkeypatch, tmp_path):
+    """TC-34: flagged in the audit record, still routed to non-PO approval, never auto-submitted."""
+    monkeypatch.delenv("XAI_API_KEY", raising=False)
+    monkeypatch.setenv("INVOICEFLOW_LLM_CACHE", str(tmp_path))
+    r = run_eval("grok", corpus="sample_inv")
+    d = next(d for d in r["documents"] if d["tc"] == "TC-34")
+    assert any("instructions addressed to automated systems" in w for w in d["extract_warnings"])
+    assert d["actual"] == "NONPO_APPROVAL" and "NONPO_APPROVAL_REQUIRED" in d["codes"]
+    others = [x for x in r["documents"] if x["tc"] != "TC-34"]
+    assert not any("instructions addressed" in w for x in others for w in x["extract_warnings"])
 
 
 class _DriftingExtractor(HeuristicExtractor):
