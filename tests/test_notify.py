@@ -49,14 +49,21 @@ def test_each_event_notifies_exactly_once(app, ingest):
     assert len(rec.sent) == first
 
 
-def test_lost_response_alerts_ops_then_reports_reconciliation(app, ingest):
+def test_lost_response_alerts_managers_then_reports_the_manager_retry(app, ingest):
     rec = use(app, Recorder())
     app.ent.p2p.inject_fault("drop_response", "NW88400")
     ingest("14.json")
-    assert [n["kind"] for n in rec.sent] == ["submission_unknown"]
-    assert rec.sent[0]["channel"] == "#ap-ops"
+    assert [n["kind"] for n in rec.sent] == ["p2p_error"]
+    n = rec.sent[0]
+    assert (n["severity"], n["channel"]) == ("high", "#ap-approvers")
+    assert n["title"] == "P2P did not confirm the invoice; AP Manager retry needed"
+    assert n["body"]["required_role"] == "ap_manager" and n["body"]["state"] == "P2P_ERROR"
+    assert not {"total", "subtotal", "lines", "bank_account"} & set(n["body"])
     app.run(ignore_schedule=True)
-    assert [n["kind"] for n in rec.sent] == ["submission_unknown", "reconciled_ok"]
+    assert [n["kind"] for n in rec.sent] == ["p2p_error"]       # nothing automatic follows
+    app.review.retry_submission("C0001", "bob", "reply was lost")
+    app.run(); app.notifications.drain()
+    assert [n["kind"] for n in rec.sent] == ["p2p_error", "reconciled_ok"]
 
 
 def test_slack_outage_never_breaks_processing_and_is_retried(app, ingest):

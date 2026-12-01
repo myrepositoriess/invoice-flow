@@ -12,6 +12,9 @@ from typing import Optional
 
 from .config import ROOT, var_dir
 from .db import Store
+from .discount_digest import DigestService
+from .discount_insights import InsightEngine
+from .discounts import DiscountService
 from .enterprise import EnterpriseSystems, open_enterprise
 from .extraction.heuristic import get_extractor
 from .intake import ingest_email
@@ -31,6 +34,9 @@ class App:
     review: ReviewService
     notifications: Optional[NotificationDispatcher] = None
     last_notify: Optional[dict] = None
+    discounts: Optional[DiscountService] = None
+    insights: Optional[InsightEngine] = None
+    digests: Optional[DigestService] = None
 
     def ingest(self, email: dict) -> dict:
         return ingest_email(self.store, email, self.var)
@@ -57,8 +63,12 @@ def build_app(var: Optional[Path] = None, extractor: Optional[str] = None, reset
     store = Store(var / "invoiceflow.db")
     ent = open_enterprise(var / "enterprise.db")
     wf = Workflow(store, ent, get_extractor(extractor), var)
+    discounts = DiscountService(store, ent)
+    insights = InsightEngine(discounts, store)
     return App(var, store, ent, wf, Worker(store, wf), ReviewService(store, ent, wf),
-               NotificationDispatcher(store, get_notifier(notifier, var)))
+               NotificationDispatcher(store, get_notifier(notifier, var)), discounts=discounts,
+               insights=insights,
+               digests=DigestService(discounts, insights, store))
 
 
 def inbox_files() -> list[Path]:

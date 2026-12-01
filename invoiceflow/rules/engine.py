@@ -91,6 +91,10 @@ def approval_basis(inv: Invoice, res: RuleResult) -> str:
         "fields": {k: inv.val(k) for k in HEADER_FIELDS},
         "lines": [{"po_line": li.po_line, **{a: li.field(a).final for a in LINE_ATTRS}} for li in inv.lines],
     }
+    # Early-payment terms are part of what an approver saw, but are added only when present so that the
+    # fingerprints of approvals recorded before this field existed stay valid.
+    if (early := inv.val("early_payment_terms")) is not None:
+        snapshot["fields"]["early_payment_terms"] = early
     blob = json.dumps(snapshot, sort_keys=True, default=str)
     return "ab-" + hashlib.sha256(blob.encode()).hexdigest()[:16]
 

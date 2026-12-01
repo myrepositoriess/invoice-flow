@@ -3,7 +3,7 @@
     python -m invoiceflow demo                 # scripted end-to-end walkthrough (start here)
     python -m invoiceflow reset                # wipe var/ (state + mock enterprise DBs)
     python -m invoiceflow ingest [files...]    # default: every email in data/inbox
-    python -m invoiceflow run [--now]          # drain the job queue (--now ignores retry/reconcile delays)
+    python -m invoiceflow run [--now]          # drain the job queue (--now ignores retry delays)
     python -m invoiceflow cases | queue
     python -m invoiceflow show C0002 | events C0002 | trace C0002 total | p2p
     python -m invoiceflow correct C0012 total 2500.00 --user alice --reason "..."
@@ -11,9 +11,15 @@
     python -m invoiceflow resolve-supplier C0005 SUP-004 --user alice --reason "..."
     python -m invoiceflow approve C0002 PRICE_VARIANCE --user alice --reason "..."
     python -m invoiceflow reject C0004 --user bob --reason "..."
+    python -m invoiceflow retry C0014 --user bob --reason "..."   # AP manager retry of a P2P error (lost reply)
     python -m invoiceflow notify [--status S] [--test]   # anomaly notifications (Slack / file / console)
-    python -m invoiceflow eval                 # golden-set evaluation report
-    python -m invoiceflow serve                # REST API on :8000 (OpenAPI docs at /docs)
+    python -m invoiceflow discounts [--scope review|all] [--summary] [--today D]   # open early-payment discounts
+    python -m invoiceflow pay C0001 --date 2026-12-03 [--amount 423.36] --user alice   # record the payment made
+    python -m invoiceflow digest daily|weekly [--today D] [--force]   # Slack digest (specialists daily, manager weekly)
+    python -m invoiceflow insights [--refresh] [--today D]            # patterns in missed discounts (Grok + rules)
+    python -m invoiceflow discounts-seed       # load demo history of claimed / missed discounts
+    python -m invoiceflow eval                 # evaluation on the matrix corpus (sample_inv)
+    python -m invoiceflow serve [--scheduler]  # REST API on :8000 (OpenAPI docs at /docs); --scheduler sends the digests
 """
 from __future__ import annotations
 
@@ -133,6 +139,24 @@ def notify_summary(app: App) -> None:
         print(f"notifications via {s['notifier']}: {s['created']} new, {s['sent']} sent, {s['failed']} failed{extra}")
 
 
+def print_discounts(app: App, scope: str, today_, summary: bool) -> None:
+    if summary:
+        s = app.discounts.summary(today_)
+        print(f"as of {s['as_of']}")
+        print(table([{"currency": c, **v} for c, v in s["by_currency"].items()],
+                    ["currency", "claimed", "missed", "claimed_count", "missed_count", "capture_rate", "open_savings"]))
+        print()
+        print(table(s["by_supplier"], ["supplier_id", "supplier_name", "currency", "opportunities", "claimed_count",
+                                       "missed_count", "claimed", "missed"]))
+        return
+    rows = app.discounts.queue(scope, today_)
+    print(table([{"#": r["position"], "case": r["case_id"], "supplier": r["supplier_id"], "invoice": r["invoice_number"],
+                  "terms": r["terms_raw"], "pay_by": r["deadline"], "left": f"{r['days_left']}d" if r["days_left"] else "TODAY",
+                  "full": r["full_amount"], "pay": r["discounted_amount"], "save": r["savings"], "cur": r["currency"],
+                  "stage": r["stage"]} for r in rows],
+                ["#", "case", "supplier", "invoice", "terms", "pay_by", "left", "full", "pay", "save", "cur", "stage"]))
+
+
 def demo(var=None) -> None:
     app = build_app(var=var, reset=True)
     app.ent.p2p.inject_fault("drop_response", "NW88400")   # P2P will accept NW-88400 then lose the response
@@ -183,13 +207,20 @@ def demo(var=None) -> None:
     banner("5. RESUME WITHOUT REDOING WORK: C0012's step history (generation 2 restarted at validate)")
     steps(app, "C0012")
 
-    banner("6. LOST RESPONSE: C0014 was accepted by P2P but the response timed out")
-    print(f"  state now: {app.store.get_case('C0014')['state']}")
-    print(f"  P2P records for NW88400 before reconcile: "
-          f"{sum(1 for i in app.ent.p2p.all_invoices() if i['invoice_number_normalized'] == 'NW88400')}")
-    app.run(ignore_schedule=True)   # fast-forward the 30s reconcile delay
-    print(f"  after reconcile: {app.store.get_case('C0014')['state']}, P2P records for NW88400: "
-          f"{sum(1 for i in app.ent.p2p.all_invoices() if i['invoice_number_normalized'] == 'NW88400')}")
+    def nw88400() -> int:
+        return sum(1 for i in app.ent.p2p.all_invoices() if i["invoice_number_normalized"] == "NW88400")
+
+    banner("6. LOST RESPONSE: C0014 was accepted by P2P but the response timed out -> P2P error, manager retry")
+    app.run(ignore_schedule=True)   # nothing is scheduled: a lost reply waits for a person
+    print(f"  state now: {app.store.get_case('C0014')['state']}   P2P records for NW88400: {nw88400()}")
+    attempt("alice (AP specialist) tries to retry C0014's submission",
+            lambda: rv.retry_submission("C0014", "alice", "try again"))
+    attempt("carol (viewer) tries to retry C0014's submission",
+            lambda: rv.retry_submission("C0014", "carol", "try again"))
+    attempt("bob (AP manager) retries C0014: P2P is looked up first, nothing is created twice",
+            lambda: rv.retry_submission("C0014", "bob", "Reply was lost; checking P2P before any re-create"))
+    app.run()
+    print(f"  after retry: {app.store.get_case('C0014')['state']}, P2P records for NW88400: {nw88400()}")
     events(app, "C0014")
 
     banner("7. TRACE: where did C0012's submitted total come from?")
@@ -229,7 +260,7 @@ def main(argv=None) -> int:
     s = sub.add_parser("trace"); s.add_argument("case"); s.add_argument("field")
     s = sub.add_parser("fault"); s.add_argument("kind", choices=["drop_response", "unavailable"])
     s.add_argument("invoice_number_normalized"); s.add_argument("--times", type=int, default=1)
-    for name in ("correct", "verify", "resolve-supplier", "approve", "reject"):
+    for name in ("correct", "verify", "resolve-supplier", "approve", "reject", "retry"):
         s = sub.add_parser(name); s.add_argument("case")
         if name == "correct":
             s.add_argument("field"); s.add_argument("value"); s.add_argument("--line", type=int)
@@ -241,12 +272,27 @@ def main(argv=None) -> int:
             s.add_argument("--fields", nargs="*")
         s.add_argument("--user", required=True); s.add_argument("--reason", required=True)
         s.add_argument("--no-run", action="store_true", help="queue the resume but don't run it")
-    sub.add_parser("eval", help="golden-set evaluation: eval [--corpus golden|sample_inv] [--extractor ...] "
+    sub.add_parser("eval", help="evaluation: eval [--corpus sample_inv|demo] [--extractor ...] "
                                 "[--against NAME] [--update-baseline]")
     s = sub.add_parser("notify", help="drain + list anomaly notifications")
     s.add_argument("--status", choices=["pending", "sent", "failed"])
     s.add_argument("--test", action="store_true", help="send a synthetic test notification")
+    s = sub.add_parser("discounts", help="open early-payment discounts, most urgent first")
+    s.add_argument("--scope", choices=["review", "all"], default="review")
+    s.add_argument("--summary", action="store_true", help="running totals claimed / missed instead of the queue")
+    s.add_argument("--today", help="YYYY-MM-DD (default: today / $INVOICEFLOW_TODAY)")
+    s = sub.add_parser("pay", help="record the payment made for a submitted invoice")
+    s.add_argument("case"); s.add_argument("--date", required=True); s.add_argument("--amount")
+    s.add_argument("--user", required=True); s.add_argument("--today")
+    s = sub.add_parser("digest", help="send the daily (AP specialists) or weekly (AP manager) discount digest")
+    s.add_argument("kind", choices=["daily", "weekly"]); s.add_argument("--today")
+    s.add_argument("--force", action="store_true", help="send again even if this period was already sent")
+    s = sub.add_parser("insights", help="patterns in missed discounts")
+    s.add_argument("--refresh", action="store_true"); s.add_argument("--today")
+    sub.add_parser("discounts-seed", help="load demo history of claimed / missed discounts")
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--scheduler", action="store_true", help="send the discount digests on schedule (daily 08:00, "
+                   "weekly Monday), and drain notifications once a minute")
     a = p.parse_args(argv)
 
     if a.cmd == "demo":
@@ -254,7 +300,11 @@ def main(argv=None) -> int:
     if a.cmd == "serve":
         import uvicorn
         from .api import create_api
-        uvicorn.run(create_api(), host="127.0.0.1", port=a.port); return 0
+        served = build_app(extractor=a.extractor)
+        if a.scheduler:
+            from .discount_digest import Scheduler
+            Scheduler(served).start()
+        uvicorn.run(create_api(served), host="127.0.0.1", port=a.port); return 0
 
     app = build_app(reset=(a.cmd == "reset"), extractor=a.extractor)
     try:
@@ -288,6 +338,34 @@ def main(argv=None) -> int:
             print_notifications(app, a.status)
         elif a.cmd == "fault":
             app.ent.p2p.inject_fault(a.kind, a.invoice_number_normalized, a.times); print("fault armed")
+        elif a.cmd == "discounts":
+            print_discounts(app, a.scope, a.today, a.summary)
+        elif a.cmd == "discounts-seed":
+            print(app.discounts.seed_history())
+        elif a.cmd == "pay":
+            r = app.discounts.record_payment(a.case, a.date, a.user, a.amount, today_=a.today)
+            d = r["discount"]
+            print(f"{a.case}: paid {r['amount_paid']} on {r['paid_date']}"
+                  + (f" -> discount {d['status']}, saved {d['realized_savings']}, missed {d['missed_amount']}" if d else
+                     " (no early-payment discount on this invoice)"))
+        elif a.cmd == "digest":
+            out = app.digests.daily(a.today, a.force) if a.kind == "daily" else app.digests.weekly(a.today, a.force)
+            print(out); print(app.notifications.drain())
+            for n in app.notifications.list():
+                if n["kind"] in ("discount_daily_digest", "discount_weekly_report") and out["status"] == "emitted":
+                    last = n
+            if out["status"] == "emitted":
+                print(f"\n[{last['channel']}]\n{last['body']['digest_text']}")
+        elif a.cmd == "insights":
+            rec = app.insights.generate(a.today, force=a.refresh)
+            print(f"{rec['week_key']}  source={rec['source']}  rows considered={rec['rows_considered']}")
+            for note in rec["notes"]:
+                print(f"  note: {note}")
+            for i in rec["insights"]:
+                e = i["evidence"]
+                print(f"\n[{i['severity']}] {i['title']}  ({i['source']}, {i['pattern_type']})\n  {i['narrative']}\n"
+                      f"  evidence: {e['missed_count']} of {e['matched']} missed, lost {e['missed']}, streak "
+                      f"{e['current_miss_streak']}\n  next step: {i['recommended_action']}")
         else:
             rv = app.review
             if a.cmd == "correct":
@@ -298,6 +376,8 @@ def main(argv=None) -> int:
                 r = rv.resolve_supplier(a.case, a.supplier_id, a.user, a.reason)
             elif a.cmd == "approve":
                 r = rv.approve(a.case, a.code, a.user, a.reason)
+            elif a.cmd == "retry":
+                r = rv.retry_submission(a.case, a.user, a.reason)
             else:
                 r = rv.reject(a.case, a.user, a.reason)
             print(r)

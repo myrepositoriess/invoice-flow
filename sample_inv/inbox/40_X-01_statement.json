@@ -3,7 +3,7 @@
   "from": "receivables@umbrella-office.example",
   "to": "invoices@techglobal.example",
   "subject": "Statement of account - November",
-  "received_at": "2026-11-28T09:45:00Z",
+  "received_at": "2026-11-28T09:54:00Z",
   "body": "Your monthly statement is attached.",
   "attachments": [
     {

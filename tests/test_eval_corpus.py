@@ -1,11 +1,11 @@
-"""Evaluation harness on the matrix corpus (sample_inv/: TC-01..TC-36 + correspondence).
+"""Evaluation harness on the matrix corpus (sample_inv/: TC-01..TC-40 + correspondence).
 
 Reports field-level accuracy and decision changes against the committed baseline
 (reports/baselines/sample_inv__heuristic.json) and fails on regressions. Run with -s to see the report:
 
     python -m pytest -s tests/test_eval_corpus.py
 
-After an intended improvement, refresh the baseline:  python -m invoiceflow eval --corpus sample_inv --update-baseline
+After an intended improvement, refresh the baseline:  python -m invoiceflow eval --update-baseline
 """
 import json
 
@@ -54,7 +54,7 @@ def test_safety_gates(heuristic_run):
     assert heuristic_run["gates"]["false_auto_submits_is_zero"], "auto-submit outside the documented known gaps"
     assert heuristic_run["gates"]["no_downstream_duplicates"]
     assert m["confidently_wrong_fields"] == []
-    assert m["email_handling"] == "40/40"
+    assert m["email_handling"] == "44/44"
 
 
 @pytest.mark.xfail(strict=True, reason="Known gap SM-05 / TC-06: no rule compares bank details with the Supplier "
@@ -74,7 +74,7 @@ def test_llm_adapter_without_key_falls_back_with_zero_decision_changes(monkeypat
     r = run_eval("grok", corpus="sample_inv")
     ch = compare(snapshot(r), snapshot(heuristic_run))
     print(report(r, ch))
-    assert r["metrics"]["fallbacks"] == 36 and r["metrics"]["extractor_used"] == {"heuristic": 36}
+    assert r["metrics"]["fallbacks"] == 40 and r["metrics"]["extractor_used"] == {"heuristic": 40}
     assert ch["decisions"] == [] and ch["fields"] == []
 
 

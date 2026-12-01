@@ -1,4 +1,7 @@
-"""Generate the synthetic invoice corpus, the inbox emails and the golden labels.
+"""Generate the demo set: a small synthetic invoice corpus, its inbox emails and labels.
+
+These are fixtures for the unit tests and `python -m invoiceflow demo`. The evaluation corpus is the matrix set in
+sample_inv/ (TC-01..TC-39), which also carries this set's rounding, legacy-duplicate and unseen-layout scenarios.
 
 Why synthetic: no real supplier PII, and every business rule in the brief gets at least one targeted case.
 Each scenario maps to exactly one behaviour we want to prove (see `expected_route`).
@@ -26,7 +29,7 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "data" / "documents"
 INBOX = ROOT / "data" / "inbox"
-GOLDEN = ROOT / "data" / "golden"
+LABELS = ROOT / "data" / "demo"
 
 Q = Decimal("0.01")
 
@@ -318,12 +321,12 @@ def email(mid: str, subject: str, body: str, attachments: list[str], received: s
 
 
 def main() -> None:
-    for d in (DOCS, INBOX, GOLDEN):
+    for d in (DOCS, INBOX, LABELS):
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True)
 
-    golden_docs: dict = {}
+    label_docs: dict = {}
     files: dict[str, str] = {}
     for spec in SPECS:
         pdf = DOCS / f"{spec.id}.pdf"
@@ -336,7 +339,7 @@ def main() -> None:
             fname = png.name
         files[spec.id] = fname
         line_amounts, subtotal, tax, total = spec.amounts()
-        golden_docs[fname] = {
+        label_docs[fname] = {
             "expected_route": spec.expected_route,
             "note": spec.note,
             "fields": {
@@ -354,7 +357,7 @@ def main() -> None:
             **({"fault": spec.extras["fault"]} if spec.extras.get("fault") else {}),
         }
     render_statement(DOCS / "10_statement_of_account.pdf")
-    golden_docs["10_statement_of_account.pdf"] = {"expected_route": "NOT_INVOICE",
+    label_docs["10_statement_of_account.pdf"] = {"expected_route": "NOT_INVOICE",
                                                   "note": "Supplier statement, not an invoice", "fields": {}}
 
     t = "2026-11-24T09:{:02d}:00Z"
@@ -397,14 +400,14 @@ def main() -> None:
         ("17", email("<hello-1124@umbrella.example>", "Holiday hours", "Our office closes Dec 24-26.", [],
                      t.format(17))),
     ]
-    golden_emails = {}
+    label_emails = {}
     for prefix, e in emails:
         (INBOX / f"{prefix}.json").write_text(json.dumps(e, indent=2))
-    golden_emails["07.json"] = "duplicate_event_ignored"
-    golden_emails["17.json"] = "no_attachments_correspondence"
+    label_emails["07.json"] = "duplicate_event_ignored"
+    label_emails["17.json"] = "no_attachments_correspondence"
 
-    (GOLDEN / "labels.json").write_text(json.dumps({"documents": golden_docs, "emails": golden_emails}, indent=2))
-    print(f"wrote {len(list(DOCS.iterdir()))} documents, {len(emails)} emails, golden labels")
+    (LABELS / "labels.json").write_text(json.dumps({"documents": label_docs, "emails": label_emails}, indent=2))
+    print(f"wrote {len(list(DOCS.iterdir()))} documents, {len(emails)} emails, demo labels")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 {
   "corpus": "sample_inv",
   "extractor": "heuristic@1.3.0",
-  "ruleset": "rs-7dfec34e0b",
-  "field_accuracy_pct": 95.68,
+  "ruleset": "rs-a93e1acb80",
+  "field_accuracy_pct": 94.44,
   "documents": {
     "TC-01_happy_path_acme_po1001.pdf": {
       "tc": "TC-01",
@@ -87,9 +87,7 @@
       "codes": [
         "ENTITY_UNRESOLVED",
         "LOW_CONFIDENCE",
-        "MISSING_FIELD",
         "NONPO_APPROVAL_REQUIRED",
-        "NO_LINE_ITEMS",
         "SUPPLIER_BLOCKED"
       ],
       "decision_ok": true,
@@ -100,9 +98,9 @@
         "po_number": "correct",
         "legal_entity": "missing",
         "currency": "correct",
-        "subtotal": "missing",
-        "tax": "missing",
-        "total": "missing"
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
       }
     },
     "TC-06_bank_details_differ_acme.pdf": {
@@ -258,10 +256,8 @@
     },
     "TC-14_po_balance_pretax_boundary_acme.pdf": {
       "tc": "TC-14",
-      "route": "PO_DISCREPANCY",
-      "codes": [
-        "QTY_EXCEEDS_PO"
-      ],
+      "route": "AUTO_SUBMIT",
+      "codes": [],
       "decision_ok": true,
       "fields": {
         "supplier_id": "correct",
@@ -572,7 +568,7 @@
         "invoice_date": "correct",
         "po_number": "correct",
         "legal_entity": "correct",
-        "currency": "correct",
+        "currency": "missing",
         "subtotal": "missing",
         "tax": "missing",
         "total": "missing"
@@ -687,6 +683,82 @@
         "invoice_date": "correct",
         "po_number": "correct",
         "legal_entity": "missing",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-37_rounding_0_95_under_within_tolerance_acme.pdf": {
+      "tc": "TC-37",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-38_legacy_registry_duplicate_acme.pdf": {
+      "tc": "TC-38",
+      "route": "DUPLICATE",
+      "codes": [
+        "DUPLICATE_INVOICE"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
+        "currency": "correct",
+        "subtotal": "correct",
+        "tax": "correct",
+        "total": "correct"
+      }
+    },
+    "TC-39_unseen_layout_acme.pdf": {
+      "tc": "TC-39",
+      "route": "NEEDS_CORRECTION",
+      "codes": [
+        "DOC_TYPE_UNCERTAIN",
+        "ENTITY_UNRESOLVED",
+        "MISSING_FIELD",
+        "NONPO_APPROVAL_REQUIRED",
+        "NO_LINE_ITEMS"
+      ],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "missing",
+        "invoice_date": "missing",
+        "po_number": "missing",
+        "legal_entity": "missing",
+        "currency": "missing",
+        "subtotal": "missing",
+        "tax": "missing",
+        "total": "missing"
+      }
+    },
+    "TC-40_payment_terms_2_10_net_30_acme.pdf": {
+      "tc": "TC-40",
+      "route": "AUTO_SUBMIT",
+      "codes": [],
+      "decision_ok": true,
+      "fields": {
+        "supplier_id": "correct",
+        "invoice_number": "correct",
+        "invoice_date": "correct",
+        "po_number": "correct",
+        "legal_entity": "correct",
         "currency": "correct",
         "subtotal": "correct",
         "tax": "correct",

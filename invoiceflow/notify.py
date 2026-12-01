@@ -11,6 +11,9 @@ Design choices:
     never fail, block or roll back an invoice case.
   * Notify only, never decide. Messages carry case id, route, reason codes and a CLI pointer; no
     amounts, line items or banking data. Approvals still go through ReviewService (role checks + audit).
+  * Scheduled digests (early-payment discounts, discount_digest.py) are the one exception to "identifiers only":
+    they carry amounts, because the amounts are the point. They enter the same way, as a `discount.digest.due` event
+    whose payload is the finished digest, so they share the outbox, retries and exactly-once delivery.
   * Retries that the platform absorbs on its own (duplicate email events, re-attached files) are
     deliberately not alerted: they are the system working as designed.
 """
@@ -25,8 +28,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional, Protocol
 
-from .config import (NOTIFY_CHANNEL_BY_ROUTE, NOTIFY_MAX_ATTEMPTS, NOTIFY_OPS_CHANNEL, NOTIFY_ENG_CHANNEL,
-                     NOTIFIER, SLACK_TIMEOUT_SECONDS)
+from .config import (NOTIFY_AP_MANAGER_CHANNEL, NOTIFY_CHANNEL_BY_ROUTE, NOTIFY_DISCOUNT_CHANNEL, NOTIFY_MAX_ATTEMPTS,
+                     NOTIFY_OPS_CHANNEL, NOTIFY_ENG_CHANNEL, NOTIFY_P2P_ERROR_CHANNEL, NOTIFIER, SLACK_TIMEOUT_SECONDS)
 from .db import Store
 from .models import Invoice, utcnow
 
@@ -82,13 +85,21 @@ def _duplicate_blocked(ev: dict) -> Optional[Alert]:
                  {"route": "DUPLICATE", "detail": p.get("detail")})
 
 
-def _submission_unknown(ev: dict) -> Optional[Alert]:
+def _p2p_error(ev: dict) -> Optional[Alert]:
+    """Anomaly alert: P2P did not confirm a submission (lost reply). The case is in P2P_ERROR and waits for an
+    AP manager retry. This is the connection point for the Slack notification framework: the alert carries a
+    stable `kind`, a severity, a logical channel and structured details (`action_required`, `required_role`),
+    so the Slack adapter can add buttons or routing without touching the workflow. Fires on the first lost
+    reply (step.submit.completed) and again if a manager's retry loses its reply too (submission.reconciled)."""
     p = ev["payload"]
-    if ev["type"] != "step.submit.completed" or p.get("result") != "UNKNOWN":
+    if ev["type"] not in ("step.submit.completed", "submission.reconciled") or p.get("result") != "UNKNOWN":
         return None
-    return Alert("submission_unknown", "high", NOTIFY_OPS_CHANNEL,
-                 "P2P outcome uncertain: response lost, reconcile-by-lookup scheduled",
-                 {"detail": p.get("detail"), "next": "reconcile job queued; no blind retry"})
+    return Alert("p2p_error", "high", NOTIFY_P2P_ERROR_CHANNEL,
+                 "P2P did not confirm the invoice; AP Manager retry needed",
+                 {"detail": p.get("detail"),
+                  "required_role": "ap_manager",
+                  "action_required": "retry_submission",
+                  "next": "P2P may already hold this invoice. Retry checks P2P first and creates only if missing"})
 
 
 def _downstream_rejected(ev: dict) -> Optional[Alert]:
@@ -124,6 +135,18 @@ def _platform_failure(ev: dict) -> Optional[Alert]:
     return None
 
 
+def _discount_digest(ev: dict) -> Optional[Alert]:
+    """Scheduled digests: daily to the AP specialists, weekly to the AP manager. The payload is the digest itself
+    (text, Slack blocks, links); nothing to decide here but where it goes."""
+    p = ev["payload"]
+    if ev["type"] != "discount.digest.due" or p.get("digest") not in ("daily", "weekly"):
+        return None
+    daily = p["digest"] == "daily"
+    return Alert("discount_daily_digest" if daily else "discount_weekly_report", "info",
+                 NOTIFY_DISCOUNT_CHANNEL if daily else NOTIFY_AP_MANAGER_CHANNEL, p["title"],
+                 {**p, "required_role": "ap_specialist" if daily else "ap_manager"})
+
+
 def _test(ev: dict) -> Optional[Alert]:
     if ev["type"] != "notify.test":
         return None
@@ -131,7 +154,8 @@ def _test(ev: dict) -> Optional[Alert]:
 
 
 RULES: list[Callable[[dict], Optional[Alert]]] = [
-    _test, _review_required, _duplicate_blocked, _submission_unknown, _downstream_rejected, _reconciled, _platform_failure]
+    _test, _review_required, _duplicate_blocked, _p2p_error, _downstream_rejected, _reconciled, _platform_failure,
+    _discount_digest]
 
 
 def alerts_for(ev: dict) -> list[Alert]:
@@ -147,6 +171,8 @@ class Notifier(Protocol):
 
 def render_text(n: dict) -> str:
     d = n["body"]
+    if d.get("digest_text"):                      # a scheduled digest arrives fully written
+        return d["digest_text"]
     lines = [f"{SEVERITY_ICON.get(n['severity'], '')} *{n['title']}*  ({n['case_id'] or 'platform'})"]
     if d.get("filename"):
         lines.append(f"Document: `{d['filename']}`   State: `{d.get('state')}`")
@@ -154,7 +180,7 @@ def render_text(n: dict) -> str:
         lines.append(f"Supplier: `{d.get('supplier_id') or 'unresolved'}`   Entity: `{d.get('legal_entity') or '?'}`")
     if d.get("reasons"):
         lines.append("Reasons: " + ", ".join(f"`{r}`" for r in d["reasons"]))
-    for k in ("detail", "next", "p2p_ref", "step", "error"):
+    for k in ("detail", "next", "required_role", "p2p_ref", "step", "error"):
         if d.get(k):
             lines.append(f"{k.replace('_', ' ').capitalize()}: {str(d[k])[:300]}")
     if n["case_id"]:
@@ -179,10 +205,13 @@ class SlackWebhookNotifier:
         if not url:
             raise RuntimeError(f"no Slack webhook configured for {n['channel']}")
         text = render_text(n)
-        body = {"text": f"[{n['channel']}] {n['title']} ({n['case_id']})",
-                "blocks": [{"type": "section", "text": {"type": "mrkdwn", "text": text}},
-                           {"type": "context", "elements": [{"type": "mrkdwn", "text":
-                               f"Invoice Flow · {n['severity']} · intended channel {n['channel']} · event #{n['event_seq']}"}]}]}
+        footer = {"type": "context", "elements": [{"type": "mrkdwn", "text":
+                  f"Invoice Flow · {n['severity']} · intended channel {n['channel']} · event #{n['event_seq']}"}]}
+        if n["body"].get("slack_blocks"):         # digests bring their own layout (sections + link buttons)
+            body = {"text": f"[{n['channel']}] {n['title']}", "blocks": [*n["body"]["slack_blocks"], footer]}
+        else:
+            body = {"text": f"[{n['channel']}] {n['title']} ({n['case_id']})",
+                    "blocks": [{"type": "section", "text": {"type": "mrkdwn", "text": text}}, footer]}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json"})
         try:

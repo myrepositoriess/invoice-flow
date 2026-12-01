@@ -130,6 +130,10 @@ def create_api(app: Optional[App] = None) -> FastAPI:
     def approve(case_id: str, body: ApprovalIn, u: str = Depends(user)):
         return guard(lambda: app.review.approve(case_id, body.code, u, body.reason))
 
+    @api.post("/cases/{case_id}/retry-submission", summary="AP manager retry after a lost P2P reply (P2P_ERROR)")
+    def retry_submission(case_id: str, body: ReasonIn, u: str = Depends(user)):
+        return guard(lambda: app.review.retry_submission(case_id, u, body.reason))
+
     @api.post("/cases/{case_id}/reject")
     def reject(case_id: str, body: ReasonIn, u: str = Depends(user)):
         return guard(lambda: app.review.reject(case_id, u, body.reason))
@@ -138,4 +142,8 @@ def create_api(app: Optional[App] = None) -> FastAPI:
     def p2p():
         return app.ent.p2p.all_invoices()
 
+    from .ui_routes import register as register_ui  # reviewer UI (web/) and its read endpoints
+    register_ui(api, app)
+    from .discount_routes import register as register_discounts  # early-payment discounts tab and its endpoints
+    register_discounts(api, app, user)
     return api

@@ -37,6 +37,9 @@ CREATE TABLE IF NOT EXISTS p2p_invoices(
   p2p_id TEXT PRIMARY KEY, supplier_id TEXT, legal_entity TEXT, invoice_number_normalized TEXT,
   idempotency_key TEXT, payload_json TEXT, status TEXT, created_at TEXT);
 CREATE TABLE IF NOT EXISTS p2p_faults(kind TEXT, match TEXT, remaining INTEGER);
+CREATE TABLE IF NOT EXISTS payments(
+  case_id TEXT PRIMARY KEY, p2p_ref TEXT, paid_date TEXT, amount_paid TEXT, currency TEXT,
+  recorded_by TEXT, recorded_at TEXT);
 """
 
 
@@ -236,9 +239,36 @@ class MockP2P:
             "FROM p2p_invoices ORDER BY p2p_id")]
 
 
+class PaymentLedger:
+    """Payments made against submitted invoices. Prototype stand-in for the payment run / bank feed of the real
+    P2P platform: one row per case with the date and amount actually paid. Invoice Flow reads it to decide whether
+    an early-payment discount was claimed or missed (invoiceflow/discounts.py)."""
+
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def get(self, case_id: str) -> Optional[dict]:
+        row = self.conn.execute("SELECT * FROM payments WHERE case_id=?", (case_id,)).fetchone()
+        return dict(row) if row else None
+
+    def record(self, case_id: str, paid_date: str, amount_paid: str, currency: Optional[str] = None,
+               p2p_ref: Optional[str] = None, recorded_by: str = "system") -> bool:
+        """Returns False (and changes nothing) if a payment is already on file for the case."""
+        try:
+            self.conn.execute("INSERT INTO payments VALUES(?,?,?,?,?,?,?)",
+                              (case_id, p2p_ref, paid_date, amount_paid, currency, recorded_by, utcnow()))
+            return True
+        except sqlite3.IntegrityError:
+            return False
+
+    def all(self) -> dict[str, dict]:
+        return {r["case_id"]: dict(r) for r in self.conn.execute("SELECT * FROM payments ORDER BY case_id")}
+
+
 class EnterpriseSystems:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
+        self.payments = PaymentLedger(conn)
         self.suppliers = SupplierMaster()
         self.pos = PurchaseOrderSystem(conn)
         self.org = OrgDirectory()

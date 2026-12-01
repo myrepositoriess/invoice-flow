@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-39.unseen_layout_acme@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice AC-56139",
+  "received_at": "2026-11-28T09:48:00Z",
+  "body": "Hello,\n\nPlease find attached invoice AC-56139.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-39_unseen_layout_acme.pdf",
+      "path": "sample_inv/documents/TC-39_unseen_layout_acme.pdf"
+    }
+  ]
+}

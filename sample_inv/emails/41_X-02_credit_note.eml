@@ -2,17 +2,17 @@ Message-ID: <cn-0042@acme-industrial.example>
 From: billing@acme-industrial.example
 To: invoices@techglobal.example
 Subject: Credit note CN-2026-0042
-Date: Sat, 28 Nov 2026 09:48:00 +0000
+Date: Sat, 28 Nov 2026 09:57:00 +0000
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============0508372485012032095=="
+Content-Type: multipart/mixed; boundary="===============5589298455416941210=="
 
---===============0508372485012032095==
+--===============5589298455416941210==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
 Credit for 5 damaged hard hats attached.
 
---===============0508372485012032095==
+--===============5589298455416941210==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="X-02_credit_note_acme.pdf"
@@ -52,4 +52,4 @@ MTc4MTk4ZmJkZmE1MWIyNTk5NWQ4OWQ0MTAyMDQzPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBE
 RiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAg
 UgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNDY3CiUlRU9GCg==
 
---===============0508372485012032095==--
+--===============5589298455416941210==--

@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import rules
-from .config import MAX_JOB_ATTEMPTS, RECONCILE_DELAY_SECONDS
+from .config import MAX_JOB_ATTEMPTS
 from .db import Store
 from .decision import decide
 from .documents import DocumentText, classify, read_document
@@ -199,8 +199,10 @@ class Workflow:
             inv.source["p2p_ref"] = res.p2p_ref
             return StepOutcome(None, "SUBMITTED", out)
         if res.status == "UNKNOWN":
-            return StepOutcome(None, "SUBMISSION_UNKNOWN", out,
-                               followup=("reconcile", RECONCILE_DELAY_SECONDS))
+            # P2P may or may not hold the invoice. No automatic follow-up: the registry claim and outbox row
+            # stay held (they block a duplicate), and an AP manager retries via ReviewService.retry_submission,
+            # which runs reconcile() (lookup first, create only if missing).
+            return StepOutcome(None, "P2P_ERROR", out)
         if res.status == "DUPLICATE":
             inv.route = "DUPLICATE"
             return StepOutcome(None, "DUPLICATE", out, route="DUPLICATE")

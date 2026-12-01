@@ -19,7 +19,7 @@ from typing import Any, Optional
 from .db import Store
 from .enterprise import EnterpriseSystems
 from .models import Approval, Correction, Invoice
-from .normalize import ISO_CURRENCIES, parse_date, parse_number
+from .normalize import ISO_CURRENCIES, find_early_payment, parse_date, parse_number
 from .rules.engine import approval_basis, can_approve
 from .workflow import Workflow
 
@@ -86,6 +86,13 @@ class ReviewService:
             if s.upper() not in ISO_CURRENCIES:
                 raise ReviewError(f"unknown currency {s}")
             return s.upper()
+        if field == "early_payment_terms":
+            if s.lower() == "none":                 # the invoice offers no early-payment discount
+                return "none"
+            early = find_early_payment(s)
+            if early is None:
+                raise ReviewError("early_payment_terms: give the percentage and days, for example 2/10, or 'none'")
+            return early.canonical
         return s
 
     def _save_and_resume(self, case_id: str, inv: Invoice, from_step: str, user: dict, reason: str) -> dict:
@@ -174,6 +181,30 @@ class ReviewService:
                           "details": issue.details, "basis": basis, "reason": reason},
                          actor=user["user_id"], actor_type="human")
         return self._save_and_resume(case_id, inv, "validate", user, reason)
+
+    @_atomic
+    def retry_submission(self, case_id: str, user_id: str, reason: str) -> dict:
+        """AP manager retry of a submission whose P2P reply was lost (state P2P_ERROR).
+
+        Nothing on the invoice changes. The queued reconcile job looks the invoice up in P2P first and links
+        it if it is there; only when it is missing does it create again (bounded by MAX_SUBMIT_ATTEMPTS).
+        The registry claim and outbox row are still held, so this can never produce a second P2P record."""
+        user = self._actor(user_id, need_edit=False)
+        case = self.store.get_case(case_id)
+        if not case:
+            raise ReviewError(f"no case {case_id}")
+        if case["state"] != "P2P_ERROR":
+            raise ReviewError(f"{case_id} is {case['state']}, not in P2P error")
+        if not (reason or "").strip():
+            raise ReviewError("a reason is required to retry a submission")
+        if not can_approve(user["role"], "ap_manager"):
+            raise ReviewError(f"retrying a P2P submission requires role ap_manager; "
+                              f"{user_id} is {user['role']}")
+        self.store.update_case(case_id, state="QUEUED")
+        self.store.event(case_id, "review.submission_retried", {"reason": reason.strip()},
+                         actor=user["user_id"], actor_type="human")
+        self.store.enqueue(case_id, "reconcile")
+        return {"case_id": case_id, "state": "QUEUED", "action": "reconcile"}
 
     @_atomic
     def reject(self, case_id: str, user_id: str, reason: str) -> dict:

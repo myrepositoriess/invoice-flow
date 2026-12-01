@@ -14,7 +14,7 @@ FIELD_RULES = {
     "supplier_id": {"SUP-001", "SUP-002", "SUP-003", "DUP-001", "PO-001"},
     "legal_entity": {"ENT-001", "SUP-003", "DUP-001", "PO-001"},
     "invoice_number": {"DUP-001"}, "po_number": {"PO-001", "PO-002", "PO-003", "PO-004", "NONPO-001"},
-    "currency": {"PO-001", "CUR-001"}, "payment_terms": {"SUP-004"},
+    "currency": {"PO-001", "CUR-001"}, "payment_terms": {"SUP-004"}, "early_payment_terms": {"SUP-005"},
 }
 
 

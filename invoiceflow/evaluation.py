@@ -1,9 +1,9 @@
-"""Golden-set evaluation. Three levels, one command:
+"""Golden-set evaluation on the matrix corpus (sample_inv/: TC-01..TC-39 + correspondence). Three levels, one command:
 
-    python -m invoiceflow eval                                   # data/golden (17 docs), heuristic
-    python -m invoiceflow eval --corpus sample_inv               # the matrix corpus TC-01..TC-36 + correspondence
-    python -m invoiceflow eval --corpus sample_inv --extractor replay --against heuristic
-    python -m invoiceflow eval --corpus sample_inv --update-baseline
+    python -m invoiceflow eval                                   # matrix corpus, heuristic -> reports/eval_report.md
+    python -m invoiceflow eval --extractor replay --against heuristic
+    python -m invoiceflow eval --update-baseline
+    python -m invoiceflow eval --corpus demo                     # smoke run over the unit-test fixtures (data/demo)
 
   1. Extraction  - field-level accuracy vs ground truth, split into correct / wrong / missing (abstained).
                    CONFIDENTLY WRONG = a wrong value the system trusted (confidence >= threshold): the failure
@@ -16,7 +16,8 @@
   4. Business    - STP rate, exceptions by route, duplicates prevented, downstream duplicates created (must be 0),
                    and an illustrative AP-effort estimate (assumptions are printed, not hidden).
 
-Exit code is non-zero if a gate fails, so this runs in CI on every rule, prompt, model or extractor change.
+Exit code is non-zero if a gate fails, so it can gate every rule, prompt, model or extractor change
+(tests/test_eval_corpus.py runs the same gates under pytest).
 The harness only drives the public app (ingest -> run) and reads results; it never changes rules or routing.
 """
 from __future__ import annotations
@@ -40,10 +41,11 @@ REVIEW_MIN_PER_EXCEPTION = 4     # assumption: time to clear one exception with 
 COMPARE = ["supplier_id", "invoice_number", "invoice_date", "po_number", "legal_entity", "currency", "subtotal",
            "tax", "total"]
 CORPORA = {
-    "golden": {"labels": ROOT / "data" / "golden" / "labels.json", "inbox": ROOT / "data" / "inbox", "plan": None},
     "sample_inv": {"labels": ROOT / "sample_inv" / "labels.json", "inbox": ROOT / "sample_inv" / "inbox",
                    "plan": ROOT / "sample_inv" / "eval_plan.json"},
+    "demo": {"labels": ROOT / "data" / "demo" / "labels.json", "inbox": ROOT / "data" / "inbox", "plan": None},
 }
+DEFAULT_CORPUS = "sample_inv"
 BASELINES = ROOT / "reports" / "baselines"
 
 
@@ -78,7 +80,7 @@ def _run_batch(files: list[Path], labels: dict, extractor: str | None):
     return app, results
 
 
-def run_eval(extractor: str | None = None, corpus: str = "golden") -> dict:
+def run_eval(extractor: str | None = None, corpus: str = DEFAULT_CORPUS) -> dict:
     spec = CORPORA[corpus]
     labels = json.loads(spec["labels"].read_text())
     plan = json.loads(spec["plan"].read_text()) if spec["plan"] else {}
@@ -324,7 +326,7 @@ def render_markdown(r: dict, changes: dict | None = None) -> str:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="invoiceflow eval")
     p.add_argument("--extractor", choices=["heuristic", "grok", "replay", "grok-only", "replay-only"])
-    p.add_argument("--corpus", choices=sorted(CORPORA), default="golden")
+    p.add_argument("--corpus", choices=sorted(CORPORA), default=DEFAULT_CORPUS)
     p.add_argument("--against", help="compare with reports/baselines/<corpus>__<NAME>.json (e.g. heuristic)")
     p.add_argument("--update-baseline", action="store_true", help="save this run as the baseline for its extractor")
     a = p.parse_args(argv or [])
@@ -342,7 +344,7 @@ def main(argv=None) -> int:
         baseline_path(a.corpus, name).write_text(json.dumps(snap, indent=2) + "\n")
     reports = ROOT / "reports"
     reports.mkdir(exist_ok=True)
-    stem = "eval" if (a.corpus == "golden" and name == "heuristic") else f"eval_{a.corpus}_{name}"
+    stem = "eval" if (a.corpus == DEFAULT_CORPUS and name == "heuristic") else f"eval_{a.corpus}_{name}"
     (reports / f"{stem}_report.md" if stem == "eval" else reports / f"{stem}.md").write_text(render_markdown(r, changes))
     (reports / ("eval_results.json" if stem == "eval" else f"{stem}.json")).write_text(json.dumps(r, indent=2, default=str))
     m = r["metrics"]

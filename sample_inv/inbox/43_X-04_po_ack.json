@@ -3,7 +3,7 @@
   "from": "ar@northwind.example",
   "to": "invoices@techglobal.example",
   "subject": "PO-1002 acknowledgement",
-  "received_at": "2026-11-28T09:54:00Z",
+  "received_at": "2026-11-28T10:03:00Z",
   "body": "Order acknowledgement attached.",
   "attachments": [
     {

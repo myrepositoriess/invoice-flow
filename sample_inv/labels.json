@@ -71,7 +71,7 @@
     "TC-05_blocked_supplier_vandelay_photo.jpg": {
       "tc": "TC-05",
       "expected_route": "SUPPLIER_ISSUE",
-      "note": "Phone photo of an invoice from Vandelay (SUP-007, blocked - add seed record)",
+      "note": "Phone photo of an invoice from Vandelay (SUP-007, blocked)",
       "fields": {
         "supplier_id": "SUP-007",
         "invoice_number": "VI-20431",
@@ -224,7 +224,7 @@
     "TC-14_po_balance_pretax_boundary_acme.pdf": {
       "tc": "TC-14",
       "expected_route": "AUTO_SUBMIT",
-      "note": "Subtotal 7,480.00 (under 7,700.00 balance) but total incl. tax 8,078.40 (over)",
+      "note": "Subtotal 7,330.00 (under 7,700.00 balance) but total incl. tax 7,916.40 (over); quantities within PO lines",
       "fields": {
         "supplier_id": "SUP-001",
         "invoice_number": "INV-2026-2014",
@@ -232,9 +232,9 @@
         "po_number": "PO-1001",
         "legal_entity": "TG-US",
         "currency": "USD",
-        "subtotal": "7480.00",
-        "tax": "598.40",
-        "total": "8078.40"
+        "subtotal": "7330.00",
+        "tax": "586.40",
+        "total": "7916.40"
       },
       "line_count": 2
     },
@@ -258,7 +258,7 @@
     "TC-16_canceled_po_northwind.pdf": {
       "tc": "TC-16",
       "expected_route": "PO_DISCREPANCY",
-      "note": "References PO-1005 (canceled - add seed record)",
+      "note": "References PO-1005 (canceled)",
       "fields": {
         "supplier_id": "SUP-002",
         "invoice_number": "NW-89116",
@@ -614,6 +614,74 @@
       "line_count": 1,
       "fault": "unavailable"
     },
+    "TC-37_rounding_0_95_under_within_tolerance_acme.pdf": {
+      "tc": "TC-37",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Stated total 193.45 vs computed 194.40 (0.95 under): tolerance applies in both directions",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2037",
+        "invoice_date": "2026-11-28",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "180.00",
+        "tax": "14.40",
+        "total": "193.45"
+      },
+      "line_count": 1
+    },
+    "TC-38_legacy_registry_duplicate_acme.pdf": {
+      "tc": "TC-38",
+      "expected_route": "DUPLICATE",
+      "note": "Re-send of a 2024 invoice already in the Invoice Registry from the legacy manual process (P2P-LEGACY-0077)",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2024-0077",
+        "invoice_date": "2024-06-12",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "1000.00",
+        "tax": "80.00",
+        "total": "1080.00"
+      },
+      "line_count": 1
+    },
+    "TC-39_unseen_layout_acme.pdf": {
+      "tc": "TC-39",
+      "expected_route": "NEEDS_CORRECTION",
+      "note": "New billing system: 'Bill No', 'Issued', 'Your order', 'Balance due' - wording the extractor has never seen",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "AC-56139",
+        "invoice_date": "2026-11-28",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "32.00",
+        "total": "432.00"
+      },
+      "line_count": 1
+    },
+    "TC-40_payment_terms_2_10_net_30_acme.pdf": {
+      "tc": "TC-40",
+      "expected_route": "AUTO_SUBMIT",
+      "note": "Terms '2/10 Net 30' (2% early-payment discount if paid within 10 days, otherwise Net 30); no discount on the invoice total",
+      "fields": {
+        "supplier_id": "SUP-001",
+        "invoice_number": "INV-2026-2040",
+        "invoice_date": "2026-11-29",
+        "po_number": "PO-1001",
+        "legal_entity": "TG-US",
+        "currency": "USD",
+        "subtotal": "400.00",
+        "tax": "32.00",
+        "total": "432.00"
+      },
+      "line_count": 1
+    },
     "X-01_statement_of_account_umbrella.pdf": {
       "expected_route": "NOT_INVOICE",
       "note": "Supplier statement, not an invoice",
@@ -671,10 +739,14 @@
     "33_TC-34.json": "accepted",
     "34_TC-35.json": "accepted",
     "35_TC-36.json": "accepted",
-    "36_TC-21+TC-22_two_invoices.json": "accepted",
-    "37_X-01_statement.json": "accepted",
-    "38_X-02_credit_note.json": "accepted",
-    "39_X-03_payment_inquiry.json": "no_attachments_correspondence",
-    "40_X-04_po_ack.json": "accepted"
+    "36_TC-37.json": "accepted",
+    "37_TC-38.json": "accepted",
+    "38_TC-39.json": "accepted",
+    "39_TC-21+TC-22_two_invoices.json": "accepted",
+    "40_X-01_statement.json": "accepted",
+    "41_X-02_credit_note.json": "accepted",
+    "42_X-03_payment_inquiry.json": "no_attachments_correspondence",
+    "43_X-04_po_ack.json": "accepted",
+    "44_TC-40.json": "accepted"
   }
 }

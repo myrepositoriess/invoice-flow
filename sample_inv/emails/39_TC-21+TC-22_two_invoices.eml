@@ -2,17 +2,17 @@ Message-ID: <batch-1123@billing-hub.example>
 From: noreply@billing-hub.example
 To: invoices@techglobal.example
 Subject: 2 invoices from your suppliers
-Date: Sat, 28 Nov 2026 09:42:00 +0000
+Date: Sat, 28 Nov 2026 09:51:00 +0000
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============1852150046264549399=="
+Content-Type: multipart/mixed; boundary="===============2890182331377443224=="
 
---===============1852150046264549399==
+--===============2890182331377443224==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
 Two invoices are attached (Northwind NW-89121, Acme INV-2026-2022).
 
---===============1852150046264549399==
+--===============2890182331377443224==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
@@ -62,7 +62,7 @@ OTlhOTFhMmU0MjBmMjU4NzM1ZTM0Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVu
 dCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5
 Cj4+CnN0YXJ0eHJlZgoxOTcxCiUlRU9GCg==
 
---===============1852150046264549399==
+--===============2890182331377443224==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="TC-22_crash_mid_submit_acme.pdf"
@@ -109,4 +109,4 @@ YWE1NjVkOTRmZWE4NDE1Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBk
 aWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0
 YXJ0eHJlZgoxODUxCiUlRU9GCg==
 
---===============1852150046264549399==--
+--===============2890182331377443224==--

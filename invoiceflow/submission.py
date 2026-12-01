@@ -19,7 +19,7 @@ from .config import MAX_SUBMIT_ATTEMPTS
 from .db import Store
 from .enterprise import EnterpriseSystems, P2PTimeout, P2PUnavailable, P2PValidationError
 from .models import Invoice
-from .normalize import duplicate_key_number
+from .normalize import duplicate_key_number, early_payment
 
 
 class TransientError(Exception):
@@ -54,6 +54,7 @@ def build_payload(inv: Invoice) -> dict:
         "po_number": inv.val("po_number"),
         "currency": inv.val("currency"),
         "payment_terms": inv.val("payment_terms"),
+        "early_payment": early_payment(inv),     # {discount_pct, discount_days, net_days, discount_deadline} or None
         "lines": [{"po_line": li.po_line, "description": li.description.final, "quantity": li.quantity.final,
                    "unit_price": li.unit_price.final, "amount": li.amount.final} for li in inv.lines],
         "subtotal": inv.val("subtotal"),

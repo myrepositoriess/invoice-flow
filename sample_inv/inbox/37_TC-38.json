@@ -1,0 +1,14 @@
+{
+  "message_id": "<tc-38.legacy_registry_du@acme-industrial.example>",
+  "from": "billing@acme-industrial.example",
+  "to": "invoices@techglobal.example",
+  "subject": "Invoice INV-2024-0077",
+  "received_at": "2026-11-28T09:45:00Z",
+  "body": "Hello,\n\nPlease find attached invoice INV-2024-0077.\n\nKind regards,\nAccounts Receivable",
+  "attachments": [
+    {
+      "filename": "TC-38_legacy_registry_duplicate_acme.pdf",
+      "path": "sample_inv/documents/TC-38_legacy_registry_duplicate_acme.pdf"
+    }
+  ]
+}

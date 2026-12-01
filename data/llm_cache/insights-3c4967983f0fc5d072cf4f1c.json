@@ -1,0 +1,46 @@
+{
+  "insights": [
+    {
+      "pattern_type": "review_bottleneck",
+      "title": "Price variance reviews delay discount capture for one supplier.",
+      "filter": {
+        "supplier_id": "SUP-002",
+        "route": "PO_DISCREPANCY",
+        "legal_entity": "",
+        "reason_code": "PRICE_VARIANCE",
+        "received_late": ""
+      },
+      "narrative": "Invoices routed for price variance correction on this supplier are frequently missed after extended review time.",
+      "recommended_action": "Prioritise price variance cases from this supplier and agree pre-approved price lists to reduce corrections.",
+      "severity": "high"
+    },
+    {
+      "pattern_type": "late_invoice_arrival",
+      "title": "Late arriving invoices from one supplier cause missed discounts.",
+      "filter": {
+        "supplier_id": "SUP-003",
+        "route": "",
+        "legal_entity": "",
+        "reason_code": "",
+        "received_late": "yes"
+      },
+      "narrative": "Invoices from this supplier arrive after the early payment window and are therefore missed.",
+      "recommended_action": "Chase the supplier to submit invoices earlier or negotiate adjusted payment terms.",
+      "severity": "medium"
+    },
+    {
+      "pattern_type": "review_bottleneck",
+      "title": "Correction queue holds up discounts for one supplier.",
+      "filter": {
+        "supplier_id": "SUP-001",
+        "route": "NEEDS_CORRECTION",
+        "legal_entity": "",
+        "reason_code": "LOW_CONFIDENCE",
+        "received_late": ""
+      },
+      "narrative": "Invoices requiring correction on this supplier spend time in review and miss the discount deadline.",
+      "recommended_action": "Escalate low confidence invoices from this supplier for faster resolution.",
+      "severity": "medium"
+    }
+  ]
+}

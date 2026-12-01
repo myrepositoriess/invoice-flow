@@ -1,4 +1,4 @@
-"""Generate the traceability-matrix test invoices (TC-01 .. TC-36) plus supplier correspondence.
+"""Generate the traceability-matrix test invoices (TC-01 .. TC-39) plus supplier correspondence.
 
 Built on the prototype's own mock master data (data/enterprise/*.json) so every case runs through
 `python -m invoiceflow`. Five visual layouts and five file formats stand in for supplier variety:
@@ -44,7 +44,6 @@ SUPPLIERS = {
                     tax=("Tax ID", "US-55-0000555"), id="SUP-005", mail="invoices@initech.example"),
     "umbrella": dict(name="Umbrella Office Supplies LLC", addr=["15 Raccoon Street", "Denver, CO 80202"],
                      tax=("Tax ID", "US-66-1212121"), id="SUP-006", mail="receivables@umbrella-office.example"),
-    # NOT in the prototype's Supplier Master: add the SUP-007 record from README.md to exercise TC-05.
     "vandelay": dict(name="Vandelay Industries LLC", addr=["129 West 81st Street", "New York, NY 10024"],
                      tax=("Tax ID", "US-77-4040404"), id="SUP-007", mail="billing@vandelay.example"),
 }
@@ -213,6 +212,21 @@ def render(spec: Spec, path: Path, stamp: bool = False) -> None:
         line(f"Currency: {spec.currency}")
         line(f"Bill To: {BILL_TO[spec.entity][0]}, {BILL_TO[spec.entity][2]}")
         head = ("Description", "Qty", "Unit Price", "Amount")
+    elif L == "unseen":   # wording the extractor was never built for: it must fail safe, not guess
+        line(name, sz=16, b=True)
+        for a in sup["addr"]:
+            line(a)
+        if sup["tax"]:
+            line(f"{sup['tax'][0]}: {sup['tax'][1]}")
+        st["y"] -= 10
+        line("INVOICE", sz=14, b=True)
+        line(f"Bill No {spec.number}")
+        line(f"Issued {spec.issued.isoformat()}")
+        if spec.po:
+            line(f"Your order {spec.po}")
+        st["y"] -= 6
+        line(f"Customer: {BILL_TO[spec.entity][0]}")
+        head = ("Item description", "Units", "Each", "Line value")
     else:  # serif letterhead
         line(name.upper(), x=W / 2, sz=17, b=True, align="c")
         line(" ~ ".join(sup["addr"]), x=W / 2, sz=9, align="c")
@@ -294,6 +308,9 @@ def render(spec: Spec, path: Path, stamp: bool = False) -> None:
     elif L == "modern":
         tot("Subtotal", money(sub)); tot(f"{spec.tax_label} ({pct(spec.tax_rate)})", money(tax))
         tot(f"Total {spec.currency}", money(total), True)
+    elif L == "unseen":
+        tot("Net", money(sub)); tot("Sales tax", money(tax))
+        tot(f"Balance due {spec.currency}", money(total), True)
     else:
         tot("Sub-total", money(sub)); tot(f"{spec.tax_label} ({pct(spec.tax_rate)})", money(tax))
         tot("Grand Total", money(total), True)
@@ -462,7 +479,7 @@ SPECS = [
          expected="SUPPLIER_INACTIVE; routed to review; no P2P create"),
     Spec("TC-05", "blocked_supplier_vandelay_photo", "modern", "vandelay", "TG-US", "VI-20431", DT(2026, 11, 14), "USD",
          [("Latex gloves (case)", 20, "38.00")], tax_rate="0.08", fmt="photo_jpg", expected_route="SUPPLIER_ISSUE",
-         scenario="Phone photo of an invoice from Vandelay (SUP-007, blocked - add seed record)",
+         scenario="Phone photo of an invoice from Vandelay (SUP-007, blocked)",
          expected="SUPPLIER_BLOCKED; routed to review; no P2P create"),
     Spec("TC-06", "bank_details_differ_acme", "classic", "acme", "TG-US", "INV-2026-2006", DT(2026, 11, 24), "USD",
          [(HATS, 20, "18.50")], po="PO-1001", tax_rate="0.08",
@@ -496,15 +513,15 @@ SPECS = [
          scenario="Subtotal 8,000.00 vs PO-1001 remaining balance 7,700.00",
          expected="PO_BALANCE_EXCEEDED; review"),
     Spec("TC-14", "po_balance_pretax_boundary_acme", "serif", "acme", "TG-US", "INV-2026-2014", DT(2026, 11, 19), "USD",
-         [(GLOVES, 1500, "4.00"), (HATS, 80, "18.50")], po="PO-1001", tax_rate="0.08",
-         scenario="Subtotal 7,480.00 (under 7,700.00 balance) but total incl. tax 8,078.40 (over)",
+         [(GLOVES, 1000, "4.00"), (HATS, 180, "18.50")], po="PO-1001", tax_rate="0.08",
+         scenario="Subtotal 7,330.00 (under 7,700.00 balance) but total incl. tax 7,916.40 (over); quantities within PO lines",
          expected="Passes balance check (pre-tax); no balance exception. Run against a fresh PO-1001 balance."),
     Spec("TC-15", "closed_po_acme", "classic", "acme", "TG-US", "INV-2026-2015", DT(2026, 11, 20), "USD",
          [(GOGGLES, 50, "6.00")], po="PO-1003", tax_rate="0.08", expected_route="PO_DISCREPANCY",
          scenario="References PO-1003 (closed)", expected="PO_CLOSED; not auto-submitted"),
     Spec("TC-16", "canceled_po_northwind", "banded", "northwind", "TG-US", "NW-89116", DT(2026, 11, 20), "USD",
          [("Data migration services", 1, "4800.00")], po="PO-1005", terms="Net 45", expected_route="PO_DISCREPANCY",
-         scenario="References PO-1005 (canceled - add seed record)", expected="PO_CANCELED; not auto-submitted"),
+         scenario="References PO-1005 (canceled)", expected="PO_CANCELED; not auto-submitted"),
     Spec("TC-17", "ambiguous_po_lines_northwind", "modern", "northwind", "TG-US", "NW-89117", DT(2026, 11, 21), "USD",
          [("Monthly cloud subscription", 1, "2500.00"), ("Data egress overage", 1, "740.00")], po="PO-1002",
          terms="Net 45", expected_route="PO_DISCREPANCY",
@@ -592,12 +609,34 @@ SPECS = [
          [(SUPPORT, 1, "2500.00")], po="PO-1002", terms="Net 45", fault="drop_response",
          harness="python -m invoiceflow fault drop_response NW89135",
          scenario="Clean invoice; mock P2P accepts the create but the response is lost",
-         expected="SUBMISSION_UNKNOWN; reconcile finds it; SUBMITTED with downstream ID; P2P count = 1"),
+         expected="P2P_ERROR + AP Manager alert; manager retry looks up P2P, links the stored record; SUBMITTED with downstream ID; P2P count = 1"),
     Spec("TC-36", "p2p_rejects_acme", "modern", "acme", "TG-US", "INV-2026-2036", DT(2026, 11, 27), "USD",
          [(GLOVES, 25, "4.00")], po="PO-1001", tax_rate="0.08", fault="unavailable",
          harness="python -m invoiceflow fault unavailable INV20262036 --times 5 (mock has no validation-error fault; see README)",
          scenario="Clean invoice; downstream P2P returns an error on create",
          expected="Error captured; routed to review / retries bounded; no blind re-create"),
+    # Appended after TC-36 so the image seeds (100 + index) of the earlier cases stay the same.
+    Spec("TC-37", "rounding_0_95_under_within_tolerance_acme", "serif", "acme", "TG-US", "INV-2026-2037", DT(2026, 11, 28), "USD",
+         [(GLOVES, 45, "4.00")], po="PO-1001", tax_rate="0.08", total_override="193.45",
+         scenario="Stated total 193.45 vs computed 194.40 (0.95 under): tolerance applies in both directions",
+         expected="Within $1.00 tolerance; no amount exception; auto-submitted"),
+    Spec("TC-38", "legacy_registry_duplicate_acme", "serif", "acme", "TG-US", "INV-2024-0077", DT(2024, 6, 12), "USD",
+         [(GLOVES, 250, "4.00")], po="PO-1001", tax_rate="0.08", expected_route="DUPLICATE",
+         footer="Copy of invoice dated June 12, 2024.",
+         scenario="Re-send of a 2024 invoice already in the Invoice Registry from the legacy manual process (P2P-LEGACY-0077)",
+         expected="Key INV20240077 matches the registry seed; DUPLICATE; not submitted"),
+    Spec("TC-39", "unseen_layout_acme", "unseen", "acme", "TG-US", "AC-56139", DT(2026, 11, 28), "USD",
+         [(GLOVES, 100, "4.00")], po="PO-1001", tax_rate="0.08", expected_route="NEEDS_CORRECTION",
+         scenario="New billing system: 'Bill No', 'Issued', 'Your order', 'Balance due' - wording the extractor has never seen",
+         expected="Unread fields are missing, not guessed; routed to a human; not submitted"),
+    # Appended after TC-39 so the image seeds (100 + index) of the earlier cases stay the same.
+    Spec("TC-40", "payment_terms_2_10_net_30_acme", "classic", "acme", "TG-US", "INV-2026-2040", DT(2026, 11, 29), "USD",
+         [(GLOVES, 100, "4.00")], po="PO-1001", terms="2/10 Net 30", tax_rate="0.08",
+         scenario="Terms '2/10 Net 30' (2% early-payment discount if paid within 10 days, otherwise Net 30); "
+                  "no discount on the invoice total",
+         expected="Terms read as NET30 and match Supplier Master; early-payment terms 2/10 captured and flagged "
+                  "(EARLY_PAYMENT_DISCOUNT, info) and sent to P2P; full total (400.00 + 32.00 tax) validated with no "
+                  "discount applied; auto-submitted"),
 ]
 
 
@@ -632,7 +671,7 @@ def emails(files):
     by_tc = {s.tc: s for s in SPECS}
     m = 0
     for s in SPECS:
-        if s.tc in ("TC-21", "TC-22"):
+        if s.tc in ("TC-21", "TC-22", "TC-40"):      # TC-40 is sent last, below, so earlier numbers stay put
             continue
         sup = SUPPLIERS[s.supplier]
         num = s.number or "(no number)"
@@ -659,7 +698,11 @@ def emails(files):
     add("X-03_payment_inquiry", [], "<q-1127@northwind.example>", SUPPLIERS["northwind"]["mail"],
         "Payment status for NW-88123?", "Hi AP team, could you confirm when NW-88123 is scheduled for payment? Thanks.", [], m); m += 3
     add("X-04_po_ack", [], "<ack-po1002@northwind.example>", SUPPLIERS["northwind"]["mail"], "PO-1002 acknowledgement",
-        "Order acknowledgement attached.", ["X-04_po_acknowledgement_northwind.pdf"], m)
+        "Order acknowledgement attached.", ["X-04_po_acknowledgement_northwind.pdf"], m); m += 3
+    late = by_tc["TC-40"]     # appended after the correspondence so the earlier email numbers stay the same
+    add(late.tc, [late.tc], "<tc-40.payment_terms_2_10@acme-industrial.example>", SUPPLIERS[late.supplier]["mail"],
+        f"Invoice {late.number}", f"Hello,\n\nPlease find attached invoice {late.number}.\n\nKind regards,\nAccounts Receivable",
+        files[late.tc], m)
 
     mimes = {".pdf": ("application", "pdf"), ".png": ("image", "png"), ".jpg": ("image", "jpeg"), ".tif": ("image", "tiff")}
     for i, e in enumerate(out, 1):

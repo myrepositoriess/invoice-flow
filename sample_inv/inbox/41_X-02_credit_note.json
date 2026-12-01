@@ -3,7 +3,7 @@
   "from": "billing@acme-industrial.example",
   "to": "invoices@techglobal.example",
   "subject": "Credit note CN-2026-0042",
-  "received_at": "2026-11-28T09:48:00Z",
+  "received_at": "2026-11-28T09:57:00Z",
   "body": "Credit for 5 damaged hard hats attached.",
   "attachments": [
     {

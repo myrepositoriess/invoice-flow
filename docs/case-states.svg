@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 880" width="1320" height="880" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C9C7C1"/>
+    </marker>
+    <style>
+      .box   { fill:#FFFFFF; stroke:#C9C7C1; stroke-width:2; }
+      .name  { font-size:22px; fill:#1F1F1F; text-anchor:middle; dominant-baseline:central; }
+      .bold  { font-weight:600; }
+      .edge  { fill:none; stroke:#C9C7C1; stroke-width:2; marker-end:url(#a); }
+      .lbl   { font-size:19px; fill:#5F5F5F; }
+    </style>
+  </defs>
+
+  <rect width="1320" height="880" fill="#FFFFFF"/>
+  <text x="44" y="50" font-size="24" font-weight="600" fill="#111">A case resumes from its last completed step and is never sent twice</text>
+
+  <!-- ===== Edges (drawn first so boxes sit on top) ===== -->
+  <!-- main row -->
+  <path class="edge" d="M324,360 H367"/>
+  <path class="edge" d="M635,360 H678"/>
+  <text class="lbl" x="656" y="301" text-anchor="middle">pass</text>
+  <path class="edge" d="M946,360 H989"/>
+
+  <!-- review loop -->
+  <path class="edge" d="M450,318 V194"/>
+  <text class="lbl" x="435" y="262" text-anchor="end">exception</text>
+  <path class="edge" d="M555,191 V315"/>
+  <text class="lbl" x="570" y="262">resume</text>
+  <path class="edge" d="M636,127 H989"/>
+  <text class="lbl" x="813" y="113" text-anchor="middle">reject</text>
+  <path class="edge" d="M778,318 V170 H639"/>
+  <text class="lbl" x="793" y="265">P2P rejected</text>
+
+  <!-- closed early -->
+  <path class="edge" d="M380,403 L305,527"/>
+  <path class="edge" d="M502,403 V527"/>
+  <text class="lbl" x="517" y="474">duplicate key</text>
+
+  <!-- unknown submission -->
+  <path class="edge" d="M778,403 V527"/>
+  <text class="lbl" x="764" y="474" text-anchor="end">timeout</text>
+  <path class="edge" d="M849,530 V406"/>
+  <text class="lbl" x="864" y="474">absent: retry</text>
+  <path class="edge" d="M946,573 H1125 V406"/>
+  <text class="lbl" x="962" y="605">found by lookup</text>
+  <path class="edge" d="M813,615 V739"/>
+  <text class="lbl" x="828" y="693">3 attempts used</text>
+
+  <!-- ===== Boxes ===== -->
+  <rect x="370" y="106" width="265" height="85" rx="12" fill="#FDECE6" stroke="#E8693B" stroke-width="3"/>
+  <text class="name bold" x="502.5" y="148.5">Awaiting review</text>
+
+  <rect class="box" x="992" y="106" width="265" height="85" rx="12"/>
+  <text class="name" x="1124.5" y="148.5">Rejected</text>
+
+  <rect class="box" x="59" y="318" width="265" height="85" rx="12"/>
+  <text class="name" x="191.5" y="360.5">Received</text>
+
+  <rect class="box" x="370" y="318" width="265" height="85" rx="12"/>
+  <text class="name" x="502.5" y="360.5">Processing</text>
+
+  <rect class="box" x="681" y="318" width="265" height="85" rx="12"/>
+  <text class="name" x="813.5" y="360.5">Ready to submit</text>
+
+  <rect x="992" y="318" width="265" height="85" rx="12" fill="#E5EFFA" stroke="#2B7BD9" stroke-width="3"/>
+  <text class="name bold" x="1124.5" y="360.5">Submitted</text>
+
+  <rect class="box" x="59" y="530" width="265" height="85" rx="12"/>
+  <text class="name" x="191.5" y="572.5">Not an invoice</text>
+
+  <rect class="box" x="370" y="530" width="265" height="85" rx="12"/>
+  <text class="name" x="502.5" y="572.5">Duplicate</text>
+
+  <rect x="681" y="530" width="265" height="85" rx="12" fill="#FDF6E3" stroke="#F2B530" stroke-width="3"/>
+  <text class="name bold" x="813.5" y="572.5">Submission unknown</text>
+
+  <rect class="box" x="646" y="742" width="335" height="85" rx="12"/>
+  <text class="name" x="813.5" y="784.5">Manual reconciliation</text>
+</svg>

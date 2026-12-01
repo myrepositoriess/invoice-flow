@@ -1,5 +1,5 @@
 {
-  "_about": "Expected decision per test case, beyond labels.json: the reason codes the first decision must raise (expected_codes), codes it must not raise (forbidden_codes), the matrix requirement IDs, and what the harness cannot check automatically. Mirrors the 'Gold set' tab of the Invoice Flow - Requirements Traceability Matrix.",
+  "_about": "Expected decision per test case, beyond labels.json: the reason codes the first decision must raise (expected_codes), codes it must not raise (forbidden_codes), the matrix requirement IDs, and what the harness cannot check automatically. Mirrors the 'Gold set' tab of the Invoice Flow - Requirements Traceability Matrix. TC-37..TC-39 were moved here from the demo set (data/demo) and still need rows in the sheet.",
   "isolate": [
     "TC-13",
     "TC-14"
@@ -116,14 +116,10 @@
       "req": [
         "PO-05"
       ],
-      "expected_route": "PO_DISCREPANCY",
-      "expected_codes": [
-        "QTY_EXCEEDS_PO"
-      ],
+      "expected_codes": [],
       "forbidden_codes": [
         "PO_BALANCE_EXCEEDED"
-      ],
-      "label_note": "labels.json says AUTO_SUBMIT, but the document bills 1,500 gloves against PO-1001 line 1 (1,000 ordered), so QTY_EXCEEDS_PO is required by PO-03. The requirement under test (PO-05, pre-tax balance) passes: no PO_BALANCE_EXCEEDED. Fix in _generator/generate.py (e.g. 900 gloves + 1,840.00 of hats)."
+      ]
     },
     "TC-15": {
       "req": [
@@ -289,13 +285,50 @@
       "req": [
         "DS-01"
       ],
-      "expected_codes": []
+      "expected_codes": [],
+      "manual": "lost P2P reply: case ends P2P_ERROR (no automatic reconcile); AP Manager retry links the stored record, P2P count = 1; reliability tests cover it"
     },
     "TC-36": {
       "req": [
         "DS-02"
       ],
       "expected_codes": []
+    },
+    "TC-37": {
+      "req": [
+        "VT-02"
+      ],
+      "expected_codes": [],
+      "forbidden_codes": [
+        "TOTAL_MISMATCH"
+      ]
+    },
+    "TC-38": {
+      "req": [
+        "IR-01"
+      ],
+      "expected_codes": [
+        "DUPLICATE_INVOICE"
+      ]
+    },
+    "TC-39": {
+      "req": [
+        "VT-06",
+        "HR-01"
+      ],
+      "expected_codes": [
+        "MISSING_FIELD"
+      ]
+    },
+    "TC-40": {
+      "req": [
+        "VT-05"
+      ],
+      "expected_codes": [],
+      "forbidden_codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "manual": "EARLY_PAYMENT_DISCOUNT (2/10, deadline 2026-12-09) is an info flag, not an open exception, so the harness cannot see it; tests/test_early_payment.py asserts it and the P2P payload"
     }
   }
 }

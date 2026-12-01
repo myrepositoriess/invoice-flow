@@ -10,7 +10,8 @@ Rules of the road:
 from __future__ import annotations
 
 import re
-from datetime import date, datetime
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Optional
 
@@ -115,12 +116,96 @@ def duplicate_key_number(invoice_number: str) -> str:
 
 def normalize_terms(raw: str) -> tuple[Optional[str], str]:
     s = (raw or "").lower()
-    if m := re.search(r"net\s*(\d+)|(\d+)\s*days?\s*net|(\d+)\s*days", s):
+    if m := re.search(r"net\s*(\d+)|\bn\s*/\s*(\d+)|(\d+)\s*days?\s*net|(\d+)\s*days", s):
         n = next(g for g in m.groups() if g)
         return f"NET{n}", f"'{raw}' -> NET{n}"
     if "receipt" in s:
         return "DUE_ON_RECEIPT", "due on receipt"
     return None, f"unrecognised terms '{raw}'"
+
+
+# ---- early-payment discount terms ("2/10 Net 30": 2% off if paid within 10 days, otherwise net 30) ----
+# Read from the printed payment terms only. A percentage and a day count are both required: a lone "2%" is
+# reported as unclear, never completed with a guessed number of days.
+EARLY_SLASH = re.compile(r"(?<![\d./,])(?P<pct>\d{1,2}(?:[.,]\d{1,3})?)\s*%?\s*/\s*(?P<days>\d{1,3})(?![\d/])"
+                         r"(?:\s*days?\b)?", re.I)
+EARLY_PCT = re.compile(r"(?<![\d./,])(?P<pct>\d{1,2}(?:[.,]\d{1,3})?)\s*%\s*(?:discount\s*)?"
+                       r"(?:(?:if\s+)?(?:paid\s+)?(?:within|in)\s+|/\s*)?(?P<days>\d{1,3})(?!\d)"
+                       r"(?:\s*(?:calendar\s+)?days?\b)?", re.I)
+NOT_A_DISCOUNT = re.compile(r"late|penalt|interest|surcharge|fee|per\s+month|monthly", re.I)
+EARLY_CANONICAL = re.compile(r"(\d{1,2}(?:\.\d{1,3})?)/(\d{1,3})")
+
+
+@dataclass(frozen=True)
+class EarlyPayment:
+    pct: Decimal
+    days: int
+    span: tuple[int, int]        # where it sits in the printed terms, so the net terms can be read without it
+
+    @property
+    def canonical(self) -> str:
+        return f"{self.pct.normalize():f}/{self.days}"
+
+
+def find_early_payment(raw: str) -> Optional[EarlyPayment]:
+    s = raw or ""
+    for rx in (EARLY_SLASH, EARLY_PCT):
+        if rx is EARLY_PCT and NOT_A_DISCOUNT.search(s):
+            continue                                    # "1.5% 30 days late fee" is not a discount
+        for m in rx.finditer(s):
+            if rx is EARLY_SLASH and re.search(r"\b(net|n)\s*$", s[:m.start()], re.I):
+                continue                                # "Net 30/60" is two net periods, not a discount
+            pct, days = Decimal(m["pct"].replace(",", ".")), int(m["days"])
+            if 0 < pct < 100 and 1 <= days <= 365:
+                return EarlyPayment(pct, days, m.span())
+    return None
+
+
+def mentions_discount(raw: str) -> bool:
+    """Terms that talk about a discount (or carry a bare percentage) but gave no readable percentage and days."""
+    s = raw or ""
+    return bool(re.search(r"discount|\bdisc\b", s, re.I) or (re.search(r"\d\s*%", s) and not NOT_A_DISCOUNT.search(s)))
+
+
+def parse_early_value(value) -> Optional[tuple[Decimal, int]]:
+    """'2/10' -> (Decimal('2'), 10). Anything else, including a reviewer's 'none', is no early-payment terms."""
+    m = EARLY_CANONICAL.fullmatch(str(value).strip()) if value not in (None, "") else None
+    return (Decimal(m[1]), int(m[2])) if m else None
+
+
+def early_payment(inv: Invoice) -> Optional[dict]:
+    """The invoice's early-payment terms as facts for the rules and the P2P payload; None if it has none.
+
+    The deadline counts from the invoice date, the usual reading of "2/10 Net 30". Nothing here changes the
+    invoice total: the discount is a payment-time term, taken (or not) when the invoice is paid."""
+    parsed = parse_early_value(inv.val("early_payment_terms"))
+    if not parsed:
+        return None
+    pct, days = parsed
+    out = {"discount_pct": f"{pct:f}", "discount_days": days, "net_days": None, "discount_deadline": None,
+           "counted_from": "invoice_date"}
+    if m := re.fullmatch(r"NET(\d+)", str(inv.val("payment_terms") or "")):
+        out["net_days"] = int(m[1])
+    try:
+        out["discount_deadline"] = (date.fromisoformat(inv.val("invoice_date")) + timedelta(days=days)).isoformat()
+    except (TypeError, ValueError):
+        pass
+    return out
+
+
+def _derive_early_payment(inv: Invoice, terms: FieldValue, early: Optional[EarlyPayment], confidence: float) -> None:
+    """Record the early-payment terms as their own field, with the same printed line as evidence."""
+    if not early and not mentions_discount(terms.raw):
+        return
+    fv = inv.f("early_payment_terms")                  # a reviewer's correction layer, if any, is left alone
+    fv.extractor, fv.evidence, fv.confidence = terms.extractor, terms.evidence, confidence
+    if early:
+        fv.raw = fv.extracted = terms.raw[early.span[0]:early.span[1]].strip()
+        _set(fv, early.canonical, f"{early.pct:f}% off if paid within {early.days} days (read from '{terms.raw}')")
+    else:
+        fv.raw = fv.extracted = terms.raw
+        _set(fv, None, f"terms mention a discount but no percentage and days could be read from '{terms.raw}'",
+             ok=False)
 
 
 def _set(fv: FieldValue, value, note: str, ok: bool = True, assumed: bool = False) -> None:
@@ -174,8 +259,16 @@ def normalize(inv: Invoice) -> dict:
     if (fv := inv.fields.get("po_number")) and fv.raw:
         _set(fv, re.sub(r"\s+", "", fv.raw).upper(), "uppercased, whitespace removed")
     if (fv := inv.fields.get("payment_terms")) and fv.raw:
-        v, note = normalize_terms(fv.raw)
+        early = find_early_payment(fv.raw)
+        if not early:
+            v, note = normalize_terms(fv.raw)
+        else:
+            # read the net days without the early-payment clause: "2% 10 days, Net 30" is NET30, not NET10
+            net_text = f"{fv.raw[:early.span[0]]} {fv.raw[early.span[1]:]}".strip(" ,;:/-")
+            v, note = normalize_terms(net_text) if net_text else (None, f"no net terms in '{fv.raw}'")
+        terms_confidence = fv.confidence
         _set(fv, v, note, ok=v is not None)
+        _derive_early_payment(inv, fv, early, terms_confidence)
     if (fv := inv.fields.get("currency")) and fv.raw:
         code = fv.raw.strip().upper()
         ok = code in ISO_CURRENCIES

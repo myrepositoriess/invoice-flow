@@ -23,9 +23,12 @@ As the assignment allows, this prototype was built with an AI coding assistant (
 | Unit test | An impossible date ("31/31/2026") crashed normalisation instead of going to review. | `parse_date` returns *invalid* and the field goes to a human. |
 | Eval design | An unfamiliar layout was classified "not an invoice", which would drop it silently. | Added the `uncertain` class and the `DOC_TYPE_UNCERTAIN` rule. |
 
+## Measured against the live API
+
+- The **Grok extractor** (`invoiceflow/extraction/grok.py`) uses xAI structured outputs (strict `json_schema`) with a local schema check, requires every value to appear verbatim on or near the line it cites (otherwise the heuristic value is used), derives confidence from grounding and agreement with the heuristic, flags embedded instructions with a local scan (`injection.py`), and runs behind `FallbackExtractor`. Offline tests cover a fake client, a mocked HTTP transport, TC-26 and TC-34 end to end, and the fallback path. A recorded live corpus run is in `reports/eval_sample_inv_grok.md` (grok-4, on the earlier 40-document corpus: decisions 36/40, fields 314/324, 0 confidently wrong, 0 fallbacks), with responses cached in `data/llm_cache/` for replay. TC-37..TC-39 and the corrected TC-14 have no recorded responses yet.
+
 ## Not verified in this environment
 
-- The **Grok extractor** (`invoiceflow/extraction/grok.py`) uses xAI structured outputs (strict `json_schema`) with a local schema check, requires every value to appear verbatim on or near the line it cites (otherwise the heuristic value is used), derives confidence from grounding and agreement with the heuristic, flags embedded instructions with a local scan (`injection.py`), and runs behind `FallbackExtractor`. It is tested offline with a fake client, a mocked HTTP transport, TC-26 and TC-34 end to end, and a full-corpus fallback run, but has **not been run against the live API** (no key in the build environment). To measure it: `XAI_API_KEY=... python -m invoiceflow eval --corpus sample_inv --extractor grok --against heuristic`.
-- The **evaluation harness extension** (corpus support, reason-code checks, baselines and change detection), `sample_inv/eval_plan.json` and `tests/test_eval_corpus.py` were drafted with Claude; the expected reason codes per test case were mapped from the traceability matrix and should be reviewed by the author.
+- The **evaluation harness extension** (corpus support, reason-code checks, baselines and change detection), `sample_inv/eval_plan.json` and `tests/test_eval_corpus.py` were drafted with Claude; the expected reason codes per test case were mapped from the traceability matrix and should be reviewed by the author. The same applies to TC-37..TC-39 (moved from the demo set) and their requirement IDs, which are not in the sheet yet.
 
 Every line in the repository has been read, run and can be explained by the author.

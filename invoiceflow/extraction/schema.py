@@ -40,6 +40,10 @@ def validate(value: Any, schema: dict, path: str = "$") -> list[str]:
     if t and not (isinstance(value, _TYPES[t]) and not (t != "boolean" and isinstance(value, bool))):
         return [f"{path}: expected {t}, got {type(value).__name__}"]
     errs: list[str] = []
+    if "enum" in schema and value not in schema["enum"]:
+        errs.append(f"{path}: {value!r} is not one of {schema['enum']}")
+    if t == "array" and "maxItems" in schema and len(value) > schema["maxItems"]:
+        errs.append(f"{path}: more than {schema['maxItems']} items")
     if t == "object":
         props = schema.get("properties", {})
         errs += [f"{path}.{k}: required" for k in schema.get("required", []) if k not in value]

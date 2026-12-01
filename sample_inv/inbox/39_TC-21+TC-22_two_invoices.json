@@ -3,7 +3,7 @@
   "from": "noreply@billing-hub.example",
   "to": "invoices@techglobal.example",
   "subject": "2 invoices from your suppliers",
-  "received_at": "2026-11-28T09:42:00Z",
+  "received_at": "2026-11-28T09:51:00Z",
   "body": "Two invoices are attached (Northwind NW-89121, Acme INV-2026-2022).",
   "attachments": [
     {

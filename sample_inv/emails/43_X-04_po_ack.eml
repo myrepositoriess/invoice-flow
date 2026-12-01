@@ -2,17 +2,17 @@ Message-ID: <ack-po1002@northwind.example>
 From: ar@northwind.example
 To: invoices@techglobal.example
 Subject: PO-1002 acknowledgement
-Date: Sat, 28 Nov 2026 09:54:00 +0000
+Date: Sat, 28 Nov 2026 10:03:00 +0000
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============0846730980803697478=="
+Content-Type: multipart/mixed; boundary="===============1574108829697608345=="
 
---===============0846730980803697478==
+--===============1574108829697608345==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
 Order acknowledgement attached.
 
---===============0846730980803697478==
+--===============1574108829697608345==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
@@ -52,4 +52,4 @@ MWIyNTk5NWQ4OWQ0MTAyMDQzPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAt
 LSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+
 CnN0YXJ0eHJlZgoxMzk4CiUlRU9GCg==
 
---===============0846730980803697478==--
+--===============1574108829697608345==--

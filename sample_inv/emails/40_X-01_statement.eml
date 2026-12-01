@@ -2,17 +2,17 @@ Message-ID: <stmt-1125@umbrella-office.example>
 From: receivables@umbrella-office.example
 To: invoices@techglobal.example
 Subject: Statement of account - November
-Date: Sat, 28 Nov 2026 09:45:00 +0000
+Date: Sat, 28 Nov 2026 09:54:00 +0000
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="===============8030463787405292541=="
+Content-Type: multipart/mixed; boundary="===============2870466719852187560=="
 
---===============8030463787405292541==
+--===============2870466719852187560==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
 Your monthly statement is attached.
 
---===============8030463787405292541==
+--===============2870466719852187560==
 Content-Type: application/pdf
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
@@ -53,4 +53,4 @@ ZDg5ZDQxMDIwNDM+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2Vz
 dCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4
 cmVmCjE0NDgKJSVFT0YK
 
---===============8030463787405292541==--
+--===============2870466719852187560==--

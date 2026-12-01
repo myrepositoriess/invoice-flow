@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Optional
 
 from ..config import CONFIDENCE_THRESHOLD, LINE_TOLERANCE, PRICE_VARIANCE_TOLERANCE, ROUNDING_TOLERANCE
-from ..normalize import duplicate_key_number
+from ..normalize import duplicate_key_number, early_payment
 from .engine import Ctx, fail, info, ok, review, rule
 
 ZERO = Decimal("0")
@@ -169,6 +169,24 @@ def terms(c: Ctx):
         return [info("TERMS_DIFFER", f"Document says {fv.normalized}, master says {fv.enterprise.value}; "
                      "master value used", document=fv.normalized, master=fv.enterprise.value)]
     return [ok("Payment terms agree with master")]
+
+
+@rule("SUP-005", "1.0.0", "Early-payment discount terms on the invoice are captured and surfaced (never applied to the total)")
+def early_payment_terms(c: Ctx):
+    ep = early_payment(c.inv)
+    if ep:
+        by = f" (by {ep['discount_deadline']})" if ep["discount_deadline"] else ""
+        net = f", net {ep['net_days']} otherwise" if ep["net_days"] else ""
+        return [info("EARLY_PAYMENT_DISCOUNT",
+                     f"Invoice offers {ep['discount_pct']}% off if paid within {ep['discount_days']} days of the "
+                     f"invoice date{by}{net}. Read from the document, not the Supplier Master; the stated total "
+                     "is the full amount, with no discount applied.", **ep)]
+    fv = c.inv.fields.get("early_payment_terms")
+    if fv and fv.raw and fv.final is None:
+        return [info("EARLY_PAYMENT_UNCLEAR",
+                     f"Payment terms mention a discount but no percentage and days could be read from '{fv.raw}'. "
+                     "Check the document and set early_payment_terms (for example 2/10, or none).", terms=fv.raw)]
+    return []
 
 
 # ---------------- duplicates ----------------
