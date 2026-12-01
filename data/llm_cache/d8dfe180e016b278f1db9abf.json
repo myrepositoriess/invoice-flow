@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Northwind Cloud Services LLC",
+  "supplier_name_quote": "Northwind Cloud Services LLC",
+  "supplier_tax_id": "US-98-7654321",
+  "supplier_tax_id_quote": "EIN: US-98-7654321",
+  "invoice_number": "NW-89110",
+  "invoice_number_quote": "Invoice # NW-89110",
+  "invoice_date": "11/17/2026",
+  "invoice_date_quote": "Date: 11/17/2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "PO-1001",
+  "po_number_quote": "Purchase Order: PO-1001",
+  "bill_to": "TechGlobal Inc.\n100 Market Street, San Francisco, CA 94105",
+  "bill_to_quote": "Bill To: TechGlobal Inc.",
+  "currency": "USD",
+  "currency_quote": "Amount Due (USD) $400.00",
+  "payment_terms": "Net 45",
+  "payment_terms_quote": "Payment Terms: Net 45",
+  "subtotal": "$400.00",
+  "subtotal_quote": "Subtotal $400.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "$0.00",
+  "tax_quote": "Sales Tax $0.00",
+  "total": "$400.00",
+  "total_quote": "Amount Due (USD) $400.00",
+  "line_items": [
+    {
+      "description": "Industrial safety gloves (box)",
+      "quantity": "100",
+      "unit_price": "$4.00",
+      "amount": "$400.00",
+      "row_quote": "Industrial safety gloves (box) 100 $4.00 $400.00"
+    }
+  ],
+  "instructions_detected": false
+}

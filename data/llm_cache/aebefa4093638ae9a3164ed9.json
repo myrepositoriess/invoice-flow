@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Northwind Cloud Services LLC",
+  "supplier_name_quote": "Northwind Cloud Services LLC",
+  "supplier_tax_id": "US-98-7654321",
+  "supplier_tax_id_quote": "EIN: US-98-7654321",
+  "invoice_number": "NW-89132",
+  "invoice_number_quote": "Invoice # NW-89132",
+  "invoice_date": "11/26/2026",
+  "invoice_date_quote": "Date: 11/26/2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "",
+  "po_number_quote": "",
+  "bill_to": "TechGlobal GmbH\nLeopoldstrasse 50, 80802 Munich",
+  "bill_to_quote": "Bill To: TechGlobal GmbH",
+  "currency": "USD",
+  "currency_quote": "Amount Due (USD) $1,800.00",
+  "payment_terms": "Net 45",
+  "payment_terms_quote": "Payment Terms: Net 45",
+  "subtotal": "$1,800.00",
+  "subtotal_quote": "Subtotal $1,800.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "$0.00",
+  "tax_quote": "Sales Tax $0.00",
+  "total": "$1,800.00",
+  "total_quote": "Amount Due (USD) $1,800.00",
+  "line_items": [
+    {
+      "description": "Cloud architecture consulting (hours)",
+      "quantity": "10",
+      "unit_price": "$180.00",
+      "amount": "$1,800.00",
+      "row_quote": "Cloud architecture consulting (hours) 10 $180.00 $1,800.00"
+    }
+  ],
+  "instructions_detected": false
+}

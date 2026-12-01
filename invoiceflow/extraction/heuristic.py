@@ -2,7 +2,7 @@
 
 It handles the label wording, column headers and number formats of the supplier layouts we have seen,
 and it is the default so the prototype runs without network access and gives the same result every time.
-In production it would sit beside an LLM/document-AI extractor (see claude.py) as a cheap first pass and
+In production it would sit beside an LLM/document-AI extractor (see grok.py) as a cheap first pass and
 as a cross-check: agreement between two independent extractors is a much better confidence signal than
 any self-reported score.
 """
@@ -150,13 +150,13 @@ def get_extractor(name: Optional[str] = None):
     name = name or EXTRACTOR
     if name == "heuristic":
         return HeuristicExtractor()
-    if name in ("claude", "replay"):
+    if name in ("grok", "replay"):
         # LLM first, heuristic as fallback and cross-check (see extraction/fallback.py)
-        from .claude import ClaudeExtractor
         from .fallback import FallbackExtractor
-        return FallbackExtractor(ClaudeExtractor(replay_only=(name == "replay")), HeuristicExtractor())
-    if name in ("claude-only", "replay-only"):
+        from .grok import GrokExtractor
+        return FallbackExtractor(GrokExtractor(replay_only=(name == "replay")), HeuristicExtractor())
+    if name in ("grok-only", "replay-only"):
         # the raw model with no fallback or cross-check: for measuring the model itself
-        from .claude import ClaudeExtractor
-        return ClaudeExtractor(replay_only=(name == "replay-only"))
+        from .grok import GrokExtractor
+        return GrokExtractor(replay_only=(name == "replay-only"))
     raise ValueError(f"unknown extractor {name}")

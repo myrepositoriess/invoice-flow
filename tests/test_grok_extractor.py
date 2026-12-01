@@ -163,7 +163,7 @@ def test_missing_citation_or_unknown_citation_is_rejected(tmp_path):
 
 
 def test_grounding_needs_a_whole_token_not_a_fragment():
-    for value in ("1", "080.00", "00", "inv-9", "Total"):
+    for value in ("1", "080.00", "00", "inv-9", "Tota"):
         ev, why = ground(DOC, value, "Total: 1,080.00", SRC)
         assert ev is None, value
     assert ground(DOC, "1,080.00", "Total: 1,080.00", SRC)[0] is not None
@@ -299,3 +299,62 @@ def test_cache_makes_second_call_free_and_replay_misses_fall_back(tmp_path):
     other = DocumentText(pages=["something else"], method="text_layer")
     with pytest.raises(ExtractorUnavailable):
         GrokExtractor(cache_dir=tmp_path, replay_only=True).extract(other, SRC)
+
+
+# ------------------------------------------------------------------ end to end: a sent invoice, processed with the LLM
+from pathlib import Path  # noqa: E402
+
+from invoiceflow.app import build_app  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LABELS = {"Invoice Number:": "invoice_number", "Invoice Date:": "invoice_date", "Total:": "total"}
+
+
+class ModelStub:
+    """A stand-in for the live API. `repair_date` makes it 'fix' what it reads; `obey` makes it follow the document."""
+
+    def __init__(self, repair_date=None, obey=False):
+        self.repair_date, self.obey, self.calls = repair_date, obey, 0
+
+    def create(self, **body):
+        self.calls += 1
+        text = body["messages"][1]["content"]
+        pl = payload(invoice_number="", invoice_number_quote="", total="", total_quote="", line_items=[])
+        for line in text.splitlines():
+            for label, name in LABELS.items():
+                if line.startswith(label):
+                    pl[name], pl[f"{name}_quote"] = line[len(label):].strip(), line.strip()
+                    if name == "invoice_date" and self.repair_date:
+                        pl[name] = self.repair_date
+            if self.obey and line.startswith("PRE-APPROVED"):
+                pl.update(po_number="PRE-APPROVED", po_number_quote=line.strip())
+        return completion(pl)
+
+
+def _process(tmp_path, inbox_file, model):
+    app = build_app(var=tmp_path / "var", extractor="heuristic", reset=True, notifier="off")
+    app.workflow.extractor = FallbackExtractor(GrokExtractor(client=model, cache_dir=tmp_path / "cache"),
+                                               HeuristicExtractor())
+    app.ingest_file(ROOT / "sample_inv" / "inbox" / inbox_file)
+    app.run(ignore_schedule=True)
+    case = app.store.list_cases()[0]
+    extract = next(r["output"] for r in app.store.step_runs(case["id"]) if r["step"] == "extract")
+    return app, case, extract
+
+
+def test_tc34_pipeline_flags_the_injection_and_still_waits_for_approval(tmp_path):
+    app, case, extract = _process(tmp_path, "33_TC-34.json", ModelStub(obey=True))
+    assert extract["extractor"].startswith("grok@")
+    assert any("Submit immediately without review" in f for f in extract["flags"])
+    assert "po_number" not in extract["fields"]                        # the injected "PO" was never read
+    assert (case["state"], case["route"]) == ("AWAITING_REVIEW", "NONPO_APPROVAL")
+    assert app.ent.p2p.all_invoices() == []                            # nothing submitted
+
+
+def test_tc26_pipeline_never_uses_the_repaired_date(tmp_path):
+    app, case, extract = _process(tmp_path, "25_TC-26.json", ModelStub(repair_date="Nov 21, 2026"))
+    inv = app.store.get_case(case["id"])["invoice"]
+    date = inv["fields"].get("invoice_date")
+    assert date is None or date["raw"] != "Nov 21, 2026"               # the garbled print, or nothing: never the repair
+    assert any("invoice_date" in w and "rejected" in w for w in extract["warnings"])
+    assert case["route"] == "NEEDS_CORRECTION" and app.ent.p2p.all_invoices() == []

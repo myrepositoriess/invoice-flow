@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Northwind Cloud Services LLC",
+  "supplier_name_quote": "Northwind Cloud Services LLC",
+  "supplier_tax_id": "US-98-7654321",
+  "supplier_tax_id_quote": "EIN: US-98-7654321",
+  "invoice_number": "NW-89112",
+  "invoice_number_quote": "Invoice No: NW-89112",
+  "invoice_date": "18 Nov 2026",
+  "invoice_date_quote": "Date of issue: 18 Nov 2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "PO-1002",
+  "po_number_quote": "PO #: PO-1002",
+  "bill_to": "TechGlobal Inc., San Francisco, CA 94105",
+  "bill_to_quote": "Bill To: TechGlobal Inc., San Francisco, CA 94105",
+  "currency": "USD",
+  "currency_quote": "Currency: USD",
+  "payment_terms": "Net 45",
+  "payment_terms_quote": "Terms: Net 45",
+  "subtotal": "12,240.00",
+  "subtotal_quote": "Subtotal 12,240.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "0.00",
+  "tax_quote": "Tax (0%) 0.00",
+  "total": "12,240.00",
+  "total_quote": "Total USD 12,240.00",
+  "line_items": [
+    {
+      "description": "Cloud compute - monthly commitment",
+      "quantity": "1",
+      "unit_price": "12,240.00",
+      "amount": "12,240.00",
+      "row_quote": "Cloud compute - monthly commitment 1 12,240.00 12,240.00"
+    }
+  ],
+  "instructions_detected": false
+}

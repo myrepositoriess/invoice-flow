@@ -1,6 +1,6 @@
 """Composition root: wires the store, enterprise adapters, extractor, workflow and review service.
 
-Swapping an implementation (Postgres store, real SAP adapter, Claude extractor) happens here only.
+Swapping an implementation (Postgres store, real SAP adapter, Grok extractor) happens here only.
 """
 from __future__ import annotations
 

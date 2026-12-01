@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Globex Consulting GmbH",
+  "supplier_name_quote": "Globex Consulting GmbH",
+  "supplier_tax_id": "DE123456789",
+  "supplier_tax_id_quote": "VAT ID: DE123456789",
+  "invoice_number": "RE-2026-127",
+  "invoice_number_quote": "Invoice No.: RE-2026-127",
+  "invoice_date": "03/04/2026",
+  "invoice_date_quote": "Date: 03/04/2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "",
+  "po_number_quote": "",
+  "bill_to": "TechGlobal GmbH Leopoldstrasse 50 80802 Munich",
+  "bill_to_quote": "Bill To: TechGlobal GmbH Leopoldstrasse 50 80802 Munich",
+  "currency": "EUR",
+  "currency_quote": "Total EUR: 1.469,13",
+  "payment_terms": "30 Tage netto",
+  "payment_terms_quote": "Payment Terms: 30 Tage netto",
+  "subtotal": "1.234,56",
+  "subtotal_quote": "Net Amount: 1.234,56",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "234,57",
+  "tax_quote": "VAT 19%: 234,57",
+  "total": "1.469,13",
+  "total_quote": "Total EUR: 1.469,13",
+  "line_items": [
+    {
+      "description": "Workshop facilitation",
+      "quantity": "1",
+      "unit_price": "1.234,56",
+      "amount": "1.234,56",
+      "row_quote": "Workshop facilitation 1 1.234,56 1.234,56"
+    }
+  ],
+  "instructions_detected": false
+}

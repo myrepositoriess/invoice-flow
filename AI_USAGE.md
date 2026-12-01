@@ -25,7 +25,7 @@ As the assignment allows, this prototype was built with an AI coding assistant (
 
 ## Not verified in this environment
 
-- The **Claude extractor** (`invoiceflow/extraction/claude.py`) now uses a strict tool schema with a local schema check and runs behind `FallbackExtractor` (heuristic fallback + cross-check). It is tested offline with a fake client, a mocked HTTP transport and a full-corpus fallback run, but has **not been run against the live API** (no key in the build environment). To measure it: `ANTHROPIC_API_KEY=... python -m invoiceflow eval --corpus sample_inv --extractor claude --against heuristic`.
+- The **Grok extractor** (`invoiceflow/extraction/grok.py`) uses xAI structured outputs (strict `json_schema`) with a local schema check, requires every value to appear verbatim on or near the line it cites (otherwise the heuristic value is used), derives confidence from grounding and agreement with the heuristic, flags embedded instructions with a local scan (`injection.py`), and runs behind `FallbackExtractor`. It is tested offline with a fake client, a mocked HTTP transport, TC-26 and TC-34 end to end, and a full-corpus fallback run, but has **not been run against the live API** (no key in the build environment). To measure it: `XAI_API_KEY=... python -m invoiceflow eval --corpus sample_inv --extractor grok --against heuristic`.
 - The **evaluation harness extension** (corpus support, reason-code checks, baselines and change detection), `sample_inv/eval_plan.json` and `tests/test_eval_corpus.py` were drafted with Claude; the expected reason codes per test case were mapped from the traceability matrix and should be reviewed by the author.
 
 Every line in the repository has been read, run and can be explained by the author.

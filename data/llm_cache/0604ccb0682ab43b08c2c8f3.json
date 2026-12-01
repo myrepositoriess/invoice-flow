@@ -1,0 +1,40 @@
+{
+  "supplier_name": "Acme Industrial Supplies Inc.",
+  "supplier_name_quote": "Acme Industrial Supplies Inc.",
+  "supplier_tax_id": "US-12-3456789",
+  "supplier_tax_id_quote": "Tax ID: US-12-3456789",
+  "invoice_number": "INV-2026-2008",
+  "invoice_number_quote": "Invoice Number: INV-2026-2008",
+  "invoice_date": "Nov 16, 2026",
+  "invoice_date_quote": "Invoice Date: Nov 16, 2026",
+  "due_date": "",
+  "due_date_quote": "",
+  "po_number": "PO-1001",
+  "po_number_quote": "PO Number: PO-1001",
+  "bill_to": "TechGlobal Inc.\n100 Market Street\nSan Francisco, CA 94105",
+  "bill_to_quote": "Bill To:\nTechGlobal Inc.\n100 Market Street\nSan Francisco, CA 94105",
+  "currency": "EUR",
+  "currency_quote": "Currency: EUR",
+  "payment_terms": "Net 30",
+  "payment_terms_quote": "Terms: Net 30",
+  "subtotal": "800.00",
+  "subtotal_quote": "Subtotal: 800.00",
+  "discount": "",
+  "discount_quote": "",
+  "shipping": "",
+  "shipping_quote": "",
+  "tax": "64.00",
+  "tax_quote": "Tax (8%): 64.00",
+  "total": "864.00",
+  "total_quote": "Total: 864.00",
+  "line_items": [
+    {
+      "description": "Industrial safety gloves (box)",
+      "quantity": "200",
+      "unit_price": "4.00",
+      "amount": "800.00",
+      "row_quote": "Industrial safety gloves (box) 200 4.00 800.00"
+    }
+  ],
+  "instructions_detected": false
+}
