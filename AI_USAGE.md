@@ -1,6 +1,6 @@
 # AI-assisted development disclosure
 
-As the assignment allows, this prototype was built with an AI coding assistant (Claude). This note records what that covered and what the author is responsible for defending.
+As the assignment allows, this prototype was built with an AI coding assistant (Claude and Cursor). This note records what that covered and what the author is responsible for defending.
 
 ## What the assistant did
 
@@ -25,7 +25,8 @@ As the assignment allows, this prototype was built with an AI coding assistant (
 
 ## Measured against the live API
 
-- The **Grok extractor** (`invoiceflow/extraction/grok.py`) uses xAI structured outputs (strict `json_schema`) with a local schema check, requires every value to appear verbatim on or near the line it cites (otherwise the heuristic value is used), derives confidence from grounding and agreement with the heuristic, flags embedded instructions with a local scan (`injection.py`), and runs behind `FallbackExtractor`. Offline tests cover a fake client, a mocked HTTP transport, TC-26 and TC-34 end to end, and the fallback path. A recorded live corpus run is in `reports/eval_sample_inv_grok.md` (grok-4, on the earlier 40-document corpus: decisions 36/40, fields 314/324, 0 confidently wrong, 0 fallbacks), with responses cached in `data/llm_cache/` for replay. TC-37..TC-39 and the corrected TC-14 have no recorded responses yet.
+- The **Grok extractor** (`invoiceflow/extraction/grok.py`) uses xAI structured outputs (strict `json_schema`) with a local schema check, requires every value to appear verbatim on or near the line it cites (otherwise the heuristic value is used), sets confidence from the document method and agreement with the heuristic (via `FallbackExtractor`), flags embedded instructions with a local scan (`invoiceflow/extraction/injection.py`), and is selected through `get_extractor` modes `grok` / `replay` (with `*-only` variants). Offline tests cover a fake client, a mocked HTTP transport, TC-26 and TC-34 end to end, and the fallback path. A recorded live corpus run is in `reports/eval_sample_inv_grok.md` (grok-4 / `inv-extract-grok-v1`: route 36/44, decision 39/44, fields 350/360, 0 confidently wrong, 0 fallbacks), with responses cached in `data/llm_cache/` for replay — including TC-14 and TC-37..TC-40.
+- A second Grok path, **discount pattern insights** (`invoiceflow/discount_insights.py`, prompt `discount-insights-v1`), reuses the same client and strict `json_schema`, verifies filters and numbers locally, falls back to rules when the model is unavailable or ungrounded, and caches under `data/llm_cache/insights-*.json`.
 
 ## Not verified in this environment
 

@@ -138,7 +138,6 @@ function render() {
   <header class="hdr">
     <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h11"/></svg></span>
     <span class="prod">Invoice Flow</span><span class="crumb">Payables agent · Python engine</span><span class="sp"></span>
-    <span class="env" title="Extractor in use">${esc(ui.cfg?.extractor || '…')} · ${esc(ui.cfg?.ruleset_version || '')}</span>
     <label for="user-select" style="position:absolute;left:-9999px">Acting as</label>
     <select id="user-select" data-act="user">${(ui.cfg?.users || [u]).map((x) => `<option value="${esc(x.user_id)}" ${x.user_id === ui.user ? 'selected' : ''}>${esc(x.name)} — ${ROLE[x.role] || esc(x.role)}</option>`).join('')}</select>
   </header>
@@ -593,7 +592,7 @@ function pageEarlyPayment() {
   // The tab bodies read D.queue, which is null until loadDisc() has run. Build them only once it has loaded.
   const body = D.queue ? ({ queue: discQueue, results: discResults, insights: discInsights })[D.tab]() : '';
   const first = D.queue?.items?.find((i) => i.awaiting_review);
-  return band(11, 'Early payment discounts', 'Invoices with terms like 2/10 Net 30 where paying early saves money: what to pay by when, what it saves, what was claimed, what was missed, and why.',
+  return band(11, 'Early payment discounts', 'Invoices where paying early saves money: what to pay by when, what it saves, what was claimed, what was missed, and why.',
     `<button class="btn" data-act="refresh">${icon('refresh', 16)} Refresh</button>${first ? `<a class="btn btn-primary" href="#case-${esc(first.case_id)}?queue=early&focus=today">${icon('play', 16)} Start priority queue</a>` : ''}`) + `
   <div class="wrap"><section class="card"><div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" class="${D.tab === id ? 'on' : ''}" data-act="disc-tab" data-tab="${id}">${l}</button>`).join('')}</div><div class="bd stack-y">${D.queue ? body : '<div class="empty-state"><span class="spin"></span> Loading…</div>'}</div></section></div>`;
 }
